@@ -80,10 +80,48 @@ section{padding:92px 7vw} .container{max-width:1180px;margin:auto}
 footer{background:#fff;border-top:1px solid #e5eeee;padding:30px 7vw;display:flex;justify-content:space-between;align-items:center;gap:20px}
 .footer-logo{font-weight:900;color:#164c55} .footer-links{display:flex;gap:24px} .footer-links a{color:#687e83;text-decoration:none;font-size:13px;font-weight:600} .copy{color:#87979b;font-size:12px}
 
-.modal{display:none;position:fixed;z-index:20;inset:0;background:rgba(8,35,40,.6);place-items:center;padding:20px} .modal.show{display:grid}
-.modal-card{background:#fff;border-radius:22px;padding:35px;width:min(520px,100%);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.25)}
-.modal-card h2{color:#164f58;margin-bottom:10px} .modal-card p{color:#667c82;line-height:1.6}
-.close{margin-top:22px;border:0;background:#e2f6f4;color:#164f58;padding:11px 20px;border-radius:10px;font-weight:800;cursor:pointer}
+.login-modal{position:fixed;z-index:20;inset:0;display:grid;place-items:center;padding:20px;background:rgba(8,35,40,.62);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility .22s ease}
+.login-modal.show{opacity:1;visibility:visible;pointer-events:auto}
+.login-card{position:relative;width:min(440px,100%);padding:38px;background:#fff;border:1px solid #e5eeee;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.25);transform:translateY(12px) scale(.98);transition:transform .22s ease}
+.login-modal.show .login-card{transform:translateY(0) scale(1)}
+.login-card h2{padding-right:28px;color:#164f58;font-size:27px;letter-spacing:-.7px}
+.login-intro{margin-top:8px;color:#667c82;font-size:14px;line-height:1.6}
+.modal-close{position:absolute;top:17px;right:17px;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:#e8f6f5;color:#164f58;font-size:23px;line-height:1;cursor:pointer}
+.login-form{display:grid;gap:17px;margin-top:27px}
+.field{display:grid;gap:8px}
+.field label{color:#164c55;font-size:13px;font-weight:750}
+.field input:not([type="checkbox"]){width:100%;height:46px;padding:0 13px;border:1px solid #d5e3e5;border-radius:11px;background:#fff;color:#123f48;font:inherit;font-size:14px}
+.field input:focus{outline:3px solid rgba(54,170,169,.2);border-color:#36aaa9}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:76px!important}
+.password-toggle{position:absolute;top:50%;right:10px;transform:translateY(-50%);border:0;background:transparent;color:#277f83;font-size:12px;font-weight:800;cursor:pointer}
+.login-options{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
+.remember-option{display:flex;align-items:center;gap:7px;color:#526c72;cursor:pointer}
+.remember-option input{accent-color:#277f83}
+.forgot-link{border:0;background:transparent;color:#277f83;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.login-submit{width:100%;min-height:48px;border:0;border-radius:12px;background:#164f58;color:#fff;font:inherit;font-weight:800;cursor:pointer;transition:background .18s ease,transform .18s ease}
+.login-submit:hover{background:#206b72;transform:translateY(-1px)}
+.form-message{min-height:20px;margin-top:-5px;color:#277f83;font-size:13px;line-height:1.5}
+.admin-dashboard{min-height:100vh;background:#f7fbfb}
+.admin-nav .admin-logout{border:0;border-radius:999px;background:#164f58;color:#fff;padding:11px 18px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.admin-nav .admin-logout:hover{background:#206b72}
+.admin-main{padding:64px 7vw 90px}
+.admin-welcome{max-width:1180px;margin:0 auto 30px}
+.admin-welcome h1{max-width:none;margin:0;color:#123f48;font-size:clamp(34px,4vw,48px);line-height:1.05;letter-spacing:-2px}
+.admin-welcome p{margin-top:12px;color:#637b81;line-height:1.7}
+.admin-status{margin:0 auto 18px;max-width:1180px;color:#a23a36;font-size:14px}
+.admin-card{max-width:760px;margin:0 auto;padding:34px;background:#fff;border:1px solid #dfeaec;border-radius:24px;box-shadow:0 10px 30px rgba(25,73,80,.06)}
+.admin-card h2{color:#164c55;font-size:22px}
+.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+.admin-form .login-submit,.admin-form .form-message{grid-column:1/-1}
+.admin-form .form-message{margin-top:-5px}
+.teacher-credentials{margin-top:22px;padding:20px;border:1px solid #d8eae9;border-radius:16px;background:#eff8f7}
+.teacher-credentials h3{margin-bottom:16px;color:#164c55;font-size:17px}
+.teacher-credentials dl{display:grid;gap:14px}
+.teacher-credentials dt{margin-bottom:4px;color:#667c82;font-size:12px;font-weight:700}
+.teacher-credentials dd{color:#164f58;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:15px;overflow-wrap:anywhere}
+.teacher-form .field{grid-column:1/-1}
+@media(prefers-reduced-motion:reduce){.login-modal,.login-card{transition:none}}
 
 @media(max-width:900px){
 nav{padding:0 24px} .nav-links{gap:15px} .nav-links a:first-child{display:none}
@@ -94,13 +132,15 @@ nav{padding:0 24px} .nav-links{gap:15px} .nav-links a:first-child{display:none}
 .cards-4{grid-template-columns:1fr} section{padding:70px 24px} h1{font-size:52px}
 .nav-links a{font-size:12px} .nav-links a:nth-child(2){display:none}
 footer{flex-direction:column;text-align:center} .footer-links{flex-wrap:wrap;justify-content:center}
+.admin-main{padding:48px 24px 70px} .admin-card{padding:25px 20px} .admin-form{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
+<div id="homePage">
 <nav>
 <div class="logo">Denta <span>Lab</span></div>
-<div class="nav-links"><a href="#about">About</a><a href="#student">Student Login</a><a href="#teacher">Teacher Login</a></div>
+<div class="nav-links"><a href="#about">About</a><a href="#student" data-login-role="student">Student Login</a><a href="#teacher" data-login-role="teacher">Teacher Login</a><a href="#admin" data-login-role="admin">Admin Login</a></div>
 </nav>
 
 <section class="hero">
@@ -156,8 +196,8 @@ footer{flex-direction:column;text-align:center} .footer-links{flex-wrap:wrap;jus
 <div class="container">
 <div class="center"><div class="section-label">Built for Dental Education</div><h2 class="section-title">One Platform. Two Perspectives.</h2></div>
 <div class="role-grid">
-<article class="role" id="student"><div class="role-tag">For Students</div><h3>Practice Without Pressure.</h3><p>Practice procedures, make mistakes safely, improve your technique, and build confidence.</p><ul><li>Practice procedures repeatedly</li><li>Learn through guided simulation</li><li>Receive real-time feedback</li><li>Build scores and achievements</li></ul><button onclick="startSimulation()">Student Login →</button></article>
-<article class="role teacher" id="teacher"><div class="role-tag">For Teachers</div><h3>See How Students Improve.</h3><p>Monitor student performance, review progress, and identify areas where students need more practice.</p><ul><li>Monitor student performance</li><li>Review progress over time</li><li>Identify areas needing practice</li><li>Support targeted learning</li></ul><button onclick="startSimulation()">Teacher Login →</button></article>
+<article class="role" id="student"><div class="role-tag">For Students</div><h3>Practice Without Pressure.</h3><p>Practice procedures, make mistakes safely, improve your technique, and build confidence.</p><ul><li>Practice procedures repeatedly</li><li>Learn through guided simulation</li><li>Receive real-time feedback</li><li>Build scores and achievements</li></ul><button type="button" data-login-role="student">Student Login →</button></article>
+<article class="role teacher" id="teacher"><div class="role-tag">For Teachers</div><h3>See How Students Improve.</h3><p>Monitor student performance, review progress, and identify areas where students need more practice.</p><ul><li>Monitor student performance</li><li>Review progress over time</li><li>Identify areas needing practice</li><li>Support targeted learning</li></ul><button type="button" data-login-role="teacher">Teacher Login →</button></article>
 </div>
 </div>
 </section>
@@ -174,12 +214,375 @@ footer{flex-direction:column;text-align:center} .footer-links{flex-wrap:wrap;jus
 
 <section class="cta"><div class="cta-box"><h2>Ready to enter the lab?</h2><p>Practice smarter. Learn faster. Treat with confidence.</p><button onclick="startSimulation()">▶ &nbsp; Start Learning</button></div></section>
 
-<footer><div class="footer-logo">Denta Lab</div><div class="footer-links"><a href="#">Home</a><a href="#about">About</a><a href="#student">Student Login</a><a href="#teacher">Teacher Login</a></div><div class="copy">© 2026 Denta Lab</div></footer>
+<footer><div class="footer-logo">Denta Lab</div><div class="footer-links"><a href="#">Home</a><a href="#about">About</a><a href="#student" data-login-role="student">Student Login</a><a href="#teacher" data-login-role="teacher">Teacher Login</a><a href="#admin" data-login-role="admin">Admin Login</a></div><div class="copy">© 2026 Denta Lab</div></footer>
+</div>
 
-<div class="modal" id="modal"><div class="modal-card"><h2>Simulation starting...</h2><p>Your interactive dental procedure simulation will open here.</p><button class="close" onclick="closeModal()">Back</button></div></div>
+<main class="admin-dashboard" id="adminDashboard" hidden>
+<nav class="admin-nav" aria-label="Admin dashboard navigation">
+<div class="logo">Denta <span>Lab</span></div>
+<button class="admin-logout" id="adminLogout" type="button">Log Out</button>
+</nav>
+<div class="admin-main">
+<header class="admin-welcome">
+<div class="section-label">Admin Dashboard</div>
+<h1 id="adminWelcome" tabindex="-1">Welcome, Admin!</h1>
+<p>Create teacher accounts and securely share their generated login credentials.</p>
+</header>
+<p class="admin-status" id="adminStatus" role="status" aria-live="polite"></p>
+<section class="admin-card" aria-labelledby="createTeacherHeading">
+<h2 id="createTeacherHeading">Create a Teacher Account</h2>
+<form class="admin-form" id="createTeacherForm">
+<div class="field">
+<label for="newTeacherName">Teacher Name</label>
+<input id="newTeacherName" name="name" type="text" maxlength="100" autocomplete="name" placeholder="Enter teacher name" required>
+</div>
+<div class="field">
+<label for="newTeacherEmail">Email Address</label>
+<input id="newTeacherEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="Enter teacher email" required>
+</div>
+<button class="login-submit" type="submit">Create Teacher</button>
+<p class="form-message" id="teacherFormMessage" role="status" aria-live="polite"></p>
+</form>
+<div class="teacher-credentials" id="teacherCredentials" hidden>
+<h3>Teacher account created</h3>
+<dl>
+<div><dt>Teacher ID</dt><dd id="createdTeacherId"></dd></div>
+<div><dt>Temporary Password</dt><dd id="createdTeacherPassword"></dd></div>
+</dl>
+</div>
+</section>
+</div>
+</main>
+
+<main class="admin-dashboard teacher-dashboard" id="teacherDashboard" hidden>
+<nav class="admin-nav" aria-label="Teacher dashboard navigation">
+<div class="logo">Denta <span>Lab</span></div>
+<button class="admin-logout" id="teacherLogout" type="button">Log Out</button>
+</nav>
+<div class="admin-main">
+<header class="admin-welcome">
+<div class="section-label">Teacher Dashboard</div>
+<h1 id="teacherWelcome" tabindex="-1">Welcome, Teacher!</h1>
+<p>Create student accounts and securely share their generated login credentials.</p>
+</header>
+<p class="admin-status" id="teacherStatus" role="status" aria-live="polite"></p>
+<section class="admin-card" aria-labelledby="createStudentHeading">
+<h2 id="createStudentHeading">Create a Student Account</h2>
+<form class="admin-form teacher-form" id="createStudentForm">
+<div class="field">
+<label for="newStudentName">Student Name</label>
+<input id="newStudentName" name="name" type="text" maxlength="100" autocomplete="name" placeholder="Enter student name" required>
+</div>
+<button class="login-submit" type="submit">Create Student</button>
+<p class="form-message" id="studentFormMessage" role="status" aria-live="polite"></p>
+</form>
+<div class="teacher-credentials" id="studentCredentials" hidden>
+<h3>Student account created</h3>
+<dl>
+<div><dt>Student ID</dt><dd id="createdStudentId"></dd></div>
+<div><dt>Temporary Password</dt><dd id="createdStudentPassword"></dd></div>
+</dl>
+</div>
+</section>
+</div>
+</main>
+
+<div class="login-modal" id="loginModal" aria-hidden="true">
+<section class="login-card" role="dialog" aria-modal="true" aria-labelledby="loginHeading" aria-describedby="loginIntro">
+<button class="modal-close" id="closeLogin" type="button" aria-label="Close login">&times;</button>
+<h2 id="loginHeading">Welcome Back, Student!</h2>
+<p class="login-intro" id="loginIntro">Sign in to continue to your learning lab.</p>
+<form class="login-form" id="loginForm" action="/api/auth/student/login" method="post">
+<input type="hidden" name="role" id="loginRole" value="student">
+<div class="field">
+<label for="loginIdentifier" id="identifierLabel">Student ID</label>
+<input id="loginIdentifier" name="identifier" type="text" autocomplete="username" placeholder="Enter your student ID" required>
+</div>
+<div class="field">
+<label for="loginPassword">Password</label>
+<div class="password-wrap">
+<input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" maxlength="72" required>
+<button class="password-toggle" id="togglePassword" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+</div>
+</div>
+<div class="login-options">
+<label class="remember-option"><input name="rememberMe" type="checkbox"> Remember Me</label>
+<button class="forgot-link" id="forgotPassword" type="button">Forgot Password?</button>
+</div>
+<button class="login-submit" type="submit">Login</button>
+<p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+</form>
+</section>
+</div>
 <script>
-function startSimulation(){document.getElementById("modal").classList.add("show")}
-function closeModal(){document.getElementById("modal").classList.remove("show")}
+const loginModal = document.getElementById("loginModal");
+const loginForm = document.getElementById("loginForm");
+const homePage = document.getElementById("homePage");
+const adminDashboard = document.getElementById("adminDashboard");
+const teacherDashboard = document.getElementById("teacherDashboard");
+const adminWelcome = document.getElementById("adminWelcome");
+const teacherWelcome = document.getElementById("teacherWelcome");
+const adminStatus = document.getElementById("adminStatus");
+const teacherStatus = document.getElementById("teacherStatus");
+const createTeacherForm = document.getElementById("createTeacherForm");
+const teacherFormMessage = document.getElementById("teacherFormMessage");
+const teacherCredentials = document.getElementById("teacherCredentials");
+const createdTeacherId = document.getElementById("createdTeacherId");
+const createdTeacherPassword = document.getElementById("createdTeacherPassword");
+const createStudentForm = document.getElementById("createStudentForm");
+const studentFormMessage = document.getElementById("studentFormMessage");
+const studentCredentials = document.getElementById("studentCredentials");
+const createdStudentId = document.getElementById("createdStudentId");
+const createdStudentPassword = document.getElementById("createdStudentPassword");
+const loginHeading = document.getElementById("loginHeading");
+const loginIdentifier = document.getElementById("loginIdentifier");
+const identifierLabel = document.getElementById("identifierLabel");
+const loginRole = document.getElementById("loginRole");
+const loginPassword = document.getElementById("loginPassword");
+const togglePassword = document.getElementById("togglePassword");
+const formMessage = document.getElementById("formMessage");
+let lastFocusedElement = null;
+
+function openLogin(role){
+  const isTeacher = role === "teacher";
+  const isAdmin = role === "admin";
+  lastFocusedElement = document.activeElement;
+  loginRole.value = isTeacher ? "teacher" : isAdmin ? "admin" : "student";
+  loginForm.dataset.role = loginRole.value;
+  loginForm.action = isTeacher
+    ? "/api/auth/teacher/login"
+    : isAdmin ? "/api/auth/admin/login" : "/api/auth/student/login";
+  loginHeading.textContent = isTeacher
+    ? "Welcome Back, Faculty!"
+    : isAdmin ? "Welcome Back, Admin!" : "Welcome Back, Student!";
+  identifierLabel.textContent = isTeacher ? "Teacher ID / Email" : isAdmin ? "Admin Email" : "Student ID";
+  loginIdentifier.type = isAdmin ? "email" : "text";
+  loginIdentifier.placeholder = isTeacher
+    ? "Enter your teacher ID or email"
+    : isAdmin ? "Enter your admin email" : "Enter your student ID";
+  loginIdentifier.value = "";
+  formMessage.textContent = "";
+  loginPassword.value = "";
+  loginPassword.type = "password";
+  togglePassword.textContent = "Show";
+  togglePassword.setAttribute("aria-label", "Show password");
+  togglePassword.setAttribute("aria-pressed", "false");
+  loginModal.classList.add("show");
+  loginModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  loginIdentifier.focus();
+}
+
+function startSimulation(){openLogin("student")}
+
+function closeModal(restoreFocus){
+  loginModal.classList.remove("show");
+  loginModal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  if(restoreFocus !== false && lastFocusedElement){lastFocusedElement.focus()}
+}
+
+function showAdminDashboard(name){
+  closeModal(false);
+  homePage.hidden = true;
+  adminDashboard.hidden = false;
+  adminWelcome.textContent = name ? "Welcome, " + name + "!" : "Welcome, Admin!";
+  adminStatus.textContent = "";
+  document.title = "Admin Dashboard | Denta Lab";
+  adminWelcome.focus();
+}
+
+function showTeacherDashboard(name){
+  closeModal(false);
+  homePage.hidden = true;
+  teacherDashboard.hidden = false;
+  teacherWelcome.textContent = name ? "Welcome, " + name + "!" : "Welcome, Teacher!";
+  teacherStatus.textContent = "";
+  document.title = "Teacher Dashboard | Denta Lab";
+  teacherWelcome.focus();
+}
+
+document.querySelectorAll("[data-login-role]").forEach(function(trigger){
+  trigger.addEventListener("click", function(event){
+    event.preventDefault();
+    openLogin(trigger.dataset.loginRole);
+  });
+});
+
+document.getElementById("closeLogin").addEventListener("click", closeModal);
+loginModal.addEventListener("click", function(event){
+  if(event.target === loginModal){closeModal()}
+});
+document.addEventListener("keydown", function(event){
+  if(event.key === "Escape" && loginModal.classList.contains("show")){closeModal()}
+});
+togglePassword.addEventListener("click", function(){
+  const shouldShow = loginPassword.type === "password";
+  loginPassword.type = shouldShow ? "text" : "password";
+  togglePassword.textContent = shouldShow ? "Hide" : "Show";
+  togglePassword.setAttribute("aria-label", shouldShow ? "Hide password" : "Show password");
+  togglePassword.setAttribute("aria-pressed", String(shouldShow));
+});
+document.getElementById("forgotPassword").addEventListener("click", function(){
+  if(loginRole.value === "teacher"){
+    formMessage.textContent = "Please contact the administrator to reset your password.";
+  } else if(loginRole.value === "admin"){
+    formMessage.textContent = "Please contact the platform owner to reset your password.";
+  } else {
+    formMessage.textContent = "Please contact your teacher to reset your password.";
+  }
+});
+createTeacherForm.addEventListener("submit", async function(event){
+  event.preventDefault();
+  const submitButton = createTeacherForm.querySelector(".login-submit");
+  submitButton.disabled = true;
+  teacherFormMessage.textContent = "Creating teacher account...";
+  teacherCredentials.hidden = true;
+
+  try{
+    const response = await fetch("/api/admin/teachers", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        name: createTeacherForm.elements.name.value,
+        email: createTeacherForm.elements.email.value
+      })
+    });
+    const result = await response.json();
+
+    if(!response.ok){
+      teacherFormMessage.textContent = result.error || "Unable to create the teacher account.";
+      return;
+    }
+
+    createdTeacherId.textContent = result.teacher.teacherId;
+    createdTeacherPassword.textContent = result.teacher.temporaryPassword;
+    teacherCredentials.hidden = false;
+    teacherFormMessage.textContent = result.message || "Teacher account created.";
+    createTeacherForm.reset();
+  } catch(error){
+    console.error("Teacher account request failed:", error);
+    teacherFormMessage.textContent = "Unable to contact the server. Please try again.";
+  } finally{
+    submitButton.disabled = false;
+  }
+});
+createStudentForm.addEventListener("submit", async function(event){
+  event.preventDefault();
+  const submitButton = createStudentForm.querySelector(".login-submit");
+  submitButton.disabled = true;
+  studentFormMessage.textContent = "Creating student account...";
+  studentCredentials.hidden = true;
+
+  try{
+    const response = await fetch("/api/teacher/students", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({name: createStudentForm.elements.name.value})
+    });
+    const result = await response.json();
+
+    if(!response.ok){
+      studentFormMessage.textContent = result.error || "Unable to create the student account.";
+      return;
+    }
+
+    createdStudentId.textContent = result.student.studentId;
+    createdStudentPassword.textContent = result.student.temporaryPassword;
+    studentCredentials.hidden = false;
+    studentFormMessage.textContent = result.message || "Student account created.";
+    createStudentForm.reset();
+  } catch(error){
+    console.error("Student account request failed:", error);
+    studentFormMessage.textContent = "Unable to contact the server. Please try again.";
+  } finally{
+    submitButton.disabled = false;
+  }
+});
+async function logoutDashboard(dashboard, logoutButton, statusElement){
+  logoutButton.disabled = true;
+  statusElement.textContent = "";
+
+  try{
+    const response = await fetch("/api/auth/logout", {
+      method: "POST",
+      credentials: "same-origin"
+    });
+    const result = await response.json();
+
+    if(!response.ok){
+      statusElement.textContent = result.error || "Unable to log out. Please try again.";
+      return;
+    }
+
+    dashboard.hidden = true;
+    homePage.hidden = false;
+    document.title = "Denta Lab";
+    window.scrollTo(0, 0);
+  } catch(error){
+    console.error("Logout request failed:", error);
+    statusElement.textContent = "Unable to contact the server. Please try again.";
+  } finally{
+    logoutButton.disabled = false;
+  }
+}
+
+document.getElementById("adminLogout").addEventListener("click", function(){
+  logoutDashboard(adminDashboard, this, adminStatus);
+});
+document.getElementById("teacherLogout").addEventListener("click", async function(){
+  await logoutDashboard(teacherDashboard, this, teacherStatus);
+  if(teacherDashboard.hidden){
+    studentCredentials.hidden = true;
+    createdStudentId.textContent = "";
+    createdStudentPassword.textContent = "";
+    createStudentForm.reset();
+    studentFormMessage.textContent = "";
+  }
+});
+loginForm.addEventListener("submit", async function(event){
+  event.preventDefault();
+  const submitButton = loginForm.querySelector(".login-submit");
+  submitButton.disabled = true;
+  formMessage.textContent = "Signing in...";
+
+  try{
+    const response = await fetch(loginForm.action, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        identifier: loginIdentifier.value,
+        password: loginPassword.value,
+        rememberMe: loginForm.elements.rememberMe.checked
+      })
+    });
+    const result = await response.json();
+
+    if(!response.ok){
+      formMessage.textContent = result.error || "Login failed. Please check your credentials.";
+      return;
+    }
+
+    if(loginRole.value === "admin"){
+      showAdminDashboard(result.user && result.user.name);
+      return;
+    }
+    if(loginRole.value === "teacher"){
+      showTeacherDashboard(result.user && result.user.name);
+      return;
+    }
+
+    formMessage.textContent = "Login successful. Your session is active; dashboards are not available yet.";
+  } catch(error){
+    console.error("Login request failed:", error);
+    formMessage.textContent = "Unable to contact the server. Please try again.";
+  } finally{
+    submitButton.disabled = false;
+  }
+});
 </script>
 </body>
 </html>

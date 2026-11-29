@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Denta Lab — Step 1: Getting Ready</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#15535d;
+  --teal2:#3bb4b3;
+  --ink:#183f47;
+  --muted:#637b81;
+  --cream:#fffdf8;
+}
+body{
+  min-height:100vh;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:#eaf5f5;color:var(--ink);overflow:hidden;
+}
+button{font-family:inherit}
+.screen{
+  position:relative;width:100vw;height:100vh;overflow:hidden;
+}
+.bg{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;
+}
+.overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(11,48,56,.16),rgba(255,255,255,.03) 55%,rgba(11,48,56,.12));
+}
+.nav{
+  position:absolute;z-index:10;top:0;left:0;right:0;height:74px;
+  padding:0 44px;display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,255,255,.91);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.7);
+}
+.logo{font-weight:900;font-size:25px;letter-spacing:-1px;color:var(--teal)}
+.logo span{color:var(--teal2)}
+.nav-right{display:flex;gap:24px;color:#60777c;font-size:12px;font-weight:800}
+.badge{
+  background:#e4f6f4;color:#267d81;border-radius:999px;padding:8px 13px;
+}
+.progress{
+  position:absolute;z-index:11;top:92px;left:50%;transform:translateX(-50%);
+  display:flex;gap:7px;
+}
+.pdot{width:32px;height:6px;border-radius:99px;background:rgba(255,255,255,.55)}
+.pdot.active{background:var(--teal)}
+
+.case-modal{
+  position:absolute;z-index:20;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:100px 40px 40px;background:rgba(7,38,45,.47);
+}
+.case-card{
+  width:min(980px,92vw);max-height:84vh;background:#fff;border-radius:26px;
+  box-shadow:0 35px 100px rgba(5,35,42,.34);overflow:hidden;
+  border:2px solid rgba(61,180,180,.18);
+  animation:slideUp .45s ease;
+}
+.case-top{
+  padding:22px 28px 17px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid #e4eeee;
+}
+.case-top h1{font-size:23px;color:var(--teal);letter-spacing:-.5px}
+.case-top p{font-size:11px;font-weight:900;color:#398386;letter-spacing:.09em;text-transform:uppercase}
+.case-image{
+  display:block;width:100%;max-height:61vh;object-fit:contain;background:#111;
+}
+.case-bottom{
+  padding:18px 28px;display:flex;justify-content:flex-end;align-items:center;gap:18px;
+}
+.case-note{margin-right:auto;color:#71868b;font-size:12px;font-weight:650}
+.next-btn,.confirm{
+  border:0;background:var(--teal);color:#fff;border-radius:12px;padding:12px 20px;
+  font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 10px 25px rgba(21,83,93,.2);
+  transition:.2s;
+}
+.next-btn:hover,.confirm:hover{transform:translateY(-2px)}
+
+.sim{
+  display:none;position:absolute;inset:0;z-index:5;
+}
+.sim.show{display:block}
+.mentor{
+  position:absolute;z-index:7;left:6vw;bottom:0;width:min(30vw,420px);
+  filter:drop-shadow(0 20px 28px rgba(18,65,73,.28));
+}
+.mentor img{display:block;width:100%;height:auto}
+.instruction{
+  position:absolute;z-index:8;left:7vw;top:19%;
+  background:rgba(255,255,255,.91);border:1px solid rgba(255,255,255,.9);
+  border-radius:18px;padding:15px 19px;box-shadow:0 14px 35px rgba(15,63,70,.15);
+}
+.instruction .small{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:#2d8286;font-weight:900}
+.instruction h2{margin-top:5px;font-size:23px;color:var(--teal)}
+.instruction p{margin-top:3px;color:#687e83;font-size:12px;font-weight:650}
+
+.mini-progress{
+  position:absolute;right:5vw;top:103px;z-index:8;
+  background:rgba(255,255,255,.85);padding:11px 14px;border-radius:12px;
+  color:#5c7479;font-size:11px;font-weight:850;box-shadow:0 8px 20px rgba(15,63,70,.12)
+}
+
+.mce{
+  position:absolute;z-index:12;right:5vw;bottom:6%;
+  width:min(47vw,650px);background:rgba(255,255,255,.97);
+  border:2px solid rgba(55,151,154,.18);border-radius:24px;
+  box-shadow:0 28px 70px rgba(10,53,60,.28);padding:24px;
+  transform:translateY(40px);opacity:0;pointer-events:none;
+}
+.mce.show{animation:slideCard .5s ease forwards;pointer-events:auto}
+.mce h3{font-size:12px;color:#2d8286;text-transform:uppercase;letter-spacing:.08em}
+.question{font-size:20px;line-height:1.35;font-weight:800;color:#173f47;margin:10px 0 17px}
+.options{display:grid;gap:9px}
+.option{
+  border:1px solid #dce9e9;background:#f8fbfb;color:#3e5b61;
+  border-radius:12px;padding:12px 13px;text-align:left;cursor:pointer;
+  font-size:13px;font-weight:700;transition:.15s;
+}
+.option:hover{border-color:#72b9ba;background:#eff9f8}
+.option.selected{border:2px solid var(--teal2);background:#e8f7f5;color:#164d56}
+.option.correct{border-color:#49a66d;background:#eaf8ef}
+.option.wrong{border-color:#d68a8a;background:#fff0f0}
+.confirm{margin-top:15px;width:100%}
+.feedback{
+  display:none;margin-top:12px;padding:11px 13px;border-radius:11px;font-size:12px;font-weight:750;
+}
+.feedback.show{display:block}
+.feedback.good{background:#eaf8ef;color:#24663e}
+.feedback.bad{background:#fff0f0;color:#8a4141}
+.continue{
+  display:none;margin-top:11px;width:100%;border:0;background:#e4f6f4;color:#1b686e;
+  border-radius:11px;padding:11px;font-weight:900;cursor:pointer;
+}
+.continue.show{display:block}
+
+.done{
+  display:none;position:absolute;z-index:15;inset:0;align-items:center;justify-content:center;
+  background:rgba(8,43,50,.3);
+}
+.done.show{display:flex}
+.done-card{
+  background:#fff;border-radius:25px;padding:35px 42px;text-align:center;
+  box-shadow:0 30px 80px rgba(5,35,42,.3)
+}
+.done-card h2{color:var(--teal);font-size:32px}
+.done-card p{color:#657d82;margin:9px 0 22px}
+.start{
+  border:0;background:var(--teal);color:#fff;padding:13px 24px;border-radius:999px;
+  font-weight:900;cursor:pointer
+}
+
+
+.patient-scene{
+  display:none;position:absolute;inset:0;z-index:6;
+}
+.patient-scene.show{display:block}
+.patient-character{
+  position:absolute;z-index:7;left:17vw;bottom:2%;width:min(31vw,430px);
+  filter:drop-shadow(0 18px 26px rgba(18,65,73,.22));
+}
+.patient-character img{display:block;width:100%;height:auto}
+.speech{
+  position:absolute;z-index:9;left:7vw;bottom:29%;width:min(39vw,520px);
+  background:rgba(255,255,255,.97);border:2px solid rgba(55,151,154,.18);
+  border-radius:22px;padding:20px 24px;box-shadow:0 24px 60px rgba(10,53,60,.23);
+}
+.speech:after{
+  content:"";position:absolute;left:-18px;right:auto;bottom:44px;width:0;height:0;
+  border-top:14px solid transparent;border-bottom:14px solid transparent;border-right:18px solid #fff;
+  filter:drop-shadow(-1px 0 0 rgba(55,151,154,.18));
+}
+.step2-yahya{
+  position:absolute;z-index:8;left:2vw;right:auto;bottom:0;width:min(29vw,380px);
+  filter:drop-shadow(0 18px 28px rgba(18,65,73,.24));
+}
+.step2-yahya img{display:block;width:100%;height:auto}
+.speech .small{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:#2d8286;font-weight:900}
+.speech p{margin-top:7px;font-size:21px;line-height:1.35;font-weight:800;color:#173f47}
+.step2-card{
+  position:absolute;z-index:12;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(68vw,900px);background:rgba(255,255,255,.98);border:2px solid rgba(55,151,154,.18);
+  border-radius:28px;box-shadow:0 30px 80px rgba(10,53,60,.30);padding:34px;
+  opacity:0;pointer-events:none;
+}
+.step2-card.show{animation:slideCard .45s ease forwards;pointer-events:auto}
+.step2-card h3{font-size:12px;color:#2d8286;text-transform:uppercase;letter-spacing:.08em}
+.step2-card .question{font-size:20px;line-height:1.35;font-weight:800;color:#173f47;margin:10px 0 17px}
+.step2-card .options{display:grid;gap:9px}
+.step2-card .option{border:1px solid #dce9e9;background:#f8fbfb;color:#3e5b61;border-radius:12px;padding:12px 13px;text-align:left;cursor:pointer;font-size:13px;font-weight:700;transition:.15s}
+.step2-card .option:hover{border-color:#72b9ba;background:#eff9f8}
+.step2-card .option.selected{border:2px solid var(--teal2);background:#e8f7f5;color:#164d56}
+.step2-card .option.correct{border-color:#49a66d;background:#eaf8ef}
+.step2-card .option.wrong{border-color:#d68a8a;background:#fff0f0}
+.step2-card .confirm{margin-top:15px;width:100%}
+.step2-card .feedback{display:none;margin-top:12px;padding:11px 13px;border-radius:11px;font-size:12px;font-weight:750}
+.step2-card .feedback.show{display:block}
+.step2-card .feedback.good{background:#eaf8ef;color:#24663e}
+.step2-card .feedback.bad{background:#fff0f0;color:#8a4141}
+.step2-card .continue{display:none;margin-top:11px;width:100%;border:0;background:#e4f6f4;color:#1b686e;border-radius:11px;padding:11px;font-weight:900;cursor:pointer}
+.step2-card .continue.show{display:block}
+.skip-btn{margin-top:9px;width:100%;border:0;background:transparent;color:#71868b;font-size:11px;font-weight:800;cursor:pointer}
+.penalty-note{display:none;margin-top:10px;color:#9b5d34;background:#fff5ea;border-radius:10px;padding:9px 11px;font-size:11px;font-weight:800}
+.penalty-note.show{display:block}
+@media(max-width:900px){
+  .patient-character{left:4vw;width:42vw}
+  .speech{left:30vw;right:auto;width:50vw}
+  .step2-card{width:82vw;padding:30px}
+}
+@media(max-width:650px){
+  .patient-character{left:-3vw;width:55vw}
+  .speech{left:30vw;right:auto;bottom:31%;width:62vw}
+  .speech p{font-size:17px}
+  .step2-card{left:3vw;right:3vw;top:50%;transform:translateY(-50%);width:auto;padding:24px}
+}
+
+@keyframes slideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes slideCard{to{opacity:1;transform:none}}
+@media(max-width:900px){
+  .nav{padding:0 22px}.nav-right{display:none}
+  .case-modal{padding:90px 16px 20px}.case-top{padding:17px}.case-bottom{padding:14px 17px}
+  .case-note{display:none}
+  .mentor{width:42vw;left:-3vw}
+  .step2-yahya{width:38vw;left:2vw;right:auto}
+  .speech{left:30vw;right:auto;width:52vw;bottom:30%}
+  .instruction{left:4vw;top:15%}
+  .mce{right:4vw;bottom:4%;width:68vw}
+}
+@media(max-width:650px){
+  .instruction{top:14%;left:4vw}.instruction h2{font-size:18px}
+  .mentor{width:54vw}
+  .step2-yahya{width:46vw;left:1vw;right:auto}
+  .speech{left:30vw;right:auto;width:62vw;bottom:31%}
+  .mce{left:4vw;right:4vw;width:auto;bottom:3%}
+  .question{font-size:17px}
+  .mini-progress{top:89px}
+}
+
+.mentor-video{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  background:transparent;
+}
+
+/* Step 7 interaction reliability */
+#mcq71 .option, #mcq72 .option, #e1Card .option {
+  position:relative !important;
+  z-index:5 !important;
+  pointer-events:auto !important;
+  cursor:pointer !important;
+}
+#mcq71 .confirm, #mcq72 .confirm, #e1Card .confirm { position:relative; z-index:6; }
+
+/* Step 8/9 evidence cards — wide image above the question */
+.step89-mcq-card{
+  left:50% !important;
+  top:52% !important;
+  transform:translate(-50%,-50%) !important;
+  width:min(1000px,90vw) !important;
+  max-height:84vh !important;
+  overflow:hidden !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:12px !important;
+  padding:22px 28px !important;
+}
+.step89-mcq-card:not(.show){display:none !important;}
+.step89-mcq-card .step89-evidence{
+  display:block !important;
+  position:static !important;
+  width:min(900px,100%) !important;
+  height:auto !important;
+  max-height:34vh !important;
+  object-fit:contain !important;
+  margin:0 auto 2px !important;
+  border-radius:16px !important;
+  border:1px solid rgba(55,151,154,.18) !important;
+  background:#fff !important;
+  box-shadow:0 12px 30px rgba(10,53,60,.14) !important;
+}
+.step89-content{
+  width:100% !important;
+  max-width:850px !important;
+}
+.step89-mcq-card .options{
+  display:grid !important;
+  grid-template-columns:1fr 1fr !important;
+  gap:10px !important;
+}
+.step89-mcq-card .option{
+  width:100% !important;
+  min-height:48px !important;
+  text-align:left !important;
+  pointer-events:auto !important;
+  cursor:pointer !important;
+  position:relative !important;
+  z-index:5 !important;
+}
+.step89-mcq-card .confirm,
+.step89-mcq-card .continue{
+  position:relative !important;
+  z-index:6 !important;
+}
+@media(max-width:800px){
+  .step89-mcq-card{
+    width:92vw !important;
+    max-height:88vh !important;
+    overflow-y:auto !important;
+    padding:18px !important;
+  }
+  .step89-mcq-card .step89-evidence{max-height:28vh !important;}
+  .step89-mcq-card .options{grid-template-columns:1fr !important;}
+}
+</style>
+
+<style id="step2-center-fix">
+/* Step 2 MCQs — centered large cards */
+.step2-mcq, .mcq-card.step2, #mcq21, #mcq22 {
+  left: 50% !important;
+  right: auto !important;
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translate(-50%, -50%) !important;
+  width: min(760px, 86vw) !important;
+  max-width: 760px !important;
+  margin: 0 !important;
+}
+.step2-mcq .options, .mcq-card.step2 .options,
+#mcq21 .options, #mcq22 .options {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 14px !important;
+}
+.step2-mcq .option, .mcq-card.step2 .option,
+#mcq21 .option, #mcq22 .option {
+  width: 100% !important;
+  text-align: left !important;
+}
+@media (max-width: 700px) {
+  .step2-mcq, .mcq-card.step2, #mcq21, #mcq22 {
+    width: 92vw !important;
+  }
+  .step2-mcq .options, .mcq-card.step2 .options,
+  #mcq21 .options, #mcq22 .options {
+    grid-template-columns: 1fr !important;
+  }
+}
+</style>
+
+
+<style id="diagnostic-card-style">
+.diagnostic-scene{display:none;position:absolute;inset:0;background:linear-gradient(180deg,rgba(235,249,250,.82),rgba(245,252,252,.92)),url('assets/clinic-bg.png') center/cover no-repeat;z-index:30;overflow:auto;padding:90px 5vw 50px;}
+.diagnostic-scene.show{display:block;}
+.diagnostic-scene .instruction{position:relative;z-index:2;max-width:700px;}
+.diagnostic-card{position:relative;z-index:3;width:min(1000px,88vw);margin:30px auto 0;background:rgba(255,255,255,.97);border:1px solid rgba(38,117,123,.18);border-radius:26px;padding:22px;box-shadow:0 24px 70px rgba(24,73,78,.22);}
+.diagnostic-card-head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:16px;}
+.diagnostic-kicker{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#2d8286;font-weight:900;}
+.diagnostic-card h3{margin:4px 0 0;color:#173f47;font-size:25px;}
+.play-count{background:#e9f7f6;color:#1f7075;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:900;white-space:nowrap;}
+.diagnostic-video{display:block;width:100%;max-height:58vh;object-fit:contain;background:#fff;border-radius:18px;border:1px solid #dce9e9;}
+.diagnostic-caption{margin:14px 3px 0;color:#5c7478;font-size:13px;line-height:1.5;}
+.done-btn{display:block;margin:18px auto 0;border:0;background:#267b80;color:#fff;border-radius:13px;padding:13px 34px;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 10px 22px rgba(38,123,128,.22);}
+.done-btn:hover{transform:translateY(-2px);}
+@media(max-width:700px){.diagnostic-scene{padding:75px 4vw 35px}.diagnostic-card{width:94vw;padding:15px;border-radius:20px}.diagnostic-card-head{align-items:flex-start}.diagnostic-card h3{font-size:20px}.diagnostic-video{max-height:50vh}.play-count{font-size:10px;padding:7px 9px}}
+</style>
+
+
+<style id="diagnostic-image-style">
+.diagnostic-image{
+  display:block;
+  width:100%;
+  max-height:58vh;
+  object-fit:contain;
+  background:#fff;
+  border-radius:18px;
+  border:1px solid #dce9e9;
+}
+@media(max-width:700px){
+  .diagnostic-image{max-height:50vh}
+}
+</style>
+
+
+<style id="step3-mcq-styles">
+.step3-questions{display:none;position:relative;min-height:100vh;height:100vh;overflow:hidden;}
+.step3-questions.show{display:block;}
+.step3-card{position:absolute;z-index:20;left:50%;top:58%;transform:translate(-50%,-50%);width:min(760px,86vw);max-height:78vh;overflow:auto;background:rgba(255,255,255,.98);border:2px solid rgba(55,151,154,.18);border-radius:28px;box-shadow:0 30px 80px rgba(10,53,60,.30);padding:34px;opacity:0;pointer-events:none;}
+.step3-card.show{animation:slideCard .45s ease forwards;pointer-events:auto;}
+.step3-card h3{font-size:12px;color:#2d8286;text-transform:uppercase;letter-spacing:.08em;margin:0;}
+.step3-card .question{font-size:20px;line-height:1.35;font-weight:800;color:#173f47;margin:10px 0 17px;}
+.step3-card .options{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.step3-card .option{border:1px solid #dce9e9;background:#f8fbfb;color:#3e5b61;border-radius:12px;padding:13px;text-align:left;cursor:pointer;font-size:13px;font-weight:700;transition:.15s;}
+.step3-card .option:hover{border-color:#72b9ba;background:#eff9f8;}
+.step3-card .option.selected{border:2px solid var(--teal2);background:#e8f7f5;color:#164d56;}
+.step3-card .option.correct{border-color:#49a66d;background:#eaf8ef;}
+.step3-card .option.wrong{border-color:#d68a8a;background:#fff0f0;}
+.step3-card .confirm,.step3-card .continue{margin-top:15px;width:100%;}
+.step3-card .feedback{display:none;margin-top:12px;padding:11px 13px;border-radius:11px;font-size:12px;font-weight:750;}
+.step3-card .feedback.show{display:block;}
+.step3-card .feedback.good{background:#eaf8ef;color:#24663e;}
+.step3-card .feedback.bad{background:#fff0f0;color:#8a4141;}
+.step3-card .continue{display:none;border:0;background:#e4f6f4;color:#1b686e;border-radius:11px;padding:11px;font-weight:900;cursor:pointer;}
+.step3-card .continue.show{display:block;}
+@media(max-width:700px){.step3-card{top:60%;width:92vw;padding:24px;max-height:78vh}.step3-card .options{grid-template-columns:1fr}.step3-card .question{font-size:17px;}}
+</style>
+</head>
+<body>
+<div class="screen">
+
+  <img class="bg" src="assets/clinic-bg.png" alt="Denta Lab dental clinic">
+  <div class="overlay"></div>
+
+  <nav class="nav">
+    <div class="logo">Denta <span>Lab</span></div>
+    <div class="nav-right">
+      <span class="badge">RCT Simulation</span>
+      <span>Step 1 · Getting Ready → Step 2 · Patient History</span>
+    </div>
+  </nav>
+
+  <div class="progress">
+    <span class="pdot active"></span>
+    <span class="pdot"></span>
+    <span class="pdot"></span>
+    <span class="pdot"></span>
+  </div>
+
+  <!-- CASE FILE FIRST -->
+  <section class="case-modal" id="caseModal">
+    <div class="case-card">
+      <div class="case-top">
+        <div>
+          <p>Patient Case File</p>
+          <h1>Today's Patient</h1>
+        </div>
+        <div style="font-size:12px;color:#71868b;font-weight:800">RCT · PRE-OP</div>
+      </div>
+
+      <img class="case-image" src="assets/patient-case.png" alt="Patient case file">
+
+      <div class="case-bottom">
+        <span class="case-note">Review the patient details before entering the simulation.</span>
+        <button class="next-btn" onclick="openSimulation()">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIMULATION -->
+  <section class="sim" id="simulation">
+    <div class="instruction">
+      <div class="small">Step 1 · Getting Ready</div>
+      <h2>Prepare before touching the patient.</h2>
+      <p>Watch the hand-washing sequence, then answer the clinical question.</p>
+    </div>
+
+    <div class="mini-progress">Preparation · 5 pts</div>
+
+    <div class="mentor">
+      <video class="mentor-video" autoplay muted playsinline loop aria-label="Dr. Yahya washing his hands">
+        <source src="assets/dr-yahya-handwashing.webm" type="video/webm">
+        <source src="assets/dr-yahya-handwashing.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <!-- MCQ appears after the hand-washing animation -->
+    <div class="mce" id="mcq">
+      <h3>MCQ 1.1 · 5 points</h3>
+      <div class="question">What is the correct order before touching the patient?</div>
+
+      <div class="options" id="options">
+        <button type="button" class="option" data-value="A" onclick="select71('A')">A. Gloves, then wash hands, then mask</button>
+        <button type="button" class="option" data-value="B" onclick="select71('B')">B. Wash hands, cap, mask, eye shield, gloves</button>
+        <button type="button" class="option" data-value="C" onclick="select71('C')">C. Mask only, then start</button>
+        <button type="button" class="option" data-value="D" onclick="select71('D')">D. Wipe hands with a tissue, then gloves</button>
+      </div>
+
+      <button class="confirm" id="confirm" onclick="confirmAnswer()">Confirm Answer</button>
+      <div class="feedback" id="feedback"></div>
+      <button class="continue" id="continueBtn" onclick="finishQuestion()">Continue →</button>
+    </div>
+  </section>
+
+  <!-- STEP 2: PATIENT & HISTORY -->
+  <section class="patient-scene" id="patientScene">
+    <div class="instruction">
+      <div class="small">Step 2 · Patient and history</div>
+      <h2>Get to know your patient.</h2>
+      <p>Ask the right questions before any injection or procedure.</p>
+    </div>
+    <div class="mini-progress">Patient & history · 5 pts</div>
+
+    <div class="step2-yahya" aria-label="Dr. Yahya mentor">
+      <img src="assets/dr-yahya-step2.gif" alt="Dr. Yahya">
+    </div>
+
+    <div class="speech" id="speech">
+      <div class="small">Dr. Yahya · Mentor</div>
+      <p>Ask the patient before we start.</p>
+    </div>
+
+    <div class="step2-card" id="mcq21">
+      <h3>MCQ 2.1 · Patient history</h3>
+      <div class="question">Which questions must you ask before an injection?</div>
+      <div class="options">
+        <button type="button" class="option" data-value="A" onclick="select72('A')">A. Only where the pain is</button>
+        <button type="button" class="option" data-value="B" onclick="select72('B')">B. Allergies, medical conditions, medicines, and previous injection reactions</button>
+        <button type="button" class="option" data-value="C" onclick="select72('C')">C. His job and salary</button>
+        <button type="button" class="option" data-value="D" onclick="select72('D')">D. Nothing, since he already has pain</button>
+      </div>
+      <button class="confirm" onclick="confirm21()">Confirm Answer</button>
+      <button class="skip-btn" onclick="skip21()">Skip question</button>
+      <div class="feedback" id="feedback21"></div>
+      <div class="penalty-note" id="penalty21">This mistake has been logged. A 3-point consequence will apply here, and the allergy-check warning will appear later at Step 5.</div>
+      <button class="continue" id="continue21" onclick="show22()">Continue →</button>
+    </div>
+
+    <div class="step2-card" id="mcq22">
+      <h3>MCQ 2.2 · Consent</h3>
+      <div class="question">Before starting, what do you also need from the patient?</div>
+      <div class="options">
+        <button class="option" data-value="A">A. Written or verbal consent after explaining the treatment</button>
+        <button class="option" data-value="B">B. Nothing</button>
+        <button class="option" data-value="C">C. A selfie</button>
+        <button class="option" data-value="D">D. Payment in advance</button>
+      </div>
+      <button class="confirm" onclick="confirm22()">Confirm Answer</button>
+      <div class="feedback" id="feedback22"></div>
+      <button class="continue" id="continue22" onclick="finishStep2()">Continue to Step 3 →</button>
+    </div>
+  </section>
+
+
+  <!-- STEP 3: CLINICAL DIAGNOSTIC OBSERVATION -->
+  <section class="diagnostic-scene" id="diagnosticScene">
+    <div class="instruction">
+      <div class="small">Next · Clinical examination</div>
+      <h2>Observe the diagnostic sequence.</h2>
+      <p>Watch the complete examination before continuing.</p>
+    </div>
+    <div class="mini-progress">Clinical examination · Diagnostic sequence</div>
+
+    <div class="diagnostic-card">
+      <div class="diagnostic-card-head">
+        <div>
+          <span class="diagnostic-kicker">Guided observation</span>
+          <h3>Dental Diagnostic Examination</h3>
+        </div>
+        <div class="play-count">Diagnostic reference</div>
+      </div>
+
+      <img id="diagnosticImage" class="diagnostic-video diagnostic-image" src="assets/dental-diagnostic-sequence.png" alt="Dental diagnostic examination sequence">
+
+      <div class="diagnostic-caption">
+        Review the tray, clinical tests, patient responses, and IOPA findings before moving on.
+      </div>
+
+      <button class="done-btn" id="diagnosticDone" onclick="finishDiagnostic()">Done →</button>
+    </div>
+  </section>
+
+
+  <!-- STEP 3 MCQs: after Guided Observation -->
+  <section class="step3-questions" id="step3Questions">
+    <div class="mini-progress">Clinical examination · 5 pts</div>
+
+    <div class="step3-card" id="mcq31">
+      <img class="step3-evidence evidence31" src="assets/step3-tray.png" alt="Dental examination tray">
+      <h3>MCQ 3.1 · Examination tools</h3>
+      <div class="question">Which tools do you need to examine this tooth?</div>
+      <div class="options">
+        <button class="option" data-value="A">A. Mirror, probe, cold test, percussion, and an X-ray</button>
+        <button class="option" data-value="B">B. Forceps and elevator</button>
+        <button class="option" data-value="C">C. Scaler only</button>
+        <button class="option" data-value="D">D. Rubber dam only</button>
+      </div>
+      <button class="confirm" onclick="confirm31()">Confirm Answer</button>
+      <div class="feedback" id="feedback31"></div>
+      <button class="continue" id="continue31" onclick="show32()">Continue →</button>
+    </div>
+
+    <div class="step3-card" id="mcq32">
+      <img class="step3-evidence evidence32" src="assets/step3-pain.png" alt="Patient pain response">
+      <h3>MCQ 3.2 · Cold test</h3>
+      <div class="question">The pain lingers for 40 seconds after the cold stick is removed. What does this suggest?</div>
+      <div class="options">
+        <button class="option" data-value="A">A. A healthy tooth</button>
+        <button class="option" data-value="B">B. Reversible pulpitis, since it settles in seconds</button>
+        <button class="option" data-value="C">C. Irreversible damage to the pulp</button>
+        <button class="option" data-value="D">D. A broken filling only</button>
+      </div>
+      <button class="confirm" onclick="confirm32()">Confirm Answer</button>
+      <div class="feedback" id="feedback32"></div>
+      <button class="continue" id="continue32" onclick="show33()">Continue →</button>
+    </div>
+
+    <div class="step3-card" id="mcq33">
+      <img class="step3-evidence evidence33" src="assets/step3-xray.png" alt="IOPA X-ray showing decay and root-tip finding">
+      <h3>MCQ 3.3 · Diagnosis</h3>
+      <div class="question">What is the diagnosis?</div>
+      <div class="options">
+        <button class="option" data-value="A">A. Reversible pulpitis</button>
+        <button class="option" data-value="B">B. Symptomatic irreversible pulpitis with apical periodontitis</button>
+        <button class="option" data-value="C">C. Dentinal hypersensitivity</button>
+        <button class="option" data-value="D">D. Periodontal abscess</button>
+      </div>
+      <button class="confirm" onclick="confirm33()">Confirm Answer</button>
+      <div class="feedback" id="feedback33"></div>
+      <button class="continue" id="continue33" onclick="show41()">Continue →</button>
+    </div>
+
+    <div class="step3-card step4-card" id="mcq41">
+      <h3>MCQ 4.1 · Treatment</h3>
+      <div class="question">What treatment is best?</div>
+      <div class="options">
+        <button class="option" data-value="A">A. Simple filling</button>
+        <button class="option" data-value="B">B. Root canal treatment</button>
+        <button class="option" data-value="C">C. Antibiotics and wait</button>
+        <button class="option" data-value="D">D. Observe for 6 months</button>
+      </div>
+      <button class="confirm" onclick="confirm41()">Confirm Answer</button>
+      <div class="feedback" id="feedback41"></div>
+      <button class="continue" id="continue41" onclick="finishStep4()">Finish Step 4 →</button>
+    </div>
+
+    <div class="step3-card step5-mcq-card" id="mcq51">
+      <h3>MCQ 5.1 · Local Anaesthesia</h3><div class="question">What anaesthetic and technique do you use for an upper front tooth?</div><div class="options">
+      <button class="option" data-value="A">A. 2% lignocaine with 1:80,000 adrenaline, infiltration near the tooth root</button><button class="option" data-value="B">B. Plain lignocaine, nerve block at the lower jaw</button><button class="option" data-value="C">C. Topical gel only</button><button class="option" data-value="D">D. Any injection into the tongue</button></div>
+      <button class="confirm" onclick="confirm51()">Confirm Answer</button><div class="feedback" id="feedback51"></div><button class="continue" id="continue51" onclick="show52()">Continue →</button>
+    </div>
+    <div class="step3-card step5-mcq-card" id="mcq52">
+      <h3>MCQ 5.2 · Aspiration</h3><div class="question">What must you do before pushing the injection?</div><div class="options">
+      <button class="option" data-value="A">A. Aspirate (pull back) to check you are not in a blood vessel</button><button class="option" data-value="B">B. Push fast to finish quickly</button><button class="option" data-value="C">C. Skip it to save time</button><button class="option" data-value="D">D. Warm the needle with a flame</button></div>
+      <button class="confirm" onclick="confirm52()">Confirm Answer</button><div class="feedback" id="feedback52"></div><button class="continue" id="continue52" onclick="show53()">Continue →</button>
+    </div>
+    <div class="step3-card step5-mcq-card" id="mcq53">
+      <h3>MCQ 5.3 · Dose and Speed</h3><div class="question">How much and how fast? The patient weighs 62 kg.</div><div class="options">
+      <button class="option" data-value="A">A. About 1 to 1.5 ml near the root, injected slowly over about a minute</button><button class="option" data-value="B">B. 3 cartridges, as fast as possible</button><button class="option" data-value="C">C. A few drops only</button><button class="option" data-value="D">D. 5 ml all at once</button></div>
+      <button class="confirm" onclick="confirm53()">Confirm Answer</button><div class="feedback" id="feedback53"></div><button class="continue" id="continue53" onclick="show54()">Continue →</button>
+    </div>
+    <div class="step3-card step5-mcq-card" id="mcq54">
+      <h3>MCQ 5.4 · Onset and Check</h3><div class="question">How long do you wait, and how do you check it is working?</div><div class="options">
+      <button class="option" data-value="A">A. Start straight away</button><button class="option" data-value="B">B. Wait 3 to 5 minutes, then ask about numbness and gently probe the gum</button><button class="option" data-value="C">C. Wait 30 minutes</button><button class="option" data-value="D">D. Wait 10 seconds</button></div>
+      <button class="confirm" onclick="confirm54()">Confirm Answer</button><div class="feedback" id="feedback54"></div><button class="continue" id="continue54" onclick="show61()">Continue →</button>
+    </div>
+    <div class="step3-card step5-mcq-card" id="mcq61">
+      <h3>MCQ 6.1 · Rubber Dam</h3><div class="question">Why do we use a rubber dam in a root canal?</div><div class="options">
+      <button class="option" data-value="A">A. It keeps saliva and bacteria out, protects the patient from swallowing instruments and irrigant</button><button class="option" data-value="B">B. It looks neat</button><button class="option" data-value="C">C. It speeds up the injection</button><button class="option" data-value="D">D. It is only for children</button></div>
+      <button class="confirm" onclick="confirm61()">Confirm Answer</button><div class="feedback" id="feedback61"></div><button class="continue" id="continue61" onclick="showStep7()">Continue to Step 7 →</button>
+    </div>
+
+    <!-- STEP 7: ACCESS OPENING MINI-GAME -->
+    <div class="step7-card" id="step7Card">
+      <div class="step7-header">
+        <div>
+          <div class="step7-kicker">STEP 7 · ACCESS OPENING</div>
+          <h2>Access Opening</h2>
+          <p>Open the pulp chamber carefully while controlling depth, pressure, and heat.</p>
+        </div>
+        <div class="step7-points">12 pts</div>
+      </div>
+      <div class="step7-game-wrap">
+        <iframe id="accessOpeningGame" title="Access Opening Root Canal Mini-Game" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
+&lt;title&gt;Access Opening: Root Canal Mini-Game&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#fff;--ink:#1c2430;--mut:#5b6573;--line:#e3e6ea;--acc:#0f766e;--bad:#c0392b;--warn:#b7791f;--soft:#f5f7f9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=&quot;light&quot;]){--bg:#14181d;--ink:#e8ecf1;--mut:#9aa5b1;--line:#2a323b;--soft:#1d232a;--acc:#34b3a6}}
+:root[data-theme=&quot;dark&quot;]{--bg:#14181d;--ink:#e8ecf1;--mut:#9aa5b1;--line:#2a323b;--soft:#1d232a;--acc:#34b3a6}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,&quot;Segoe UI&quot;,Roboto,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 32px}
+h1{font-size:22px;margin:0 0 2px;font-weight:650}
+.sub{color:var(--mut);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.stage{background:#fff;border:1px solid var(--line);border-radius:12px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage svg{display:block;width:100%;height:auto}
+.panel{display:flex;flex-direction:column;gap:14px}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.lbl{font-weight:600}.mut{color:var(--mut);font-size:13px}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--soft);border:1px solid var(--line);font-size:13px;font-weight:600}
+#msg{margin:6px 0 0;min-height:48px}
+.ruler{position:relative;height:12px;border-radius:6px;margin:10px 0 4px;overflow:hidden;
+background:linear-gradient(90deg,#e8ecf0 0 46%,#f3d9a0 46% 61.5%,#8fd0b8 61.5% 76.9%,#f1a9a0 76.9% 100%)}
+.ruler i{position:absolute;top:-2px;bottom:-2px;width:3px;background:#1c2430;left:0}
+.bar{height:10px;border-radius:5px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:var(--acc)}
+#heat b{background:#e0a030}
+input[type=range]{width:100%;accent-color:var(--acc);margin:8px 0 2px}
+.btn{font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:12px 14px;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.primary:disabled{background:var(--soft);color:var(--mut);border-color:var(--line)}
+#cutBtn{width:100%;padding:18px;font-size:17px;touch-action:none;-webkit-touch-callout:none}
+#cutBtn.on{background:#0b5a54;border-color:#0b5a54}
+.btn:focus-visible,input:focus-visible{outline:3px solid #2b6cb0;outline-offset:2px}
+.warn{color:var(--bad);font-weight:600;min-height:20px;font-size:14px}
+#res{display:none}.score{font-size:30px;font-weight:700;margin:2px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:5px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:600}
+.crit{color:var(--bad);font-weight:650;margin:8px 0 0}
+.drip{animation:drip 1.6s ease-in infinite}
+@keyframes drip{from{transform:translateY(0);opacity:1}to{transform:translateY(34px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.drip{animation:none}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;h1&gt;Access opening, tooth 46&lt;/h1&gt;
+&lt;p class=&quot;sub&quot;&gt;Drill straight down through the chewing surface to open the pulp chamber without cutting too deep.&lt;/p&gt;
+&lt;div class=&quot;grid&quot;&gt;
+&lt;div class=&quot;stage&quot; id=&quot;stage&quot;&gt;
+&lt;svg viewBox=&quot;0 0 560 470&quot; role=&quot;img&quot; aria-label=&quot;Cross-section of a lower molar with a dental handpiece drilling straight down from the chewing surface&quot;&gt;
+&lt;defs&gt;
+&lt;clipPath id=&quot;tc&quot;&gt;&lt;path d=&quot;M178 240C178 220 190 206 208 206C228 206 244 222 280 224C316 222 332 206 352 206C370 206 382 220 382 240C382 270 376 300 372 322C372 360 366 410 356 448C352 456 342 456 338 446C324 410 312 372 308 346C300 338 260 338 252 346C248 372 236 410 222 446C218 456 208 456 204 448C194 410 188 360 188 322C184 300 178 270 178 240Z&quot;/&gt;&lt;/clipPath&gt;
+&lt;clipPath id=&quot;cr&quot;&gt;&lt;rect x=&quot;0&quot; y=&quot;0&quot; width=&quot;560&quot; height=&quot;322&quot;/&gt;&lt;/clipPath&gt;
+&lt;/defs&gt;
+&lt;path d=&quot;M178 240C178 220 190 206 208 206C228 206 244 222 280 224C316 222 332 206 352 206C370 206 382 220 382 240C382 270 376 300 372 322C372 360 366 410 356 448C352 456 342 456 338 446C324 410 312 372 308 346C300 338 260 338 252 346C248 372 236 410 222 446C218 456 208 456 204 448C194 410 188 360 188 322C184 300 178 270 178 240Z&quot; fill=&quot;#f1d9a2&quot; stroke=&quot;#b9a468&quot; stroke-width=&quot;1.5&quot;/&gt;
+&lt;g clip-path=&quot;url(#tc)&quot;&gt;&lt;path d=&quot;M178 240C178 220 190 206 208 206C228 206 244 222 280 224C316 222 332 206 352 206C370 206 382 220 382 240C382 270 376 300 372 322C372 360 366 410 356 448C352 456 342 456 338 446C324 410 312 372 308 346C300 338 260 338 252 346C248 372 236 410 222 446C218 456 208 456 204 448C194 410 188 360 188 322C184 300 178 270 178 240Z&quot; fill=&quot;none&quot; stroke=&quot;#cfe0ee&quot; stroke-width=&quot;20&quot; clip-path=&quot;url(#cr)&quot;/&gt;&lt;/g&gt;
+&lt;line x1=&quot;150&quot; y1=&quot;322&quot; x2=&quot;410&quot; y2=&quot;322&quot; stroke=&quot;#9aa5b1&quot; stroke-dasharray=&quot;4 4&quot;/&gt;
+&lt;text x=&quot;414&quot; y=&quot;326&quot; font-size=&quot;12&quot; fill=&quot;#5b6573&quot;&gt;Gum line&lt;/text&gt;
+&lt;g clip-path=&quot;url(#tc)&quot;&gt;&lt;path id=&quot;hole&quot; d=&quot;&quot; fill=&quot;#fbf7ef&quot; stroke=&quot;#a89a78&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;/g&gt;
+&lt;g id=&quot;pulp&quot; fill=&quot;#f4b6b6&quot; stroke=&quot;#d98a8a&quot; stroke-width=&quot;1&quot;&gt;&lt;path d=&quot;M236 274C236 260 324 260 324 274L328 306C328 322 312 326 300 322L260 322C248 326 232 322 232 306Z&quot;/&gt;
+&lt;path d=&quot;M262 320C250 345 220 380 214 440M298 320C310 345 340 380 346 440&quot; fill=&quot;none&quot; stroke-width=&quot;7&quot; stroke-linecap=&quot;round&quot; id=&quot;canals&quot;/&gt;&lt;/g&gt;
+&lt;g id=&quot;blood&quot; style=&quot;display:none&quot;&gt;&lt;circle class=&quot;drip&quot; cx=&quot;270&quot; cy=&quot;350&quot; r=&quot;5&quot; fill=&quot;#b3202b&quot;/&gt;&lt;circle class=&quot;drip&quot; cx=&quot;282&quot; cy=&quot;352&quot; r=&quot;4&quot; fill=&quot;#b3202b&quot; style=&quot;animation-delay:.5s&quot;/&gt;&lt;circle class=&quot;drip&quot; cx=&quot;292&quot; cy=&quot;350&quot; r=&quot;5&quot; fill=&quot;#b3202b&quot; style=&quot;animation-delay:1s&quot;/&gt;&lt;/g&gt;
+&lt;g font-size=&quot;12&quot; fill=&quot;#5b6573&quot;&gt;&lt;text x=&quot;24&quot; y=&quot;232&quot;&gt;Enamel&lt;/text&gt;&lt;line x1=&quot;72&quot; y1=&quot;228&quot; x2=&quot;190&quot; y2=&quot;228&quot; stroke=&quot;#9aa5b1&quot;/&gt;&lt;text x=&quot;24&quot; y=&quot;294&quot;&gt;Dentin&lt;/text&gt;&lt;line x1=&quot;72&quot; y1=&quot;290&quot; x2=&quot;204&quot; y2=&quot;290&quot; stroke=&quot;#9aa5b1&quot;/&gt;&lt;text x=&quot;24&quot; y=&quot;382&quot;&gt;Pulp&lt;/text&gt;&lt;line x1=&quot;56&quot; y1=&quot;378&quot; x2=&quot;222&quot; y2=&quot;378&quot; stroke=&quot;#9aa5b1&quot;/&gt;&lt;/g&gt;
+&lt;g id=&quot;hp&quot;&gt;&lt;g id=&quot;burRound&quot;&gt;&lt;rect x=&quot;4&quot; y=&quot;-2&quot; width=&quot;62&quot; height=&quot;4&quot; fill=&quot;#9aa3ad&quot;/&gt;&lt;circle cx=&quot;0&quot; cy=&quot;0&quot; r=&quot;7&quot; fill=&quot;#6d7783&quot;/&gt;&lt;/g&gt;
+&lt;g id=&quot;burEndo&quot; style=&quot;display:none&quot;&gt;&lt;path d=&quot;M3 -5L66 -3L66 3L3 5Q-5 0 3 -5Z&quot; fill=&quot;#6d7783&quot;/&gt;&lt;/g&gt;
+&lt;rect x=&quot;64&quot; y=&quot;-15&quot; width=&quot;48&quot; height=&quot;30&quot; rx=&quot;7&quot; fill=&quot;#e3e7ec&quot; stroke=&quot;#9aa3ad&quot;/&gt;&lt;rect x=&quot;110&quot; y=&quot;-9&quot; width=&quot;90&quot; height=&quot;18&quot; rx=&quot;8&quot; fill=&quot;#cfd5dc&quot; stroke=&quot;#9aa3ad&quot;/&gt;&lt;/g&gt;
+&lt;g transform=&quot;translate(478 130)&quot;&gt;&lt;rect x=&quot;-66&quot; y=&quot;-56&quot; width=&quot;132&quot; height=&quot;112&quot; rx=&quot;30&quot; fill=&quot;#fff&quot; stroke=&quot;#9aa5b1&quot;/&gt;&lt;path id=&quot;shape&quot; d=&quot;&quot; fill=&quot;#fbf7ef&quot; stroke=&quot;#8a7d62&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;text y=&quot;86&quot; text-anchor=&quot;middle&quot; font-size=&quot;12&quot; fill=&quot;#5b6573&quot;&gt;Chewing surface view&lt;/text&gt;&lt;/g&gt;
+&lt;/svg&gt;
+&lt;/div&gt;
+&lt;div class=&quot;panel&quot;&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lbl&quot;&gt;Current bur&lt;/span&gt;&lt;span class=&quot;chip&quot; id=&quot;burName&quot;&gt;Round bur&lt;/span&gt;&lt;/div&gt;
+&lt;p id=&quot;msg&quot;&gt;&lt;/p&gt;
+&lt;div id=&quot;rulerWrap&quot;&gt;&lt;div class=&quot;ruler&quot;&gt;&lt;i id=&quot;mark&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;div class=&quot;row mut&quot;&gt;&lt;span&gt;Cut time &lt;b id=&quot;tm&quot;&gt;0.0&lt;/b&gt; s&lt;/span&gt;&lt;span&gt;Green: best place to stop&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div id=&quot;smWrap&quot; style=&quot;display:none&quot;&gt;&lt;div class=&quot;bar&quot;&gt;&lt;b id=&quot;smBar&quot;&gt;&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;mut&quot; style=&quot;margin-top:4px&quot;&gt;Smoothing the walls&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lbl&quot;&gt;Pressure&lt;/span&gt;&lt;span&gt;&lt;b id=&quot;band&quot;&gt;Ideal&lt;/b&gt; &lt;span class=&quot;mut&quot; id=&quot;src&quot;&gt;slider&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;input id=&quot;pr&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;50&quot; aria-label=&quot;Pressure&quot;&gt;
+&lt;div class=&quot;mut&quot;&gt;Scroll over the tooth, drag the slider, or press on a Force Touch trackpad in Safari.&lt;/div&gt;
+&lt;div class=&quot;row&quot; style=&quot;margin-top:10px&quot;&gt;&lt;span class=&quot;lbl&quot;&gt;Heat&lt;/span&gt;&lt;span class=&quot;mut&quot;&gt;Heavy: &lt;b id=&quot;hv&quot;&gt;0.0&lt;/b&gt; s&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;bar&quot; id=&quot;heat&quot;&gt;&lt;b id=&quot;heatBar&quot;&gt;&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;warn&quot; id=&quot;wn&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;button class=&quot;btn primary&quot; id=&quot;cutBtn&quot;&gt;Hold to cut&lt;/button&gt;
+&lt;button class=&quot;btn&quot; id=&quot;swBtn&quot; disabled&gt;Switch to Endo-Z bur&lt;/button&gt;
+&lt;div class=&quot;box&quot; id=&quot;res&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;Result&lt;/div&gt;&lt;div class=&quot;score&quot; id=&quot;tot&quot;&gt;&lt;/div&gt;&lt;table id=&quot;tbl&quot;&gt;&lt;/table&gt;&lt;p class=&quot;crit&quot; id=&quot;crit&quot;&gt;&lt;/p&gt;&lt;p class=&quot;mut&quot; id=&quot;tele&quot;&gt;&lt;/p&gt;&lt;button class=&quot;btn primary&quot; id=&quot;again&quot; style=&quot;width:100%;margin-top:8px&quot;&gt;Try again&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const $=id=&gt;document.getElementById(id);
+const clamp=(v,a,b)=&gt;Math.max(a,Math.min(b,v));
+const HOLE=[&quot;&quot;,&quot;M258 200L302 200L298 236L262 236Z&quot;,&quot;M254 200L306 200L300 262L260 262Z&quot;,&quot;M246 200L314 200L322 262L322 296L238 296L238 262Z&quot;,&quot;M246 200L314 200L316 350L244 350Z&quot;];
+const DEPTH=[214,236,262,296,345];
+const MSG=[&quot;Hold the cut button. Keep steady, ideal pressure straight down on the chewing surface.&quot;,&quot;Cutting through the enamel.&quot;,&quot;Drop-in: the bur has entered the chamber roof. Ease off and keep going gently.&quot;,&quot;Roof removed and the pulp chamber is visible. Release now and switch to the Endo-Z bur.&quot;,&quot;Too deep. The chamber floor is perforated and the tooth is bleeding.&quot;];
+const MULT={Light:.5,Ideal:1,Heavy:1.6};
+const NOISE=[[7,-9],[-10,6],[9,8],[-7,-10],[10,-5],[-8,9]];
+const TRI=[[0,-40],[17,-7],[34,26],[0,26],[-34,26],[-17,-7]];
+let S,ac;
+function reset(){S={phase:1,eff:0,sm:0,p:50,src:&quot;slider&quot;,cut:false,heat:0,heavy:0,maxHeat:0,holds:0,stage:0,over:false,done:false,tip:214,access:0};
+$(&quot;burRound&quot;).style.display=&quot;&quot;;$(&quot;burEndo&quot;).style.display=&quot;none&quot;;$(&quot;burName&quot;).textContent=&quot;Round bur&quot;;
+$(&quot;rulerWrap&quot;).style.display=&quot;&quot;;$(&quot;smWrap&quot;).style.display=&quot;none&quot;;$(&quot;res&quot;).style.display=&quot;none&quot;;$(&quot;pr&quot;).value=50;$(&quot;blood&quot;).style.display=&quot;none&quot;;$(&quot;pulp&quot;).setAttribute(&quot;fill&quot;,&quot;#f4b6b6&quot;);$(&quot;pulp&quot;).setAttribute(&quot;stroke&quot;,&quot;#d98a8a&quot;)}
+reset();
+const band=()=&gt;S.p&lt;33?&quot;Light&quot;:S.p&lt;67?&quot;Ideal&quot;:&quot;Heavy&quot;;
+function setP(v,src){S.p=clamp(v,0,100);S.src=src;$(&quot;pr&quot;).value=S.p}
+function sound(f,d,type){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type||&quot;square&quot;;o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const start=e=&gt;{if(S.done||(S.over&amp;&amp;S.phase===1))return;if(!S.cut){S.holds++;if(window.parent!==window)window.parent.postMessage({source:&quot;denta-access-opening&quot;,type:&quot;cut-start&quot;},&quot;*&quot;);}S.cut=true;$(&quot;cutBtn&quot;).classList.add(&quot;on&quot;);if(ac&amp;&amp;ac.state===&quot;suspended&quot;)ac.resume()};
+const stop=()=&gt;{S.cut=false;$(&quot;cutBtn&quot;).classList.remove(&quot;on&quot;)};
+[&quot;cutBtn&quot;,&quot;stage&quot;].forEach(id=&gt;$(id).addEventListener(&quot;pointerdown&quot;,start));
+addEventListener(&quot;pointerup&quot;,stop);addEventListener(&quot;pointercancel&quot;,stop);addEventListener(&quot;blur&quot;,stop);
+addEventListener(&quot;keydown&quot;,e=&gt;{if(e.code===&quot;Space&quot;&amp;&amp;e.target.tagName!==&quot;INPUT&quot;){e.preventDefault();if(!e.repeat)start()}});
+addEventListener(&quot;keyup&quot;,e=&gt;{if(e.code===&quot;Space&quot;)stop()});
+$(&quot;stage&quot;).addEventListener(&quot;wheel&quot;,e=&gt;{e.preventDefault();setP(S.p-e.deltaY*.15,&quot;scroll&quot;)},{passive:false});
+$(&quot;stage&quot;).addEventListener(&quot;webkitmouseforcechanged&quot;,e=&gt;setP(e.webkitForce/3*100,&quot;force touch&quot;));
+$(&quot;stage&quot;).addEventListener(&quot;pointermove&quot;,e=&gt;{if(e.pointerType===&quot;pen&quot;&amp;&amp;S.cut)setP(e.pressure*100,&quot;stylus&quot;)});
+$(&quot;pr&quot;).addEventListener(&quot;input&quot;,e=&gt;setP(+e.target.value,&quot;slider&quot;));
+$(&quot;swBtn&quot;).addEventListener(&quot;click&quot;,()=&gt;{if(S.phase!==1||S.stage&lt;2||S.over)return;S.phase=2;S.access=S.stage===3?6:3;stop();
+$(&quot;burRound&quot;).style.display=&quot;none&quot;;$(&quot;burEndo&quot;).style.display=&quot;&quot;;$(&quot;burName&quot;).textContent=&quot;Endo-Z (safe-ended)&quot;;$(&quot;rulerWrap&quot;).style.display=&quot;none&quot;;$(&quot;smWrap&quot;).style.display=&quot;&quot;});
+$(&quot;again&quot;).addEventListener(&quot;click&quot;,reset);
+function sp(pts){const n=pts.length,m=(a,b)=&gt;[(a[0]+b[0])/2,(a[1]+b[1])/2];let s=m(pts[n-1],pts[0]),d=&quot;M&quot;+s[0]+&quot; &quot;+s[1];for(let i=0;i&lt;n;i++){const e=m(pts[i],pts[(i+1)%n]);d+=&quot;Q&quot;+pts[i][0]+&quot; &quot;+pts[i][1]+&quot; &quot;+e[0]+&quot; &quot;+e[1]}return d+&quot;Z&quot;}
+function shape(){const k=S.phase===2?1.15-.15*S.sm:[0,.3,.55,1.15,1.35][S.stage],r=S.phase===2?1-S.sm:1;
+if(S.phase===1&amp;&amp;S.stage===0){$(&quot;shape&quot;).setAttribute(&quot;d&quot;,&quot;&quot;);return}
+$(&quot;shape&quot;).setAttribute(&quot;d&quot;,sp(TRI.map((p,i)=&gt;[p[0]*k+NOISE[i][0]*r*k,p[1]*k+NOISE[i][1]*r*k])));
+$(&quot;shape&quot;).setAttribute(&quot;fill&quot;,S.stage&gt;=4?&quot;#b3202b&quot;:S.stage&gt;=3||S.phase===2?&quot;#e9868d&quot;:&quot;#fbf7ef&quot;)}
+function finish(){S.done=true;stop();const sh=3,pc=Math.max(0,3-Math.floor(S.heavy)),tot=S.access+sh+pc;
+$(&quot;tot&quot;).textContent=tot+&quot; / 12&quot;;$(&quot;tbl&quot;).innerHTML=&quot;&lt;tr&gt;&lt;td&gt;Access opening&lt;/td&gt;&lt;td&gt;&quot;+S.access+&quot; / 6&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Wall shape (Endo-Z)&lt;/td&gt;&lt;td&gt;&quot;+sh+&quot; / 3&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Pressure and heat control&lt;/td&gt;&lt;td&gt;&quot;+pc+&quot; / 3&lt;/td&gt;&lt;/tr&gt;&quot;;
+$(&quot;crit&quot;).textContent=&quot;&quot;;$(&quot;tele&quot;).textContent=&quot;Holds: &quot;+S.holds+&quot;. Time under heavy pressure: &quot;+S.heavy.toFixed(1)+&quot; s. Peak heat: &quot;+Math.round(S.maxHeat*100)+&quot;%.&quot;;$(&quot;res&quot;).style.display=&quot;block&quot;;if(window.parent!==window)window.parent.postMessage({source:&quot;denta-access-opening&quot;,type:&quot;game-complete&quot;,result:{score:tot,maxScore:12,breakdown:[{label:&quot;Access opening&quot;,score:S.access,maxScore:6},{label:&quot;Wall shape (Endo-Z)&quot;,score:sh,maxScore:3},{label:&quot;Pressure and heat control&quot;,score:pc,maxScore:3}],telemetry:$(&quot;tele&quot;).textContent,critical:$(&quot;crit&quot;).textContent}},&quot;*&quot;);$(&quot;res&quot;).scrollIntoView({block:&quot;nearest&quot;,behavior:&quot;smooth&quot;})}
+function fail(){S.over=true;stop();sound(140,.4,&quot;sawtooth&quot;);$(&quot;tot&quot;).textContent=&quot;0 / 12&quot;;$(&quot;tbl&quot;).innerHTML=&quot;&lt;tr&gt;&lt;td&gt;Access opening&lt;/td&gt;&lt;td&gt;0 / 6&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Wall shape (Endo-Z)&lt;/td&gt;&lt;td&gt;0 / 3&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Pressure and heat control&lt;/td&gt;&lt;td&gt;0 / 3&lt;/td&gt;&lt;/tr&gt;&quot;;
+$(&quot;crit&quot;).textContent=&quot;Critical error: the chamber floor was perforated. Stop in the green zone and switch burs.&quot;;$(&quot;tele&quot;).textContent=&quot;Holds: &quot;+S.holds+&quot;. Time under heavy pressure: &quot;+S.heavy.toFixed(1)+&quot; s.&quot;;$(&quot;res&quot;).style.display=&quot;block&quot;}
+let last=performance.now();
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;const b=band(),live=S.cut&amp;&amp;!S.done&amp;&amp;!(S.over&amp;&amp;S.phase===1);
+if(live){const m=MULT[b];if(S.phase===1){S.eff+=dt*m;const ns=S.eff&lt;1?0:S.eff&lt;3?1:S.eff&lt;4?2:S.eff&lt;=5?3:4;if(ns!==S.stage){S.stage=ns;if(ns===2)sound(1300,.04);if(ns===4)fail()}}
+else{S.sm=Math.min(1,S.sm+dt*m/3);if(S.sm&gt;=1&amp;&amp;!S.done)finish()}
+if(b===&quot;Heavy&quot;)S.heavy+=dt;S.heat+=(b===&quot;Heavy&quot;?.35:b===&quot;Ideal&quot;?.04:0)*dt}else S.heat-=.25*dt;
+S.heat=clamp(S.heat,0,1);S.maxHeat=Math.max(S.maxHeat,S.heat);
+const tgt=S.phase===1?DEPTH[S.stage]:285;S.tip+=(tgt-S.tip)*Math.min(1,dt*6);
+const sh=live?(Math.random()-.5)*1.6:0;$(&quot;hp&quot;).setAttribute(&quot;transform&quot;,&quot;translate(&quot;+(280+sh)+&quot; &quot;+(S.tip+sh)+&quot;) rotate(-90)&quot;);
+$(&quot;hole&quot;).setAttribute(&quot;d&quot;,HOLE[S.phase===2?Math.max(S.stage,3):S.stage]);
+const open=S.stage&gt;=3||S.phase===2;$(&quot;pulp&quot;).setAttribute(&quot;fill&quot;,open?&quot;#d6303b&quot;:&quot;#f4b6b6&quot;);$(&quot;pulp&quot;).setAttribute(&quot;stroke&quot;,open?&quot;#b3202b&quot;:&quot;#d98a8a&quot;);$(&quot;blood&quot;).style.display=S.stage&gt;=4?&quot;&quot;:&quot;none&quot;;
+shape();$(&quot;msg&quot;).textContent=S.phase===2?(S.done?&quot;Walls smooth. The opening is now a rounded triangle.&quot;:&quot;Hold to smooth the walls. The safe-ended tip cannot cut the floor.&quot;):MSG[S.stage];
+$(&quot;tm&quot;).textContent=S.eff.toFixed(1);$(&quot;mark&quot;).style.left=clamp(S.eff/6.5*100,0,99)+&quot;%&quot;;$(&quot;smBar&quot;).style.width=S.sm*100+&quot;%&quot;;
+$(&quot;band&quot;).textContent=b;$(&quot;src&quot;).textContent=S.src;$(&quot;hv&quot;).textContent=S.heavy.toFixed(1);$(&quot;heatBar&quot;).style.width=S.heat*100+&quot;%&quot;;
+$(&quot;wn&quot;).textContent=(b===&quot;Heavy&quot;&amp;&amp;live)||S.heat&gt;.6?&quot;Heat warning: ease off the pressure.&quot;:&quot;&quot;;
+$(&quot;swBtn&quot;).disabled=!(S.phase===1&amp;&amp;S.stage&gt;=2&amp;&amp;!S.over);
+$(&quot;cutBtn&quot;).disabled=S.done||(S.over&amp;&amp;S.phase===1);
+requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+      </div>
+      <div id="step7GameStatus" class="step7-game-status" aria-live="polite"></div>
+      <button id="step7GameContinue" class="step7-next-btn" onclick="showStep7Mcqs()" style="display:none">Continue to MCQ 7.1 →</button>
+    </div>
+
+    <!-- STEP 7 MCQs: after Access Opening mini-game -->
+    <section class="step7-questions" id="step7Questions">
+      <div class="step3-card step7-mcq-card" id="mcq71">
+        <h3>MCQ 7.1 · Entry bur</h3>
+        <div class="question">Which bur is used to enter the tooth?</div>
+        <div class="options">
+          <button type="button" class="option" data-value="A" onclick="select71('A')">A. A small round bur with water spray in a high-speed handpiece</button>
+          <button type="button" class="option" data-value="B" onclick="select71('B')">B. A large wheel bur, no water</button>
+          <button type="button" class="option" data-value="C" onclick="select71('C')">C. A scaler</button>
+          <button type="button" class="option" data-value="D" onclick="select71('D')">D. A file</button>
+        </div>
+        <button class="confirm" onclick="confirm71()">Confirm Answer</button>
+        <div class="feedback" id="feedback71"></div>
+        <button class="continue" id="continue71" onclick="show72()">Continue →</button>
+      </div>
+
+      <div class="step3-card step7-mcq-card" id="mcq72">
+        <h3>MCQ 7.2 · Refining the opening</h3>
+        <div class="question">Which bur do you use to refine the opening without cutting the floor?</div>
+        <div class="options">
+          <button type="button" class="option" data-value="A" onclick="select72('A')">A. A safe-ended bur such as the Endo-Z</button>
+          <button type="button" class="option" data-value="B" onclick="select72('B')">B. Another large round bur</button>
+          <button type="button" class="option" data-value="C" onclick="select72('C')">C. A diamond disc</button>
+          <button type="button" class="option" data-value="D" onclick="select72('D')">D. A drill with no water</button>
+        </div>
+        <button class="confirm" onclick="confirm72()">Confirm Answer</button>
+        <div class="feedback" id="feedback72"></div>
+        <button class="continue" id="continue72" onclick="show81()">Continue to MCQ 8.1 →</button>
+      </div>
+
+      <div class="step3-card step89-mcq-card" id="mcq81">
+        <img class="step89-evidence" src="assets/mcq8-barbed-broach.png" alt="Barbed broach procedure sequence">
+        <div class="step89-content">
+          <h3>MCQ 8.1 · Barbed broach</h3>
+          <div class="question">How do you use the barbed broach?</div>
+          <div class="options">
+            <button type="button" class="option" data-value="A" onclick="select81('A')">A. Push it forcefully to the tip, then snap it off</button>
+            <button type="button" class="option" data-value="B" onclick="select81('B')">B. Insert gently so it does not bind, twist it, and pull out the pulp</button>
+            <button type="button" class="option" data-value="C" onclick="select81('C')">C. Jam in the biggest size</button>
+            <button type="button" class="option" data-value="D" onclick="select81('D')">D. Use it as a probe to check the tooth</button>
+          </div>
+          <button class="confirm" onclick="confirm81()">Confirm Answer</button>
+          <div class="feedback" id="feedback81"></div>
+          <button class="continue" id="continue81" onclick="show91()">Continue to MCQ 9.1 →</button>
+        </div>
+      </div>
+
+      <div class="step3-card step89-mcq-card" id="mcq91">
+        <img class="step89-evidence" src="assets/mcq9-working-length.png" alt="Root canal working length procedure and X-ray">
+        <div class="step89-content">
+          <h3>MCQ 9.1 · Working length</h3>
+          <div class="question">How far into the canal should the file go?</div>
+          <div class="options">
+            <button type="button" class="option" data-value="A" onclick="select91('A')">A. Past the root tip, into the bone</button>
+            <button type="button" class="option" data-value="B" onclick="select91('B')">B. About 0.5 to 1 mm short of the root tip on the X-ray</button>
+            <button type="button" class="option" data-value="C" onclick="select91('C')">C. Only halfway</button>
+            <button type="button" class="option" data-value="D" onclick="select91('D')">D. Right at the crown</button>
+          </div>
+          <button class="confirm" onclick="confirm91()">Confirm Answer</button>
+          <div class="feedback" id="feedback91"></div>
+          <button class="continue" id="continue91" onclick="showStep10()">Continue to Step 10 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 10: CLEANING AND SHAPING MINI-GAME -->
+    <div class="step7-card" id="step10Card">
+      <div class="step7-header">
+        <div>
+          <div class="step7-kicker">STEP 10 · CLEANING AND SHAPING</div>
+          <h2>Cleaning and Shaping</h2>
+          <p>Work through the files in sequence, control pressure, and irrigate between files.</p>
+        </div>
+        <div class="step7-points">12 pts</div>
+      </div>
+      <div class="step7-game-wrap">
+        <iframe id="cleaningShapingGame" title="Cleaning and Shaping Root Canal Mini-Game" src="cleaning-shaping-v2.html"></iframe>
+      </div>
+      <div id="step10GameStatus" class="step7-game-status" aria-live="polite"></div>
+      <button id="step10GameContinue" class="step7-next-btn" onclick="showSteps11to13()" style="display:none">Continue to Steps 11–13 →</button>
+    </div>
+
+    <!-- STEPS 11–13: PROCEDURE OVERVIEW -->
+    <div class="step7-card step11-13-card" id="step11to13Card">
+      <div class="step7-header">
+        <div>
+          <div class="step7-kicker">STEPS 11–13 · DRYING, FILLING AND SEALING</div>
+          <h2>Complete the root canal treatment</h2>
+          <p>Review all three sequences, then scroll down to continue to the questions.</p>
+        </div>
+        <div class="step7-points">14 pts</div>
+      </div>
+      <div class="step11-13-images">
+        <img src="assets/step11-drying-master-cone.png" alt="Step 11: dry the canal and fit the master cone to working length">
+        <img src="assets/step12-filling-canal.png" alt="Step 12: fill the canal with gutta-percha and sealer">
+        <img src="assets/step13-sealing-tooth.png" alt="Step 13: seal the access cavity to protect the root filling">
+      </div>
+      <button class="step7-next-btn" onclick="showPost10Mcqs()">Continue to Questions →</button>
+    </div>
+
+    <!-- MCQs: CLEANING, DRYING, FILLING AND SEALING -->
+    <section class="step7-questions" id="postProcedureQuestions">
+      <div class="step3-card step7-mcq-card post10-mcq-card" id="mcq101">
+        <h3>MCQ 10.1 · File sequence</h3>
+        <div class="question">In what order do you use the files?</div>
+        <div class="options">
+          <button type="button" class="option" data-value="A" onclick="selectPost10('mcq101','A')">A. Smallest to larger, one size at a time</button>
+          <button type="button" class="option" data-value="B" onclick="selectPost10('mcq101','B')">B. Largest first</button>
+          <button type="button" class="option" data-value="C" onclick="selectPost10('mcq101','C')">C. Jump from size 15 to size 40</button>
+          <button type="button" class="option" data-value="D" onclick="selectPost10('mcq101','D')">D. Only the biggest file</button>
+        </div>
+        <button class="confirm" onclick="confirmPost10('mcq101','10.1','A','feedback101','continue101','Correct — gradual enlargement is safe and controlled.','Not quite — enlarge gradually, one size at a time.')">Confirm Answer</button>
+        <div class="feedback" id="feedback101"></div>
+        <button class="continue" id="continue101" onclick="showPost10Question('mcq102')">Continue →</button>
+      </div>
+
+      <div class="step3-card step7-mcq-card post10-mcq-card" id="mcq102">
+        <h3>MCQ 10.2 · Irrigation</h3>
+        <div class="question">What do you flush the canal with?</div>
+        <div class="options">
+          <button type="button" class="option" data-value="A" onclick="selectPost10('mcq102','A')">A. Plain tap water only</button>
+          <button type="button" class="option" data-value="B" onclick="selectPost10('mcq102','B')">B. 3% sodium hypochlorite between files, then EDTA at the end to remove the smear layer</button>
+          <button type="button" class="option" data-value="C" onclick="selectPost10('mcq102','C')">C. Strong acid</button>
+          <button type="button" class="option" data-value="D" onclick="selectPost10('mcq102','D')">D. Alcohol</button>
+        </div>
+        <button class="confirm" onclick="confirmPost10('mcq102','10.2','B','feedback102','continue102','Correct — sodium hypochlorite dissolves tissue and kills bacteria; EDTA removes the smear layer.','Not quite — use sodium hypochlorite between files and EDTA at the end to remove the smear layer.')">Confirm Answer</button>
+        <div class="feedback" id="feedback102"></div>
+        <button class="continue" id="continue102" onclick="showPost10Question('mcq103')">Continue →</button>
+      </div>
+
+      <div class="step3-card step7-mcq-card post10-mcq-card" id="mcq103">
+        <h3>MCQ 10.3 · Irrigation needle</h3>
+        <div class="question">How do you place the irrigation needle?</div>
+        <div class="options">
+          <button type="button" class="option" data-value="A" onclick="selectPost10('mcq103','A')">A. Wedge it tightly and push hard</button>
+          <button type="button" class="option" data-value="B" onclick="selectPost10('mcq103','B')">B. Loosely, a little short of working length, gently pushing the plunger</button>
+          <button type="button" class="option" data-value="C" onclick="selectPost10('mcq103','C')">C. Past the root tip</button>
+          <button type="button" class="option" data-value="D" onclick="selectPost10('mcq103','D')">D. Outside the tooth</button>
+        </div>
+        <button class="confirm" onclick="confirmPost10('mcq103','10.3','B','feedback103','continue103','Correct — keep the needle loose and short of working length, and inject gently.','Not quite — keep the needle loose and short of working length, and inject gently.')">Confirm Answer</button>
+        <div class="feedback" id="feedback103"></div>
+        <button class="continue" id="continue103" onclick="showPost10Question('mcq111')">Continue →</button>
+      </div>
+
+      <div class="step3-card step7-mcq-card post10-mcq-card" id="mcq111">
+        <h3>MCQ 11.1 · Drying</h3>
+        <div class="question">When is the canal dry enough?</div>
+        <div class="options">
+          <button type="button" class="option" data-value="A" onclick="selectPost10('mcq111','A')">A. When the paper point comes out clean and dry</button>
+          <button type="button" class="option" data-value="B" onclick="selectPost10('mcq111','B')">B. After one paper point regardless</button>
+          <button type="button" class="option" data-value="C" onclick="selectPost10('mcq111','C')">C. When it looks wet</button>
+          <button type="button" class="option" data-value="D" onclick="selectPost10('mcq111','D')">D. Never, it cannot be dried</button>
+        </div>
+        <button class="confirm" onclick="confirmPost10('mcq111','11.1','A','feedback111','continue111','Correct — a clean, dry paper point indicates the canal is dry; moisture can weaken the seal.','Not quite — the paper point should come out clean and dry because moisture can weaken the seal.')">Confirm Answer</button>
+        <div class="feedback" id="feedback111"></div>
+        <button class="continue" id="continue111" onclick="showPost10Question('mcq112')">Continue →</button>
+      </div>
+
+      <div class="step3-card step7-mcq-card post10-mcq-card" id="mcq112">
+        <h3>MCQ 11.2 · Master cone fit</h3>
+        <div class="question">The cone fits to the working length and resists slight pulling back. What does this mean?</div>
+        <div class="options">
+          <button type="button" class="option" data-value="A" onclick="selectPost10('mcq112','A')">A. Wrong size, start again</button>
+          <button type="button" class="option" data-value="B" onclick="selectPost10('mcq112','B')">B. It is the right master cone</button>
+          <button type="button" class="option" data-value="C" onclick="selectPost10('mcq112','C')">C. The canal is blocked</button>
+          <button type="button" class="option" data-value="D" onclick="selectPost10('mcq112','D')">D. The tooth is broken</button>
+        </div>
+        <button class="confirm" onclick="confirmPost10('mcq112','11.2','B','feedback112','continue112','Correct — a snug fit with slight tug-back means the cone matches the shaped canal.','Not quite — a snug fit at working length with slight tug-back indicates the right master cone.')">Confirm Answer</button>
+        <div class="feedback" id="feedback112"></div>
+        <button class="continue" id="continue112" onclick="showPost10Question('mcq121')">Continue →</button>
+      </div>
+
+      <div class="step3-card step7-mcq-card post10-mcq-card" id="mcq121">
+        <h3>MCQ 12.1 · Root filling</h3>
+        <div class="question">What do you fill the canal with?</div>
+        <div class="options">
+          <button type="button" class="option" data-value="A" onclick="selectPost10('mcq121','A')">A. Gutta-percha with a sealer</button>
+          <button type="button" class="option" data-value="B" onclick="selectPost10('mcq121','B')">B. Cotton wool</button>
+          <button type="button" class="option" data-value="C" onclick="selectPost10('mcq121','C')">C. Composite only</button>
+          <button type="button" class="option" data-value="D" onclick="selectPost10('mcq121','D')">D. Nothing, leave it empty</button>
+        </div>
+        <button class="confirm" onclick="confirmPost10('mcq121','12.1','A','feedback121','continue121','Correct — gutta-percha fills the canal and sealer fills tiny gaps.','Not quite — fill the canal with gutta-percha and sealer to fill tiny gaps.')">Confirm Answer</button>
+        <div class="feedback" id="feedback121"></div>
+        <button class="continue" id="continue121" onclick="showPost10Question('mcq122')">Continue →</button>
+      </div>
+
+      <div class="step3-card step7-mcq-card post10-mcq-card" id="mcq122">
+        <h3>MCQ 12.2 · Fill length</h3>
+        <div class="question">The fill stops well short of the root tip, with a gap. What does this mean?</div>
+        <div class="options">
+          <button type="button" class="option" data-value="A" onclick="selectPost10('mcq122','A')">A. A perfect fill</button>
+          <button type="button" class="option" data-value="B" onclick="selectPost10('mcq122','B')">B. Under-filled, needs improving</button>
+          <button type="button" class="option" data-value="C" onclick="selectPost10('mcq122','C')">C. It pushed out of the root</button>
+          <button type="button" class="option" data-value="D" onclick="selectPost10('mcq122','D')">D. It is a normal anatomy</button>
+        </div>
+        <button class="confirm" onclick="confirmPost10('mcq122','12.2','B','feedback122','continue122','Correct — the canal should be filled to working length without gaps.','Not quite — a short fill with a gap is under-filled and needs improving to working length.')">Confirm Answer</button>
+        <div class="feedback" id="feedback122"></div>
+        <button class="continue" id="continue122" onclick="showPost10Question('mcq131')">Continue →</button>
+      </div>
+
+      <div class="step3-card step7-mcq-card post10-mcq-card" id="mcq131">
+        <h3>MCQ 13.1 · Coronal seal</h3>
+        <div class="question">Why is the access cavity sealed right away?</div>
+        <div class="options">
+          <button type="button" class="option" data-value="A" onclick="selectPost10('mcq131','A')">A. To stop bacteria from entering the root filling</button>
+          <button type="button" class="option" data-value="B" onclick="selectPost10('mcq131','B')">B. It is just cosmetic</button>
+          <button type="button" class="option" data-value="C" onclick="selectPost10('mcq131','C')">C. To hide the X-ray</button>
+          <button type="button" class="option" data-value="D" onclick="selectPost10('mcq131','D')">D. Not needed</button>
+        </div>
+        <button class="confirm" onclick="confirmPost10('mcq131','13.1','A','feedback131','continue131','Correct — a good coronal seal protects the root filling from bacteria.','Not quite — seal the access cavity to protect the root filling from bacteria.')">Confirm Answer</button>
+        <div class="feedback" id="feedback131"></div>
+        <button class="continue" id="continue131" onclick="finishSteps13()">Finish Step 13 →</button>
+      </div>
+    </section>
+
+    <!-- EVENT E1: incomplete numbness -->
+    <div class="e1-overlay" id="e1Overlay">
+      <div class="e1-card" id="e1Card">
+        <div class="e1-kicker">EVENT E1 · PATIENT FLINCHES</div>
+        <h3>The patient flinches</h3>
+        <p class="e1-speech">“Ow!”</p>
+        <div class="e1-timer" id="e1Timer">3.0s</div>
+        <div class="question">What do you do?</div>
+        <div class="options">
+          <button class="option" data-value="A" onclick="selectE1('A')">A. Keep drilling</button>
+          <button class="option" data-value="B" onclick="selectE1('B')">B. Stop, lift the handpiece, reassure the patient, and re-inject</button>
+          <button class="option" data-value="C" onclick="selectE1('C')">C. Press harder to finish</button>
+          <button class="option" data-value="D" onclick="selectE1('D')">D. Ask him to hold still</button>
+        </div>
+        <button class="confirm" id="e1Confirm" onclick="confirmE1()" disabled>Confirm Response</button>
+        <div class="feedback" id="feedbackE1"></div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- STEP 5: LOCAL ANAESTHESIA -->
+  <section class="step5-scene" id="step5Scene">
+    <div class="step5-card">
+      <div class="step5-kicker">STEP 5 · LOCAL ANAESTHESIA</div>
+      <h2>Local Anaesthesia</h2>
+      <img class="step5-image" src="assets/step5-local-anesthesia.png" alt="Local anaesthesia procedure sequence">
+      <button class="done-btn step5-done" onclick="finishStep5()">Done →</button>
+    </div>
+  </section>
+
+  <div class="done" id="done">
+    <div class="done-card">
+      <h2>Step 2 complete.</h2>
+      <p>Your history and consent answers have been recorded.</p>
+      <button class="start" onclick="alert('Step 3 simulation starting...')">Continue Simulation →</button>
+    </div>
+  </div>
+
+  <section class="final-score-page" id="finalScorePage" aria-labelledby="finalScoreTitle">
+    <div class="final-score-card">
+      <header class="final-score-header">
+        <div class="step7-kicker">FINAL REPORT · STEPS 1–13</div>
+        <h2 id="finalScoreTitle">Simulation Score</h2>
+        <p>Review your answers, game performance, and incomplete activities.</p>
+      </header>
+      <div class="final-score-summary">
+        <div class="score-total-card">
+          <span>Overall score</span>
+          <strong id="finalScoreTotal">— / 48</strong>
+          <small id="finalScoreEquation">Calculating your completed activities…</small>
+        </div>
+        <div class="score-stat"><strong id="finalMcqSummary">— / 24</strong><span>MCQ points</span></div>
+        <div class="score-stat"><strong id="step7ScoreSummary">— / 12</strong><span>Step 7 · Access Opening</span></div>
+        <div class="score-stat"><strong id="step10ScoreSummary">— / 12</strong><span>Step 10 · Cleaning and Shaping</span></div>
+        <div class="score-stat score-stat-separate"><strong id="overviewScoreSummary">14 pts</strong><span>Steps 11–13 overview · reported separately</span></div>
+      </div>
+      <p class="score-warning" id="scoreWarning" role="status" hidden></p>
+      <div class="final-score-details">
+        <section class="final-score-panel">
+          <h3>Question-by-question results</h3>
+          <p>Each of the 24 MCQs is worth one point. Incorrect, skipped, and incomplete questions earn zero.</p>
+          <ul class="final-question-list" id="finalQuestionList"></ul>
+          <div class="event-result" id="eventResult"></div>
+        </section>
+        <section class="final-score-panel">
+          <h3>Mini-game performance</h3>
+          <article class="game-result">
+            <h4>Step 7 · Access Opening</h4>
+            <strong id="step7GameTotal">Score unavailable</strong>
+            <ul id="step7GameBreakdown"></ul>
+            <p id="step7GameTelemetry"></p>
+            <p class="game-critical" id="step7GameCritical"></p>
+          </article>
+          <article class="game-result">
+            <h4>Step 10 · Cleaning and Shaping</h4>
+            <strong id="step10GameTotal">Score unavailable</strong>
+            <ul id="step10GameBreakdown"></ul>
+            <p id="step10GameTelemetry"></p>
+            <p class="game-critical" id="step10GameCritical"></p>
+          </article>
+        </section>
+      </div>
+      <button class="start final-score-close" onclick="window.location.reload()">Restart Simulation →</button>
+    </div>
+  </section>
+</div>
+
+<script>
+let selected = null;
+let questionShownAt = null;
+let changedAnswerCount = 0;
+const log = [];
+const gameResults = { step7:null, step10:null };
+const finalQuestionSpecs = [
+  {id:'1.1',label:'Preparation and PPE order',correct:'B'},
+  {id:'2.1',label:'Patient medical history',correct:'B'},
+  {id:'2.2',label:'Patient consent',correct:'A'},
+  {id:'3.1',label:'Examination tools',correct:'A'},
+  {id:'3.2',label:'Cold test interpretation',correct:'C'},
+  {id:'3.3',label:'Diagnosis',correct:'B'},
+  {id:'4.1',label:'Treatment choice',correct:'B'},
+  {id:'5.1',label:'Local anaesthetic',correct:'A'},
+  {id:'5.2',label:'Aspiration',correct:'A'},
+  {id:'5.3',label:'Anaesthetic dose and speed',correct:'A'},
+  {id:'5.4',label:'Onset and anaesthesia check',correct:'B'},
+  {id:'6.1',label:'Rubber dam purpose',correct:'A'},
+  {id:'7.1',label:'Entry bur',correct:'A'},
+  {id:'7.2',label:'Refining the access opening',correct:'A'},
+  {id:'8.1',label:'Barbed broach technique',correct:'B'},
+  {id:'9.1',label:'Working length',correct:'B'},
+  {id:'10.1',label:'File sequence',correct:'A'},
+  {id:'10.2',label:'Canal irrigation',correct:'B'},
+  {id:'10.3',label:'Irrigation needle placement',correct:'B'},
+  {id:'11.1',label:'Canal drying',correct:'A'},
+  {id:'11.2',label:'Master cone fit',correct:'B'},
+  {id:'12.1',label:'Root filling material',correct:'A'},
+  {id:'12.2',label:'Fill length',correct:'B'},
+  {id:'13.1',label:'Coronal seal',correct:'A'}
+];
+
+function openSimulation(){
+  document.getElementById('caseModal').style.display = 'none';
+  document.getElementById('simulation').classList.add('show');
+
+  // Show the MCQ immediately. The hand-washing video continues behind it.
+  document.getElementById('mcq').classList.add('show');
+  questionShownAt = performance.now();
+}
+
+document.querySelectorAll('#mcq .option').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if(selected !== null && selected !== btn.dataset.value) changedAnswerCount++;
+    selected = btn.dataset.value;
+
+    document.querySelectorAll('#mcq .option').forEach(o => o.classList.remove('selected'));
+    btn.classList.add('selected');
+  });
+});
+
+function confirmAnswer(){
+  if(!selected) return;
+
+  const correct = selected === 'B';
+  const timeTaken = Math.round(performance.now() - questionShownAt);
+
+  log.push({
+    question_id: '1.1',
+    option_chosen: selected,
+    correct,
+    time_taken_ms: timeTaken,
+    changed_answer_count: changedAnswerCount
+  });
+
+  document.querySelectorAll('#mcq .option').forEach(o => {
+    o.disabled = true;
+    if(o.dataset.value === 'B') o.classList.add('correct');
+    if(o.dataset.value === selected && !correct) o.classList.add('wrong');
+  });
+
+  const feedback = document.getElementById('feedback');
+  feedback.className = 'feedback show ' + (correct ? 'good' : 'bad');
+  feedback.textContent = correct
+    ? 'Correct — hand hygiene comes first, followed by PPE in the stated order.'
+    : 'Not quite — the recommended order is wash hands, cap, mask, eye shield, then gloves.';
+
+  document.getElementById('confirm').style.display = 'none';
+  document.getElementById('continueBtn').classList.add('show');
+}
+
+function finishQuestion(){
+  document.getElementById('mcq').classList.remove('show');
+  document.getElementById('simulation').classList.remove('show');
+  document.getElementById('patientScene').classList.add('show');
+
+  // Let the patient animation show the patient sitting, then apron + bib.
+  setTimeout(() => {
+    document.getElementById('speech').style.display = 'none';
+    document.getElementById('mcq21').classList.add('show');
+    questionShownAt = performance.now();
+    resetQuestionCard('mcq21');
+  }, 2800);
+}
+
+function resetQuestionCard(id){
+  const card=document.getElementById(id);
+  card.querySelectorAll('.option').forEach(o=>{
+    o.disabled=false; o.classList.remove('selected','correct','wrong');
+  });
+}
+
+function logQuestion(id, option, correct, startTime){
+  log.push({
+    question_id:id,
+    option_chosen:option,
+    correct,
+    time_taken_ms:Math.round(performance.now()-startTime),
+    changed_answer_count:0
+  });
+}
+
+let selected21=null, start21=0, changed21=0;
+document.querySelectorAll('#mcq21 .option').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    if(selected21!==null && selected21!==btn.dataset.value) changed21++;
+    selected21=btn.dataset.value;
+    document.querySelectorAll('#mcq21 .option').forEach(o=>o.classList.remove('selected'));
+    btn.classList.add('selected');
+  });
+});
+
+function show21(){
+  document.getElementById('mcq21').classList.add('show');
+  start21=performance.now();
+}
+
+function confirm21(){
+  if(!selected21)return;
+  const correct=selected21==='B';
+  log.push({question_id:'2.1',option_chosen:selected21,correct,time_taken_ms:Math.round(performance.now()-start21),changed_answer_count:changed21});
+  if(!correct){
+    localStorage.setItem('dentaLabAllergyNotChecked','true');
+    localStorage.setItem('dentaLabStep2Penalty','3');
+  }
+  document.querySelectorAll('#mcq21 .option').forEach(o=>{
+    o.disabled=true;
+    if(o.dataset.value==='B')o.classList.add('correct');
+    if(o.dataset.value===selected21&&!correct)o.classList.add('wrong');
+  });
+  const f=document.getElementById('feedback21');
+  f.className='feedback show '+(correct?'good':'bad');
+  f.textContent=correct?'Correct — allergies and medical history decide what you can safely give.':'Not quite — allergies, medical conditions, medicines, and previous injection reactions must be checked before an injection.';
+  if(!correct)document.getElementById('penalty21').classList.add('show');
+  document.querySelector('#mcq21 .confirm').style.display='none';
+  document.querySelector('#mcq21 .skip-btn').style.display='none';
+  document.getElementById('continue21').classList.add('show');
+}
+
+function skip21(){
+  localStorage.setItem('dentaLabAllergyNotChecked','true');
+  localStorage.setItem('dentaLabStep2Penalty','3');
+  log.push({question_id:'2.1',option_chosen:null,correct:false,time_taken_ms:Math.round(performance.now()-start21),changed_answer_count:changed21,skipped:true});
+  const f=document.getElementById('feedback21');
+  f.className='feedback show bad';
+  f.textContent='Skipped — the allergy and medical-history check was not completed.';
+  document.getElementById('penalty21').classList.add('show');
+  document.querySelector('#mcq21 .confirm').style.display='none';
+  document.querySelector('#mcq21 .skip-btn').style.display='none';
+  document.getElementById('continue21').classList.add('show');
+}
+
+function show22(){
+  document.getElementById('mcq21').classList.remove('show');
+  selected22=null;
+  changed22=0;
+  const card=document.getElementById('mcq22');
+  card.querySelectorAll('.option').forEach(o=>{
+    o.disabled=false;
+    o.classList.remove('selected','correct','wrong');
+  });
+  card.querySelector('.feedback').className='feedback';
+  card.querySelector('.confirm').style.display='block';
+  document.getElementById('continue22').classList.remove('show');
+  card.classList.add('show');
+  start22=performance.now();
+}
+
+let selected22=null, changed22=0, start22=0;
+document.querySelectorAll('#mcq22 .option').forEach(btn=>{
+  btn.addEventListener('click',(event)=>{
+    event.preventDefault();
+    if(btn.disabled) return;
+    if(selected22!==null && selected22!==btn.dataset.value) changed22++;
+    selected22=btn.dataset.value;
+    document.querySelectorAll('#mcq22 .option').forEach(o=>o.classList.remove('selected'));
+    btn.classList.add('selected');
+  });
+});
+
+function confirm22(){
+  if(!selected22)return;
+  const correct=selected22==='A';
+  log.push({question_id:'2.2',option_chosen:selected22,correct,time_taken_ms:Math.round(performance.now()-start22),changed_answer_count:changed22});
+  document.querySelectorAll('#mcq22 .option').forEach(o=>{
+    o.disabled=true;
+    if(o.dataset.value==='A')o.classList.add('correct');
+    if(o.dataset.value===selected22&&!correct)o.classList.add('wrong');
+  });
+  const f=document.getElementById('feedback22');
+  f.className='feedback show '+(correct?'good':'bad');
+  f.textContent=correct?'Correct — consent is required before any procedure.':'Not quite — written or verbal consent is needed after explaining the treatment.';
+  document.querySelector('#mcq22 .confirm').style.display='none';
+  document.getElementById('continue22').classList.add('show');
+}
+
+function finishStep2(){
+  document.getElementById('mcq22').classList.remove('show');
+  document.getElementById('patientScene').classList.remove('show');
+  document.getElementById('diagnosticScene').classList.add('show');
+}
+
+
+
+// Step 3 MCQs — shown only after Guided Observation is completed.
+let selected31=null, selected32=null, selected33=null, selected41=null;
+let start31=0, start32=0, start33=0, start41=0;
+let changed31=0, changed32=0, changed33=0, changed41=0;
+
+function resetStep3Card(id){
+  const card=document.getElementById(id);
+  card.querySelectorAll('.option').forEach(o=>{o.disabled=false;o.classList.remove('selected','correct','wrong');});
+  card.querySelector('.feedback').className='feedback';
+  card.querySelector('.confirm').style.display='block';
+  card.querySelector('.continue').classList.remove('show');
+}
+
+function bindStep3Options(id, state){
+  document.querySelectorAll('#'+id+' .option').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(btn.disabled)return;
+      if(state.value!==null && state.value!==btn.dataset.value) state.changed++;
+      state.value=btn.dataset.value;
+      document.querySelectorAll('#'+id+' .option').forEach(o=>o.classList.remove('selected'));
+      btn.classList.add('selected');
+    });
+  });
+}
+const s31={value:null,changed:0}, s32={value:null,changed:0}, s33={value:null,changed:0}, s41={value:null,changed:0};
+bindStep3Options('mcq31',s31);
+bindStep3Options('mcq32',s32);
+bindStep3Options('mcq33',s33);
+bindStep3Options('mcq41',s41);
+const s51={value:null,changed:0},s52={value:null,changed:0},s53={value:null,changed:0},s54={value:null,changed:0},s61={value:null,changed:0};
+bindStep3Options('mcq51',s51);bindStep3Options('mcq52',s52);bindStep3Options('mcq53',s53);bindStep3Options('mcq54',s54);bindStep3Options('mcq61',s61);
+
+function show31(){
+  document.querySelectorAll('.step3-card').forEach(c=>c.classList.remove('show'));
+  s31.value=null;s31.changed=0;resetStep3Card('mcq31');
+  document.getElementById('mcq31').classList.add('show');
+  start31=performance.now();
+}
+function show32(){
+  document.getElementById('mcq31').classList.remove('show');
+  s32.value=null;s32.changed=0;resetStep3Card('mcq32');
+  document.getElementById('mcq32').classList.add('show');
+  start32=performance.now();
+}
+function show33(){
+  document.getElementById('mcq32').classList.remove('show');
+  s33.value=null;s33.changed=0;resetStep3Card('mcq33');
+  document.getElementById('mcq33').classList.add('show');
+  start33=performance.now();
+}
+
+function finishStep3Question(id, selected, correctValue, feedbackId, continueId, goodText, badText){
+  const card=document.getElementById(id);
+  card.querySelectorAll('.option').forEach(o=>{
+    o.disabled=true;
+    if(o.dataset.value===correctValue)o.classList.add('correct');
+    if(o.dataset.value===selected && selected!==correctValue)o.classList.add('wrong');
+  });
+  const f=document.getElementById(feedbackId);
+  f.className='feedback show '+(selected===correctValue?'good':'bad');
+  f.textContent=selected===correctValue?goodText:badText;
+  card.querySelector('.confirm').style.display='none';
+  document.getElementById(continueId).classList.add('show');
+}
+
+function confirm31(){
+  if(!s31.value)return;
+  const correct=s31.value==='A';
+  log.push({question_id:'3.1',option_chosen:s31.value,correct,time_taken_ms:Math.round(performance.now()-start31),changed_answer_count:s31.changed});
+  finishStep3Question('mcq31',s31.value,'A','feedback31','continue31',
+    'Correct — these tools examine the cavity, nerve response, surrounding bone, and root.',
+    'Not quite — mirror, probe, cold test, percussion, and an X-ray are needed for this examination.');
+}
+function confirm32(){
+  if(!s32.value)return;
+  const correct=s32.value==='C';
+  log.push({question_id:'3.2',option_chosen:s32.value,correct,time_taken_ms:Math.round(performance.now()-start32),changed_answer_count:s32.changed});
+  finishStep3Question('mcq32',s32.value,'C','feedback32','continue32',
+    'Correct — lingering pain means the pulp is badly inflamed and cannot recover.',
+    'Not quite — pain that lingers for 40 seconds suggests irreversible pulpal damage.');
+}
+function confirm33(){
+  if(!s33.value)return;
+  const correct=s33.value==='B';
+  log.push({question_id:'3.3',option_chosen:s33.value,correct,time_taken_ms:Math.round(performance.now()-start33),changed_answer_count:s33.changed});
+  finishStep3Question('mcq33',s33.value,'B','feedback33','continue33',
+    'Correct — night pain, lingering pain, percussion tenderness, and the root-tip finding support this diagnosis.',
+    'Not quite — the clinical and radiographic findings support symptomatic irreversible pulpitis with apical periodontitis.');
+}
+
+function show41(){
+  document.getElementById('mcq33').classList.remove('show');
+  s41.value=null;s41.changed=0;resetStep3Card('mcq41');
+  document.getElementById('mcq41').classList.add('show');
+  start41=performance.now();
+}
+
+function confirm41(){
+  if(!s41.value)return;
+  const correct=s41.value==='B';
+  log.push({question_id:'4.1',option_chosen:s41.value,correct,time_taken_ms:Math.round(performance.now()-start41),changed_answer_count:s41.changed});
+  finishStep3Question('mcq41',s41.value,'B','feedback41','continue41',
+    'Correct — root canal treatment is the appropriate treatment for this diagnosis.',
+    'Not quite — the best treatment here is root canal treatment.');
+}
+
+function show52(){document.getElementById('mcq51').classList.remove('show');s52.value=null;s52.changed=0;resetStep3Card('mcq52');document.getElementById('mcq52').classList.add('show');start52=performance.now();}
+function show53(){document.getElementById('mcq52').classList.remove('show');s53.value=null;s53.changed=0;resetStep3Card('mcq53');document.getElementById('mcq53').classList.add('show');start53=performance.now();}
+function show54(){document.getElementById('mcq53').classList.remove('show');s54.value=null;s54.changed=0;resetStep3Card('mcq54');document.getElementById('mcq54').classList.add('show');start54=performance.now();}
+function show61(){document.getElementById('mcq54').classList.remove('show');s61.value=null;s61.changed=0;resetStep3Card('mcq61');document.getElementById('mcq61').classList.add('show');start61=performance.now();}
+function confirm51(){if(!s51.value)return;const correct=s51.value==='A';log.push({question_id:'5.1',option_chosen:s51.value,correct,time_taken_ms:Math.round(performance.now()-start51),changed_answer_count:s51.changed});finishStep3Question('mcq51',s51.value,'A','feedback51','continue51','Correct — upper front teeth have thin bone, so infiltration works.','Not quite — use 2% lignocaine with 1:80,000 adrenaline by infiltration near the tooth root.');}
+function confirm52(){if(!s52.value)return;const correct=s52.value==='A';log.push({question_id:'5.2',option_chosen:s52.value,correct,time_taken_ms:Math.round(performance.now()-start52),changed_answer_count:s52.changed});finishStep3Question('mcq52',s52.value,'A','feedback52','continue52','Correct — aspiration checks that the needle is not in a blood vessel.','Not quite — aspirate before pushing the injection.');}
+function confirm53(){if(!s53.value)return;const correct=s53.value==='A';log.push({question_id:'5.3',option_chosen:s53.value,correct,time_taken_ms:Math.round(performance.now()-start53),changed_answer_count:s53.changed});finishStep3Question('mcq53',s53.value,'A','feedback53','continue53','Correct — a small, slow dose works for infiltration.','Not quite — use about 1 to 1.5 ml near the root, injected slowly over about a minute.');}
+function confirm54(){if(!s54.value)return;const correct=s54.value==='B';log.push({question_id:'5.4',option_chosen:s54.value,correct,time_taken_ms:Math.round(performance.now()-start54),changed_answer_count:s54.changed});window.incompleteNumbness=(s51.value!=='A'||s54.value!=='B');finishStep3Question('mcq54',s54.value,'B','feedback54','continue54','Correct — wait 3 to 5 minutes, then check numbness and gently probe the gum.','Not quite — wait 3 to 5 minutes and check numbness before starting.');}
+function confirm61(){if(!s61.value)return;const correct=s61.value==='A';log.push({question_id:'6.1',option_chosen:s61.value,correct,time_taken_ms:Math.round(performance.now()-start61),changed_answer_count:s61.changed});finishStep3Question('mcq61',s61.value,'A','feedback61','continue61','Correct — the rubber dam keeps saliva and bacteria out and protects the patient from instruments and irrigant.','Not quite — the rubber dam provides isolation and protects the patient during the root canal.');}
+
+function showStep7(){
+  document.querySelectorAll('.step3-card').forEach(c=>c.classList.remove('show'));
+  document.getElementById('step7Card').classList.add('show');
+  document.getElementById('step3Questions').classList.add('show');
+}
+function showStep10(){
+  document.getElementById('mcq91').classList.remove('show');
+  document.getElementById('step7Questions').classList.remove('show');
+  document.getElementById('step7Card').classList.remove('show');
+  document.getElementById('step10Card').classList.add('show');
+}
+function showSteps11to13(){
+  document.getElementById('step10Card').classList.remove('show');
+  document.getElementById('step11to13Card').classList.add('show');
+}
+const post10Answers={
+  mcq101:{value:null,changed:0,startedAt:0},
+  mcq102:{value:null,changed:0,startedAt:0},
+  mcq103:{value:null,changed:0,startedAt:0},
+  mcq111:{value:null,changed:0,startedAt:0},
+  mcq112:{value:null,changed:0,startedAt:0},
+  mcq121:{value:null,changed:0,startedAt:0},
+  mcq122:{value:null,changed:0,startedAt:0},
+  mcq131:{value:null,changed:0,startedAt:0}
+};
+function showPost10Mcqs(){
+  document.getElementById('step11to13Card').classList.remove('show');
+  document.getElementById('postProcedureQuestions').classList.add('show');
+  showPost10Question('mcq101');
+}
+function showPost10Question(id){
+  document.querySelectorAll('.post10-mcq-card').forEach(card=>card.classList.remove('show'));
+  const card=document.getElementById(id);
+  const state=post10Answers[id];
+  state.value=null;state.changed=0;state.startedAt=performance.now();
+  card.querySelectorAll('.option').forEach(option=>{option.disabled=false;option.classList.remove('selected','correct','wrong');});
+  card.querySelector('.feedback').className='feedback';
+  card.querySelector('.confirm').style.display='block';
+  card.querySelector('.continue').classList.remove('show');
+  card.classList.add('show');
+}
+function selectPost10(id,value){
+  const state=post10Answers[id];
+  if(state.value!==null&&state.value!==value)state.changed++;
+  state.value=value;
+  document.querySelectorAll('#'+id+' .option').forEach(option=>option.classList.toggle('selected',option.dataset.value===value));
+}
+function confirmPost10(id,questionId,correctValue,feedbackId,continueId,good,bad){
+  const state=post10Answers[id];
+  if(!state.value)return;
+  const correct=state.value===correctValue;
+  log.push({question_id:questionId,option_chosen:state.value,correct,time_taken_ms:Math.round(performance.now()-state.startedAt),changed_answer_count:state.changed});
+  finishStep7Question(id,state.value,correctValue,feedbackId,continueId,good,bad);
+}
+function renderMiniGameResult(prefix,result){
+  const total=document.getElementById(prefix+'GameTotal');
+  const breakdown=document.getElementById(prefix+'GameBreakdown');
+  const telemetry=document.getElementById(prefix+'GameTelemetry');
+  const critical=document.getElementById(prefix+'GameCritical');
+  breakdown.replaceChildren();
+  if(!result||!Number.isFinite(result.score)||!Number.isFinite(result.maxScore)||!Array.isArray(result.breakdown)){
+    total.textContent='Score unavailable';
+    telemetry.textContent='No detailed score was received from this mini-game.';
+    critical.textContent='';
+    return false;
+  }
+  const formatScore=value=>Number.isInteger(value)?String(value):value.toFixed(1);
+  total.textContent=`${formatScore(result.score)} / ${formatScore(result.maxScore)}`;
+  result.breakdown.forEach(item=>{
+    const row=document.createElement('li');
+    const label=document.createElement('span');
+    const score=document.createElement('span');
+    label.textContent=item.label;
+    score.textContent=`${formatScore(item.score)} / ${formatScore(item.maxScore)}`;
+    row.append(label,score);
+    breakdown.append(row);
+  });
+  telemetry.textContent=result.telemetry||'No additional performance details recorded.';
+  critical.textContent=result.critical||'No critical error recorded.';
+  return true;
+}
+function renderFinalScore(){
+  const records=new Map(log.filter(entry=>finalQuestionSpecs.some(question=>question.id===entry.question_id)).map(entry=>[entry.question_id,entry]));
+  const list=document.getElementById('finalQuestionList');
+  list.replaceChildren();
+  let correctCount=0,incorrectCount=0,skippedCount=0,unansweredCount=0;
+  finalQuestionSpecs.forEach(question=>{
+    const record=records.get(question.id);
+    const item=document.createElement('li');
+    const title=document.createElement('strong');
+    const status=document.createElement('span');
+    title.textContent=`${question.id} · ${question.label}`;
+    if(!record){
+      item.className='final-question-item incomplete';
+      status.textContent='Not completed · 0 pts';
+      unansweredCount++;
+    }else if(record.skipped){
+      item.className='final-question-item skipped';
+      status.textContent='Skipped · 0 pts';
+      skippedCount++;
+    }else if(record.correct===true&&record.option_chosen===question.correct){
+      item.className='final-question-item correct';
+      status.textContent=`Correct · chose ${record.option_chosen} · +1 pt`;
+      correctCount++;
+    }else{
+      item.className='final-question-item incorrect';
+      status.textContent=`Incorrect · chose ${record.option_chosen||'no answer'}; correct answer ${question.correct} · 0 pts`;
+      incorrectCount++;
+    }
+    item.append(title,status);
+    list.append(item);
+  });
+
+  const step7Available=renderMiniGameResult('step7',gameResults.step7);
+  const step10Available=renderMiniGameResult('step10',gameResults.step10);
+  document.getElementById('finalMcqSummary').textContent=`${correctCount} / ${finalQuestionSpecs.length}`;
+  document.getElementById('step7ScoreSummary').textContent=step7Available?document.getElementById('step7GameTotal').textContent:'Unavailable';
+  document.getElementById('step10ScoreSummary').textContent=step10Available?document.getElementById('step10GameTotal').textContent:'Unavailable';
+  document.getElementById('overviewScoreSummary').textContent='14 / 14 complete';
+  const warning=document.getElementById('scoreWarning');
+  if(step7Available&&step10Available){
+    const total=Math.round((correctCount+gameResults.step7.score+gameResults.step10.score)*10)/10;
+    document.getElementById('finalScoreTotal').textContent=`${Number.isInteger(total)?total:total.toFixed(1)} / 48`;
+    document.getElementById('finalScoreEquation').textContent=`MCQs ${correctCount}/24 + Step 7 ${document.getElementById('step7GameTotal').textContent} + Step 10 ${document.getElementById('step10GameTotal').textContent} · ${incorrectCount} incorrect, ${skippedCount} skipped, ${unansweredCount} not completed`;
+    warning.hidden=true;
+  }else{
+    document.getElementById('finalScoreTotal').textContent='— / 48';
+    document.getElementById('finalScoreEquation').textContent='Overall total unavailable until both game scores are received.';
+    warning.textContent='A mini-game score could not be received. Its score is shown as unavailable rather than counted as zero.';
+    warning.hidden=false;
+  }
+  const event=log.find(entry=>entry.question_id==='E1');
+  document.getElementById('eventResult').textContent=event
+    ? `Patient event E1: ${event.correct?'response correct':'response incorrect'}; ${event.composure_flag?'composure flag recorded':'no composure flag'}; ${event.penalty?'penalty applied':'no penalty'}. This event is not included in the point total.`
+    : 'Patient event E1: not triggered during this run.';
+}
+function finishSteps13(){
+  document.getElementById('postProcedureQuestions').classList.remove('show');
+  document.getElementById('step3Questions').classList.remove('show');
+  document.getElementById('done').classList.remove('show');
+  renderFinalScore();
+  const report=document.getElementById('finalScorePage');
+  report.classList.add('show');
+  report.scrollTop=0;
+  report.querySelector('.final-score-card').scrollTop=0;
+  console.log('Denta Lab MCQ log:',log);
+}
+let selected71=null, selected72=null, selected81=null, selected91=null, start71=0, start72=0, start81=0, start91=0;
+let selectedE1=null, e1Start=0, e1TimerId=null, e1Triggered=false;
+function showStep7Mcqs(){
+  document.getElementById('step7Card').classList.remove('show');
+  document.getElementById('step7Questions').classList.add('show');
+  document.getElementById('mcq71').classList.add('show');
+  document.getElementById('mcq72').classList.remove('show');
+  document.getElementById('mcq81').classList.remove('show');
+  document.getElementById('mcq91').classList.remove('show');
+  start71=performance.now();
+}
+function confirm71(){if(!selected71)return;const correct=selected71==='A';log.push({question_id:'7.1',option_chosen:selected71,correct,time_taken_ms:Math.round(performance.now()-start71),changed_answer_count:0});finishStep7Question('mcq71',selected71,'A','feedback71','continue71','Correct — a small round bur with water spray gives controlled entry and water limits heat.','Not quite — use a small round bur with water spray in a high-speed handpiece.');}
+function confirm72(){if(!selected72)return;const correct=selected72==='A';log.push({question_id:'7.2',option_chosen:selected72,correct,time_taken_ms:Math.round(performance.now()-start72),changed_answer_count:0});finishStep7Question('mcq72',selected72,'A','feedback72','continue72','Correct — the Endo-Z is safe-ended, so its non-cutting tip helps protect the chamber floor.','Not quite — use a safe-ended bur such as the Endo-Z to refine the opening.');}
+function select81(v){selected81=v;document.querySelectorAll('#mcq81 .option').forEach(o=>o.classList.toggle('selected',o.dataset.value===v));}
+function select91(v){selected91=v;document.querySelectorAll('#mcq91 .option').forEach(o=>o.classList.toggle('selected',o.dataset.value===v));}
+function confirm81(){if(!selected81)return;const correct=selected81==='B';log.push({question_id:'8.1',option_chosen:selected81,correct,time_taken_ms:Math.round(performance.now()-start81),changed_answer_count:0});finishStep7Question('mcq81',selected81,'B','feedback81','continue81','Correct — insert gently without binding, twist, and withdraw the pulp. A binding broach can fracture in the canal.','Not quite — insert the barbed broach gently so it does not bind, then twist and withdraw the pulp.');}
+function confirm91(){if(!selected91)return;const correct=selected91==='B';log.push({question_id:'9.1',option_chosen:selected91,correct,time_taken_ms:Math.round(performance.now()-start91),changed_answer_count:0});finishStep7Question('mcq91',selected91,'B','feedback91','continue91','Correct — the file should be about 0.5 to 1 mm short of the root tip on the X-ray.','Not quite — keep the working length about 0.5 to 1 mm short of the root tip on the X-ray.');}
+document.querySelectorAll('#mcq71 .option').forEach(btn=>btn.addEventListener('click',()=>select71(btn.dataset.value)));
+document.querySelectorAll('#mcq72 .option').forEach(btn=>btn.addEventListener('click',()=>select72(btn.dataset.value)));
+document.querySelectorAll('#mcq81 .option').forEach(btn=>btn.addEventListener('click',()=>select81(btn.dataset.value)));
+document.querySelectorAll('#mcq91 .option').forEach(btn=>btn.addEventListener('click',()=>select91(btn.dataset.value)));
+
+function show72(){document.getElementById('mcq71').classList.remove('show');document.getElementById('mcq72').classList.add('show');start72=performance.now();}
+function show81(){document.getElementById('mcq72').classList.remove('show');document.getElementById('mcq81').classList.add('show');start81=performance.now();}
+function show91(){document.getElementById('mcq81').classList.remove('show');document.getElementById('mcq91').classList.add('show');start91=performance.now();}
+function finishStep7(){document.getElementById('mcq91').classList.remove('show');document.getElementById('step7Questions').classList.remove('show');document.getElementById('done').classList.add('show');console.log('Denta Lab MCQ log:',log);}
+function finishStep7Question(id,value,correctValue,feedbackId,continueId,good,bad){const card=document.getElementById(id);card.querySelectorAll('.option').forEach(o=>{o.disabled=true;if(o.dataset.value===correctValue)o.classList.add('correct');if(o.dataset.value===value&&value!==correctValue)o.classList.add('wrong');});const f=document.getElementById(feedbackId);f.className='feedback show '+(value===correctValue?'good':'bad');f.textContent=value===correctValue?good:bad;card.querySelector('.confirm').style.display='none';document.getElementById(continueId).classList.add('show');}
+function select71(v){selected71=v;document.querySelectorAll('#mcq71 .option').forEach(o=>o.classList.toggle('selected',o.dataset.value===v));}
+function select72(v){selected72=v;document.querySelectorAll('#mcq72 .option').forEach(o=>o.classList.toggle('selected',o.dataset.value===v));}
+document.querySelectorAll('#mcq71 .option').forEach(btn=>btn.addEventListener('click',()=>select71(btn.dataset.value)));
+document.querySelectorAll('#mcq72 .option').forEach(btn=>btn.addEventListener('click',()=>select72(btn.dataset.value)));
+
+function show72(){document.getElementById('mcq71').classList.remove('show');document.getElementById('mcq72').classList.add('show');start72=performance.now();}
+function finishStep7(){document.getElementById('mcq72').classList.remove('show');document.getElementById('step7Questions').classList.remove('show');document.getElementById('done').classList.add('show');console.log('Denta Lab MCQ log:',log);}
+function showE1(){if(e1Triggered)return;e1Triggered=true;const ov=document.getElementById('e1Overlay');ov.classList.add('show');selectedE1=null;document.getElementById('e1Confirm').disabled=true;document.getElementById('feedbackE1').className='feedback';document.querySelectorAll('#e1Card .option').forEach(o=>{o.disabled=false;o.classList.remove('selected','correct','wrong')});e1Start=performance.now();let remaining=3;document.getElementById('e1Timer').textContent='3.0s';clearInterval(e1TimerId);e1TimerId=setInterval(()=>{remaining-=.1;document.getElementById('e1Timer').textContent=Math.max(0,remaining).toFixed(1)+'s';if(remaining<=0)clearInterval(e1TimerId)},100);}
+function selectE1(v){selectedE1=v;document.querySelectorAll('#e1Card .option').forEach(o=>o.classList.toggle('selected',o.dataset.value===v));document.getElementById('e1Confirm').disabled=false;}
+function confirmE1(){if(!selectedE1)return;const elapsed=performance.now()-e1Start;const correct=selectedE1==='B',within=elapsed<=3000,full=correct&&within;log.push({question_id:'E1',option_chosen:selectedE1,correct,time_taken_ms:Math.round(elapsed),changed_answer_count:0,composure_flag:!full,penalty:full?0:1});document.querySelectorAll('#e1Card .option').forEach(o=>{o.disabled=true;if(o.dataset.value==='B')o.classList.add('correct');if(o.dataset.value===selectedE1&&!correct)o.classList.add('wrong')});const f=document.getElementById('feedbackE1');f.className='feedback show '+(full?'good':'bad');f.textContent=full?'Correct — stop, lift the handpiece, reassure the patient, and re-inject. Full marks.':(correct?'Correct response, but it was too slow. Penalty applied and a composure flag was recorded.':'Not quite — stop, lift the handpiece, reassure the patient, and re-inject. Penalty applied and a composure flag was recorded.');document.getElementById('e1Confirm').disabled=true;setTimeout(()=>{document.getElementById('e1Overlay').classList.remove('show');e1Triggered=false},1200);}
+window.addEventListener('message',e=>{
+  if(!e.data)return;
+  if(e.data.source==='denta-access-opening'){
+    if(e.source!==document.getElementById('accessOpeningGame').contentWindow)return;
+    if(e.data.type==='game-complete'){gameResults.step7=e.data.result||null;document.getElementById('step7GameStatus').textContent=gameResults.step7?'Access opening complete.':'Access opening complete; score details unavailable.';document.getElementById('step7GameContinue').style.display='block';}
+    if(e.data.type==='cut-start'&&window.incompleteNumbness&&!e1Triggered){clearTimeout(window.e1PendingTimer);window.e1PendingTimer=setTimeout(()=>{if(window.incompleteNumbness&&!e1Triggered)showE1();},3000);}
+    return;
+  }
+  if(e.data.source==='denta-cleaning-shaping'&&e.source===document.getElementById('cleaningShapingGame').contentWindow&&e.data.type==='game-complete'){
+    gameResults.step10=e.data.result||null;
+    document.getElementById('step10GameStatus').textContent=gameResults.step10?'Cleaning and shaping complete.':'Cleaning and shaping complete; score details unavailable.';
+    document.getElementById('step10GameContinue').style.display='block';
+  }
+});
+
+function finishStep6(){document.querySelectorAll('.step3-card').forEach(c=>c.classList.remove('show'));document.getElementById('step3Questions').classList.remove('show');document.getElementById('done').classList.add('show');console.log('Denta Lab MCQ log:',log);}
+
+function finishDiagnostic(){
+  document.getElementById('diagnosticScene').classList.remove('show');
+  document.getElementById('step3Questions').classList.add('show');
+  show31();
+}
+
+function finishStep4(){
+  document.querySelectorAll('.step3-card').forEach(c=>c.classList.remove('show'));
+  document.getElementById('step3Questions').classList.remove('show');
+  document.getElementById('step5Scene').classList.add('show');
+}
+function finishStep5(){
+  document.getElementById('step5Scene').classList.remove('show');
+  document.getElementById('step3Questions').classList.add('show');
+  document.querySelectorAll('.step3-card').forEach(c=>c.classList.remove('show'));
+  s51.value=null;s51.changed=0;resetStep3Card('mcq51');document.getElementById('mcq51').classList.add('show');start51=performance.now();
+}
+
+</script>
+</body>
+
+<style id="step2-yahya-final-position">
+#patientScene .step2-yahya {
+  left: 2vw !important;
+  right: auto !important;
+  bottom: 0 !important;
+}
+#patientScene .speech {
+  left: 30vw !important;
+  right: auto !important;
+}
+#patientScene .speech::after {
+  left: -18px !important;
+  right: auto !important;
+  border-top: 14px solid transparent !important;
+  border-bottom: 14px solid transparent !important;
+  border-right: 18px solid #fff !important;
+  border-left: 0 !important;
+}
+@media (max-width: 650px) {
+  #patientScene .step2-yahya { left: 1vw !important; width: 46vw !important; }
+  #patientScene .speech { left: 30vw !important; width: 62vw !important; }
+}
+</style>
+
+<style id="step3-evidence-layout">
+/* Step 3: each MCQ is one centered card containing BOTH the evidence image
+   and the question/options. */
+.step3-card{
+  left: 50% !important;
+  top: 54% !important;
+  transform: translate(-50%,-50%) !important;
+  width: min(900px, 88vw) !important;
+  max-height: 82vh !important;
+  overflow: hidden !important;
+  display: grid !important;
+  grid-template-columns: 250px minmax(0, 1fr) !important;
+  column-gap: 28px !important;
+  align-items: center !important;
+  padding: 30px !important;
+}
+.step3-evidence{
+  position: static !important;
+  grid-column: 1 !important;
+  grid-row: 1 / span 6 !important;
+  width: 240px !important;
+  height: 240px !important;
+  max-width: 100% !important;
+  max-height: 240px !important;
+  object-fit: contain !important;
+  justify-self: center !important;
+  align-self: center !important;
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid rgba(55,151,154,.18);
+  box-shadow: 0 18px 45px rgba(10,53,60,.18);
+  z-index: 2;
+}
+.step3-card h3,
+.step3-card .question,
+.step3-card .options,
+.step3-card .confirm,
+.step3-card .feedback,
+.step3-card .continue{
+  grid-column: 2 !important;
+}
+.step3-card h3{ grid-row: 1; }
+.step3-card .question{ grid-row: 2; }
+.step3-card .options{ grid-row: 3; }
+.step3-card .confirm{ grid-row: 4; }
+.step3-card .feedback{ grid-row: 5; }
+.step3-card .continue{ grid-row: 6; }
+.step3-card .question{ margin-top: 8px !important; }
+.step3-card .options{ margin-top: 2px !important; }
+
+@media (max-width: 800px){
+  .step3-card{
+    left: 50% !important;
+    top: 52% !important;
+    width: 92vw !important;
+    max-height: 86vh !important;
+    overflow-y: auto !important;
+    display: block !important;
+    padding: 24px !important;
+  }
+  .step3-evidence{
+    display: block !important;
+    width: min(240px, 60vw) !important;
+    height: 180px !important;
+    margin: 0 auto 18px !important;
+  }
+  .step3-card h3,
+  .step3-card .question,
+  .step3-card .options,
+  .step3-card .confirm,
+  .step3-card .feedback,
+  .step3-card .continue{
+    display: block !important;
+  }
+}
+</style>
+
+
+<style id="step5-mcq-style">
+.step5-mcq-card{width:min(780px,88vw)!important;grid-template-columns:1fr!important;text-align:center!important;}
+.step5-mcq-card h3,.step5-mcq-card .question,.step5-mcq-card .options,.step5-mcq-card .confirm,.step5-mcq-card .feedback,.step5-mcq-card .continue{grid-column:1!important;}
+.step5-mcq-card .options{grid-template-columns:1fr 1fr!important;}
+.step5-mcq-card .option{text-align:left!important;}
+@media(max-width:700px){.step5-mcq-card{width:92vw!important}.step5-mcq-card .options{grid-template-columns:1fr!important}}
+</style>
+<style id="step4-card-style">
+.step4-card{
+  width:min(700px,82vw) !important;
+  grid-template-columns:1fr !important;
+  text-align:center !important;
+}
+.step4-card h3,.step4-card .question,.step4-card .options,.step4-card .confirm,.step4-card .feedback,.step4-card .continue{
+  grid-column:1 !important;
+}
+.step4-card .options{grid-template-columns:1fr 1fr !important;}
+.step4-card .option{text-align:left !important;}
+@media(max-width:700px){.step4-card{width:92vw !important}.step4-card .options{grid-template-columns:1fr !important}}
+</style>
+
+
+
+<style id="step7-mcq-style">
+.step7-game-status{text-align:center;color:#267b80;font-weight:800;font-size:13px;margin:10px 0 0;min-height:18px}
+.step7-next-btn{display:block;margin:12px auto 0;border:0;border-radius:12px;padding:11px 20px;background:#267b80;color:#fff;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(39,123,128,.18)}
+.step7-questions{display:none;position:fixed;inset:0;z-index:85;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:rgba(20,67,73,.12)}
+.step7-questions.show{display:flex}
+.step7-mcq-card{width:min(780px,88vw)!important;grid-template-columns:1fr!important;text-align:center!important}
+.step7-mcq-card h3,.step7-mcq-card .question,.step7-mcq-card .options,.step7-mcq-card .confirm,.step7-mcq-card .feedback,.step7-mcq-card .continue{grid-column:1!important}
+.step7-mcq-card .options{grid-template-columns:1fr 1fr!important}
+.step7-mcq-card .option{text-align:left!important}
+.e1-overlay{display:none;position:fixed;inset:0;z-index:120;align-items:center;justify-content:center;padding:24px;background:rgba(15,43,47,.38)}
+.e1-overlay.show{display:flex}
+.e1-card{width:min(720px,90vw);background:#fff;border-radius:22px;padding:24px;box-shadow:0 24px 70px rgba(0,0,0,.28);text-align:center;border:2px solid #f0b4b4}
+.e1-kicker{font-size:11px;font-weight:900;letter-spacing:.13em;color:#b33b3b}.e1-card h3{margin:5px 0;color:#173f47;font-size:25px}.e1-speech{font-size:20px;font-weight:800;color:#8d3434;margin:5px 0}.e1-timer{display:inline-block;padding:5px 12px;border-radius:999px;background:#fff0f0;color:#b33b3b;font-weight:900;margin-bottom:10px}.e1-card .question{margin:8px 0 14px;font-weight:800;color:#173f47}.e1-card .options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.e1-card .option{text-align:left}
+@media(max-width:700px){.step7-mcq-card{width:94vw!important}.step7-mcq-card .options,.e1-card .options{grid-template-columns:1fr!important}.step7-questions{padding:12px}}
+</style>
+<style id="step7-card-style">
+.step7-card{display:none;position:absolute;z-index:20;left:50%;top:54%;transform:translate(-50%,-50%);width:min(1120px,92vw);max-height:92vh;overflow:hidden;background:rgba(255,255,255,.98);border:1px solid rgba(39,123,128,.18);border-radius:24px;padding:22px 24px 24px;box-shadow:0 24px 70px rgba(20,70,76,.22);}
+.step7-card.show{display:block;}
+.step7-header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:14px;}
+.step7-kicker{font-size:11px;font-weight:900;letter-spacing:.14em;color:#267b80;margin-bottom:4px;}
+.step7-header h2{margin:0;color:#173f47;font-size:28px;line-height:1.1;}
+.step7-header p{margin:6px 0 0;color:#657d82;font-size:14px;}
+.step7-points{flex:0 0 auto;padding:9px 15px;border-radius:999px;background:#e9f6f5;color:#267b80;font-size:15px;font-weight:900;border:1px solid #cde9e7;}
+.step7-game-wrap{width:100%;border:1px solid #dce8e8;border-radius:16px;overflow:hidden;background:#fff;}
+#accessOpeningGame,#cleaningShapingGame{display:block;width:100%;height:min(68vh,700px);min-height:560px;border:0;background:#fff;}
+.step11-13-card{overflow-y:auto;background:#fff;}
+.step11-13-images{display:grid;gap:12px;width:100%;margin-bottom:14px;}
+.step11-13-images img{display:block;width:100%;height:auto;max-height:30vh;object-fit:contain;background:#fff;border:1px solid #dce8e8;border-radius:14px;}
+.final-score-page{display:none;position:fixed;z-index:150;inset:0;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px;background:rgba(8,43,50,.78);}
+.final-score-page.show{display:flex;}
+.final-score-card{width:min(1120px,96vw);max-height:calc(100vh - 48px);overflow-y:auto;margin:auto 0;padding:26px;background:#fff;border:1px solid rgba(39,123,128,.18);border-radius:24px;box-shadow:0 24px 70px rgba(10,53,60,.3);}
+.final-score-header h2{margin:2px 0;color:#173f47;font-size:clamp(26px,3vw,36px);}
+.final-score-header p,.final-score-panel>p{margin:5px 0 0;color:#657d82;font-size:13px;}
+.final-score-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0;}
+.score-total-card,.score-stat{min-height:94px;padding:14px 16px;border:1px solid #dce8e8;border-radius:16px;background:#f8fbfb;}
+.score-total-card{grid-column:span 2;display:flex;flex-direction:column;justify-content:center;background:#eaf7f5;}
+.score-total-card span,.score-stat span{color:#5c7479;font-size:12px;font-weight:800;}
+.score-total-card strong{color:#15535d;font-size:32px;line-height:1.15;}
+.score-total-card small{color:#657d82;font-size:11px;margin-top:3px;}
+.score-stat{display:flex;flex-direction:column;justify-content:center;gap:5px;}
+.score-stat strong{color:#15535d;font-size:21px;}
+.score-stat-separate{grid-column:span 2;background:#f4f6fb;}
+.score-warning{padding:10px 12px;border-radius:10px;background:#fff4e5;color:#795317;font-size:13px;font-weight:750;}
+.score-warning[hidden]{display:none;}
+.final-score-details{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start;}
+.final-score-panel{min-width:0;padding:16px;border:1px solid #dce8e8;border-radius:16px;background:#fff;}
+.final-score-panel h3{margin:0;color:#173f47;font-size:17px;}
+.final-score-panel>p{margin-bottom:12px;}
+.final-question-list{display:grid;grid-template-columns:1fr 1fr;gap:7px;list-style:none;padding:0;margin:13px 0 0;}
+.final-question-item{padding:8px 10px;border-radius:9px;background:#f5f7f8;font-size:12px;}
+.final-question-item strong{display:block;color:#173f47;font-size:12px;}
+.final-question-item span{display:block;margin-top:2px;font-weight:750;}
+.final-question-item.correct{background:#eaf8ef;}
+.final-question-item.incorrect{background:#fff0f0;}
+.final-question-item.incomplete,.final-question-item.skipped{background:#f3f4f6;}
+.final-question-item.correct span{color:#24663e;}
+.final-question-item.incorrect span{color:#8a4141;}
+.event-result{margin-top:14px;padding:10px 12px;border-radius:10px;background:#f4f6fb;color:#53656a;font-size:12px;}
+.game-result{margin-top:12px;padding:12px;border-radius:12px;background:#f8fbfb;border:1px solid #e3ecec;}
+.game-result h4{margin:0 0 6px;color:#267b80;font-size:13px;}
+.game-result>strong{color:#173f47;font-size:18px;}
+.game-result ul{list-style:none;padding:0;margin:8px 0;}
+.game-result li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #e5eeee;color:#53656a;font-size:12px;}
+.game-result li span:last-child{font-weight:800;color:#173f47;text-align:right;}
+.game-result p{margin:5px 0 0;color:#657d82;font-size:11px;line-height:1.45;}
+.game-result .game-critical{color:#a63a3a;font-weight:800;}
+.final-score-close{display:block;margin:18px auto 0;}
+@media(max-width:760px){.step7-card{width:96vw;max-height:94vh;padding:16px}.step7-header{align-items:flex-start}.step7-header h2{font-size:23px}#accessOpeningGame,#cleaningShapingGame{height:68vh;min-height:500px}}
+@media(max-width:760px){.final-score-page{padding:12px}.final-score-card{width:100%;max-height:calc(100vh - 24px);padding:16px}.final-score-summary{grid-template-columns:1fr 1fr}.score-total-card{grid-column:span 2}.score-stat-separate{grid-column:span 2}.final-score-details{grid-template-columns:1fr}.final-question-list{grid-template-columns:1fr}}
+</style>
+<style id="step5-local-anesthesia-style">
+/* Step 5: full-screen, centered, no-scroll card */
+.step5-scene{
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: rgba(0,0,0,.16);
+}
+.step5-scene.show{ display:flex !important; }
+
+.step5-card{
+  width: min(1120px, 92vw);
+  max-height: calc(100vh - 40px);
+  box-sizing: border-box;
+  overflow: hidden;
+  background: rgba(255,255,255,.97);
+  border: 1px solid rgba(55,151,154,.18);
+  border-radius: 24px;
+  box-shadow: 0 24px 70px rgba(10,53,60,.28);
+  padding: 22px 24px 20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.step5-kicker{
+  font-size: 12px;
+  letter-spacing: .16em;
+  font-weight: 800;
+  color: #367f82;
+  margin-bottom: 3px;
+}
+.step5-card h2{
+  margin: 0 0 12px;
+  font-size: clamp(22px, 2.4vw, 30px);
+  color: #163d43;
+}
+.step5-image{
+  display:block;
+  width: min(100%, 1000px);
+  height: auto;
+  max-height: calc(100vh - 165px);
+  object-fit: contain;
+  border-radius: 16px;
+  background:#fff;
+}
+.step5-done{
+  margin-top: 14px;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 700px){
+  .step5-scene{ padding:12px; }
+  .step5-card{
+    width: 94vw;
+    max-height: calc(100vh - 24px);
+    padding: 16px;
+    border-radius: 20px;
+  }
+  .step5-card h2{ margin-bottom:8px; }
+  .step5-image{
+    max-height: calc(100vh - 125px);
+  }
+  .step5-done{ margin-top:9px; }
+}
+</style>
+
+</html>
+
+<style id="final-step2-position-fix">
+#mcq21, #mcq22 {
+  top: 58% !important;
+}
+@media (max-width: 700px) {
+  #mcq21, #mcq22 {
+    top: 60% !important;
+  }
+}
+</style>

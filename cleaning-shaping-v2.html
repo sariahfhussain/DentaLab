@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cleaning and Shaping: Root Canal Mini-Game</title>
+<style>
+:root{--bg:#fff;--ink:#1c2430;--mut:#5b6573;--line:#e3e6ea;--acc:#0f766e;--bad:#c0392b;--soft:#f5f7f9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181d;--ink:#e8ecf1;--mut:#9aa5b1;--line:#2a323b;--soft:#1d232a;--acc:#34b3a6}}
+:root[data-theme="dark"]{--bg:#14181d;--ink:#e8ecf1;--mut:#9aa5b1;--line:#2a323b;--soft:#1d232a;--acc:#34b3a6}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1020px;margin:0 auto;padding:20px 16px 32px}
+h1{font-size:22px;margin:0 0 2px;font-weight:650}
+.sub{color:var(--mut);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.stage{background:#fff;border:1px solid var(--line);border-radius:12px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage svg{display:block;width:100%;height:auto}
+.panel{display:flex;flex-direction:column;gap:14px}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.lbl{font-weight:600}.mut{color:var(--mut);font-size:13px}
+#msg{margin:4px 0 8px;min-height:48px;font-weight:550}
+.bar{height:10px;border-radius:5px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin-top:4px}
+.bar b{display:block;height:100%;width:0;background:var(--acc)}
+#fbar b{background:#e0a030}
+input[type=range]{width:100%;accent-color:var(--acc);margin:8px 0 2px}
+.btn{font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:12px 14px;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.primary:disabled{background:var(--soft);color:var(--mut);border-color:var(--line)}
+.btn[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+#cutBtn{width:100%;padding:18px;font-size:17px;touch-action:none;-webkit-touch-callout:none}
+#cutBtn.on{background:#0b5a54;border-color:#0b5a54;color:#fff}
+.btn:focus-visible,input:focus-visible{outline:3px solid #2b6cb0;outline-offset:2px}
+.warn{color:var(--bad);font-weight:600;min-height:20px;font-size:14px;margin-top:6px}
+#res{display:none}.score{font-size:30px;font-weight:700;margin:2px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:5px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:600}
+.crit{color:var(--bad);font-weight:650;margin:8px 0 0}
+.rk{cursor:grab}.rk:active{cursor:grabbing}#syr{cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>Cleaning and shaping the root canal</h1>
+<p class="sub">Drag each file from the rack into the canal, work it, then flush the canal with the syringe.</p>
+<div class="grid">
+<div class="stage" id="stage">
+<svg id="svg" viewBox="0 0 560 530" role="img" aria-label="Root canal cross-section with a rack of files and an irrigation syringe">
+<defs><clipPath id="cc"><path id="ccp" d=""/></clipPath><pattern id="fl" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#5b6573" stroke-width="1.3"/></pattern></defs>
+<path d="M190 30L370 30L360 110C350 250 318 400 296 495C292 505 268 505 264 495C242 400 210 250 200 110Z" fill="#f1d9a2" stroke="#b9a468" stroke-width="1.5"/>
+<path d="M225 30L335 30L315 110L245 110Z" fill="#fff" stroke="#b9a468"/>
+<path id="canal" d="" fill="#c9776b" stroke="#a5493e" stroke-width="1"/>
+<g id="dots"></g>
+<rect id="water" x="150" y="480" width="260" height="0" fill="#6db3f2" opacity=".65" clip-path="url(#cc)"/>
+<line x1="150" y1="450" x2="410" y2="450" stroke="#0f766e" stroke-dasharray="5 4"/>
+<g font-size="12" fill="#5b6573"><text x="24" y="454">Working length</text><text x="24" y="70">Access cavity</text><line x1="100" y1="66" x2="236" y2="66" stroke="#9aa5b1"/><text x="24" y="190">Dentin</text><line x1="64" y1="186" x2="214" y2="186" stroke="#9aa5b1"/><text x="24" y="300">Root canal</text><line x1="94" y1="296" x2="262" y2="296" stroke="#9aa5b1"/></g>
+<text id="tprog" x="24" y="24" font-size="16" font-weight="600" fill="#1c2430"></text>
+<g id="broken" style="display:none"><path d="M268 330L292 372" stroke="#b3202b" stroke-width="5" stroke-linecap="round"/><text x="300" y="356" font-size="13" fill="#b3202b">Broken tip</text></g>
+<g id="file" style="display:none"><g id="fb"></g><g id="fd" style="display:none" fill="#7a5230"><circle cx="-5" cy="-12" r="4"/><circle cx="5" cy="-26" r="4.5"/><circle cx="-4" cy="-42" r="4"/></g></g>
+<g id="needle" style="display:none"><path d="M-2 0L2 0L2 -40L11 -40L11 -120L-11 -120L-11 -40L-2 -40Z" fill="#e3e7ec" stroke="#9aa3ad"/></g>
+<rect id="hl" x="0" y="50" width="30" height="240" rx="8" fill="#0f766e" opacity=".14"/>
+<rect x="396" y="274" width="156" height="8" rx="4" fill="#cfd5dc"/>
+<g id="rack"></g><g id="ghost" style="display:none" pointer-events="none"></g>
+<text x="474" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="#1c2430">Files</text>
+<g id="syr"><rect id="sring" x="438" y="318" width="72" height="150" rx="12" fill="none" stroke="#0f766e" stroke-width="3" style="display:none"/><rect x="458" y="332" width="32" height="70" rx="4" fill="#eaf3fb" stroke="#7c8691"/><rect x="471" y="310" width="6" height="20" fill="#7c8691"/><rect x="462" y="324" width="24" height="6" rx="2" fill="#7c8691"/><rect x="458" y="350" width="32" height="30" fill="#6db3f2" opacity=".7"/><line x1="474" y1="402" x2="474" y2="446" stroke="#7c8691" stroke-width="2"/><text x="474" y="486" text-anchor="middle" font-size="12" font-weight="600" fill="#1c2430">Irrigant</text><text x="474" y="502" text-anchor="middle" font-size="11" fill="#5b6573">3% NaOCl</text></g>
+</svg>
+</div>
+<div class="panel">
+<div class="box"><div class="modes"><button class="btn" id="mHand" aria-pressed="true">Hand files</button><button class="btn" id="mRot" aria-pressed="false">Rotary</button></div>
+<div id="msg"></div>
+<div class="row"><span class="lbl">Canal widening</span><span class="mut"><b id="pg">0</b>%</span></div><div class="bar"><b id="pgBar"></b></div>
+<div class="row" style="margin-top:10px"><span class="lbl">Debris</span><span class="mut"><b id="dbs">0</b>%</span></div><div class="bar"><b id="dbBar" style="background:#8a5a3a"></b></div>
+<div class="warn" id="wn"></div></div>
+<div class="box"><div class="row"><span class="lbl">Pressure</span><span><b id="band">Ideal</b> <span class="mut" id="src">slider</span></span></div>
+<input id="pr" type="range" min="0" max="100" value="50" aria-label="Pressure">
+<div class="mut">Scroll over the tooth, drag the slider, or press on a Force Touch trackpad in Safari. Keep it Light or Ideal.</div>
+<div class="row" style="margin-top:10px"><span class="lbl">Force on file</span><span class="mut">Heavy: <b id="hv">0.0</b> s</span></div><div class="bar" id="fbar"><b id="fbb"></b></div></div>
+<button class="btn primary" id="cutBtn" disabled>Pick a file first</button>
+<button class="btn" id="irrBtn" disabled>Irrigate with sodium hypochlorite</button>
+<div class="box" id="res"><div class="lbl">Result</div><div class="score" id="tot"></div><table id="tbl"></table><p class="crit" id="crit"></p><p class="mut" id="tele"></p><button class="btn primary" id="again" style="width:100%;margin-top:8px">Try again</button></div>
+</div>
+</div>
+</main>
+<script>
+const SZ=[15,20,25,30,35],COL=["#f4f4f4","#f2d13c","#d64545","#3b82c4","#3aa655"],W=[10,22,30,38,46,54],CX=280,NS="http://www.w3.org/2000/svg";
+const MULT={Light:.5,Ideal:1,Heavy:1.6},$=id=>document.getElementById(id),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+function mk(tag,at,par){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e}
+function mkFile(i){const g=mk("g",{}),hw=SZ[i]*.2;
+const pts=(-hw)+",0 "+hw+",0 "+(hw+4)+",-400 "+(-hw-4)+",-400";
+mk("polygon",{points:pts,fill:"#c3cad2",stroke:"#7c8691","stroke-width":.8},g);const f=mk("polygon",{points:pts,fill:"url(#fl)"},g);f.classList.add("flute");
+mk("rect",{x:-8,y:-392,width:16,height:8,fill:"#e0a030"},g);mk("rect",{x:-10,y:-454,width:20,height:54,rx:5,fill:COL[i],stroke:"#7c8691"},g);
+const t=mk("text",{x:0,y:-421,"text-anchor":"middle","font-size":13,"font-weight":700,fill:"#1c2430"},g);t.textContent=SZ[i];return g}
+const dots=[];for(let i=0;i<30;i++)dots.push(mk("circle",{r:3,fill:"#5a3a22"},$("dots")));
+const rackG=[],labels=[];
+SZ.forEach((s,i)=>{const x=416+i*30,w=mk("g",{class:"rk","data-i":i},$("rack")),g=mk("g",{transform:"translate("+x+" 270) scale(.8 .45)"},w);g.appendChild(mkFile(i));
+mk("rect",{x:x-14,y:48,width:28,height:238,fill:"transparent"},w);rackG.push(w);const t=mk("text",{x:x,y:298,"text-anchor":"middle","font-size":12,fill:"#5b6573"},$("rack"));t.textContent=s;labels.push(t)});
+let S,ac,tt,pf=0,drag=null,flo=0;
+function reset(){S={mode:"hand",next:0,cur:null,fs:"none",w:0,done:[],irr:0,irrNeeded:false,missed:0,p:50,src:"slider",cut:false,heavy:0,force:0,flag:0,still:0,lastMove:0,tipY:-60,debris:14,flush:-1,over:false,cause:"",fin:false,started:false,holds:0};
+$("mHand").disabled=$("mRot").disabled=false;setMode("hand");$("res").style.display="none";$("broken").style.display="none";$("pr").value=50;pf=0}
+function setMode(m){S.mode=m;$("mHand").setAttribute("aria-pressed",m==="hand");$("mRot").setAttribute("aria-pressed",m==="rot")}
+$("mHand").onclick=()=>{if(!S.started)setMode("hand")};$("mRot").onclick=()=>{if(!S.started)setMode("rot")};
+const band=()=>S.p<33?"Light":S.p<67?"Ideal":"Heavy";
+function setP(v,src){S.p=clamp(v,0,100);S.src=src;$("pr").value=S.p}
+function toast(t){$("wn").textContent=t;clearTimeout(tt);tt=setTimeout(()=>$("wn").textContent="",3800)}
+function sound(f,d,type){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type||"square";o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function insert(i){if(S.over||S.fin||S.flush>=0)return;if(S.cur!==null){toast("Finish with the file that is in the canal first.");return}
+if(i<S.next){toast("You already used size "+SZ[i]+".");return}
+if(i>S.next){brk("skip");return}
+if(S.irrNeeded){S.missed++;S.irrNeeded=false;toast("You did not irrigate after the last file. Marks deducted.")}
+S.started=true;$("mHand").disabled=$("mRot").disabled=true;S.cur=i;S.w=0;S.force=0;S.still=0;S.fs="in";S.tipY=-40;$("fb").replaceChildren(mkFile(i));$("fd").style.display="none"}
+function irrigate(){if(S.flush>=0||S.cur!==null||S.over||S.fin)return;if(!S.irrNeeded){toast("The canal is clean already. Pick the next file.");return}S.flush=0}
+$("irrBtn").onclick=irrigate;$("syr").addEventListener("pointerdown",e=>{e.stopPropagation();irrigate()});
+const start=()=>{if(S.over||S.fin)return;if(!S.cut)S.holds++;S.cut=true;$("cutBtn").classList.add("on");if(ac&&ac.state==="suspended")ac.resume()};
+const stop=()=>{S.cut=false;$("cutBtn").classList.remove("on")};
+$("cutBtn").addEventListener("pointerdown",start);$("stage").addEventListener("pointerdown",start);
+const pt=e=>{const r=$("svg").getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*560,y:(e.clientY-r.top)/r.height*530}};
+$("rack").addEventListener("pointerdown",e=>{const g=e.target.closest("[data-i]");if(!g)return;e.stopPropagation();e.preventDefault();drag={i:+g.dataset.i,x:e.clientX,y:e.clientY,moved:false}});
+addEventListener("pointermove",e=>{S.lastMove=performance.now();if(e.pointerType==="pen"&&S.cut)setP(e.pressure*100,"stylus");
+if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){drag.moved=true;$("ghost").replaceChildren(mkFile(drag.i));$("ghost").style.display=""}
+if(drag.moved){const p=pt(e);$("ghost").setAttribute("transform","translate("+p.x+" "+(p.y+60)+") scale(.8 .6)")}});
+addEventListener("pointerup",e=>{stop();if(!drag)return;const d=drag,p=pt(e);drag=null;$("ghost").style.display="none";if(!d.moved||(p.x>170&&p.x<390&&p.y<500))insert(d.i)});
+addEventListener("pointercancel",()=>{stop();drag=null;$("ghost").style.display="none"});addEventListener("blur",stop);
+addEventListener("keydown",e=>{if(e.code==="Space"&&e.target.tagName!=="INPUT"&&e.target.tagName!=="BUTTON"){e.preventDefault();if(!e.repeat)start()}});
+addEventListener("keyup",e=>{if(e.code==="Space")stop()});
+$("stage").addEventListener("wheel",e=>{e.preventDefault();setP(S.p-e.deltaY*.15,"scroll")},{passive:false});
+$("stage").addEventListener("webkitmouseforcechanged",e=>setP(e.webkitForce/3*100,"force touch"));
+$("pr").addEventListener("input",e=>setP(+e.target.value,"slider"));
+$("again").onclick=reset;
+function score(){const seq=S.next*1.2,irr=S.irr*.6,pc=Math.max(0,3-Math.floor(S.heavy)-S.flag),f=n=>Math.round(n*10)/10;let tot=seq+irr+pc;if(S.over)tot=Math.max(0,tot-6);
+$("tot").textContent=f(tot)+" / 12";
+$("tbl").innerHTML="<tr><td>Files used in order ("+S.next+" of 5)</td><td>"+f(seq)+" / 6</td></tr><tr><td>Irrigation between files</td><td>"+f(irr)+" / 3</td></tr><tr><td>Pressure and file control</td><td>"+pc+" / 3</td></tr>"+(S.over?"<tr><td>File separation penalty</td><td>−6</td></tr>":"");
+$("crit").textContent=S.over?(S.cause==="skip"?"Critical error: skipping a size broke the file inside the canal. Move up one size at a time.":"Critical error: forcing the file broke it inside the canal. Use light pressure only."):"";
+$("tele").textContent="Missed irrigations: "+S.missed+". Time under heavy pressure: "+S.heavy.toFixed(1)+" s. Rotary stall flags: "+S.flag+". Holds: "+S.holds+".";$("res").style.display="block";$("res").scrollIntoView({block:"nearest",behavior:"smooth"});return{score:f(tot),maxScore:12,breakdown:[{label:"Files used in order ("+S.next+" of 5)",score:f(seq),maxScore:6},{label:"Irrigation between files",score:f(irr),maxScore:3},{label:"Pressure and file control",score:pc,maxScore:3}],telemetry:$("tele").textContent,critical:$("crit").textContent}}
+function brk(c){S.over=true;S.cause=c;S.cur=null;S.fs="none";stop();$("broken").style.display="";sound(140,.4,"sawtooth");score()}
+const wAt=p=>{const k=Math.min(4,Math.floor(p));return lerp(W[k],W[k+1],p-k)};
+let last=performance.now();
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;const b=band(),moving=now-S.lastMove<300,work=S.cut&&S.cur!==null&&S.fs==="in"&&!S.over;
+if(work){let m=MULT[b]*(S.mode==="rot"?1.5:1);
+if(S.mode==="rot"){if(moving)S.still=0;else{S.still+=dt;m=0;if(S.still>3){S.flag++;S.still=0;toast("Flagged: the file stayed in one spot. Keep it moving in short strokes.")}}}
+S.w+=dt*m;if(m>0)S.debris=Math.min(30,S.debris+dt*6);
+if(b==="Heavy"){S.heavy+=dt;S.force+=dt;if(S.force>1.5)brk("force")}
+if(!S.over&&S.w>=2){S.done[S.cur]=true;S.next=S.cur+1;S.cur=null;S.fs="out";S.irrNeeded=true;$("fd").style.display="";sound(900,.05)}}
+if(!work||b!=="Heavy")S.force=Math.max(0,S.force-dt*.5);
+if(S.flush>=0){S.flush+=dt;if(S.flush>=1.4){S.flush=-1;S.debris=0;S.irr++;S.irrNeeded=false;S.fs="none";if(S.next===5){S.fin=true;const result=score();if(window.parent!==window)window.parent.postMessage({source:"denta-cleaning-shaping",type:"game-complete",result},"*")}}}
+const stroke=S.cut&&(S.mode==="hand"||moving)?Math.sin(now/(S.mode==="rot"?45:100))*(S.mode==="rot"?3:9):0;
+const tgt=S.fs==="in"?450+stroke:-60;S.tipY+=(tgt-S.tipY)*Math.min(1,dt*6);if(S.fs==="out"&&S.tipY<-10)S.fs="none";
+$("file").style.display=S.fs==="none"?"none":"";$("file").setAttribute("transform","translate("+CX+" "+S.tipY+")");
+if(work)flo+=dt*60;document.querySelectorAll(".flute").forEach(e=>e.setAttribute("transform","translate(0 "+(flo%7)+")"));
+const goal=S.next+(S.cur!==null?clamp(S.w/2,0,1):0);pf+=(goal-pf)*Math.min(1,dt*8);
+const wt=wAt(Math.min(pf,5)),wa=wt*.35,d="M"+(CX-wt/2)+" 110L"+(CX-wa/2)+" 470L"+(CX+wa/2)+" 470L"+(CX+wt/2)+" 110Z";$("canal").setAttribute("d",d);$("ccp").setAttribute("d",d);
+const cl=clamp(1-S.debris/14,0,1);$("canal").setAttribute("fill","rgb("+Math.round(lerp(201,255,cl))+","+Math.round(lerp(119,243,cl))+","+Math.round(lerp(107,238,cl))+")");
+dots.forEach((c,i)=>{const y=122+i*11.2,off=(i%2?1:-1)*(.35+((i*37)%10)/22);c.setAttribute("cx",CX+off*(lerp(wt,wa,(y-110)/360)/2-1));c.setAttribute("cy",y);c.style.display=i<S.debris?"":"none"});
+const fr=S.flush>=0?Math.min(1,Math.ceil(S.flush/.45)/3):0,wy=470-fr*360;$("water").setAttribute("y",wy);$("water").setAttribute("height",fr?480-wy:0);
+$("needle").style.display=S.flush>=0?"":"none";$("needle").setAttribute("transform","translate("+CX+" "+(S.flush<1.1?-20+Math.min(1,S.flush/.35)*260:240-(S.flush-1.1)*900)+")");
+$("tprog").textContent=S.cur!==null?"File "+SZ[S.cur]+": "+Math.round(clamp(S.w/2,0,1)*100)+"%":S.flush>=0?"Flushing…":"";
+$("msg").textContent=S.over?(S.cause==="skip"?"The file separated. A broken tip is lodged in the canal.":"The file separated under force. A broken tip is lodged in the canal."):S.fin?"The canal is clean and shaped to size 35.":S.flush>=0?"Flushing the canal with 3% sodium hypochlorite…":S.cur!==null?"Size "+SZ[S.cur]+" is in the canal. Hold the button below"+(S.mode==="rot"?", and keep the mouse moving.":" to work it with light pressure."):S.irrNeeded?"Debris came out on the file. Tap the syringe to irrigate.":S.next===0?"Step 1: drag file 15 (white) from the rack into the canal, or tap it.":"Next: drag file "+SZ[S.next]+" into the canal.";
+$("hl").setAttribute("x",402+S.next*30);$("hl").style.display=S.next<5&&S.cur===null&&!S.over&&!S.irrNeeded?"":"none";
+$("sring").style.display=S.irrNeeded&&S.cur===null&&S.flush<0&&!S.over?"":"none";
+rackG.forEach((g,i)=>{g.setAttribute("opacity",S.done[i]||S.cur===i?.3:1);labels[i].textContent=S.done[i]?"✓":SZ[i]});
+$("irrBtn").disabled=!(S.irrNeeded&&S.cur===null&&S.flush<0&&!S.over&&!S.fin);$("irrBtn").classList.toggle("primary",!$("irrBtn").disabled);
+const can=S.cur!==null&&S.fs==="in"&&!S.over;$("cutBtn").disabled=!can;$("cutBtn").textContent=can?"Hold to work file "+SZ[S.cur]:S.over||S.fin?"Finished":S.flush>=0?"Irrigating…":"Pick a file first";
+$("pg").textContent=Math.round(pf/5*100);$("pgBar").style.width=pf/5*100+"%";$("dbs").textContent=Math.round(S.debris/30*100);$("dbBar").style.width=S.debris/30*100+"%";
+$("band").textContent=b;$("src").textContent=S.src;$("hv").textContent=S.heavy.toFixed(1);$("fbb").style.width=clamp(S.force/1.5,0,1)*100+"%";
+requestAnimationFrame(tick)}
+reset();requestAnimationFrame(tick);
+</script>
+</body>
+</html>

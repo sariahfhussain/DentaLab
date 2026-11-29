@@ -375,6 +375,24 @@ function openLogin(role){
 
 function startSimulation(){openLogin("student")}
 
+const rootCanalCard = Array.from(document.querySelectorAll(".proc")).find((card) =>
+  card.querySelector("h3")?.textContent.trim() === "Root Canal"
+);
+if(rootCanalCard){
+  rootCanalCard.style.cursor = "pointer";
+  rootCanalCard.setAttribute("role", "link");
+  rootCanalCard.setAttribute("tabindex", "0");
+  rootCanalCard.addEventListener("click", () => {
+    window.location.assign("denta_lab_rct_intro.html");
+  });
+  rootCanalCard.addEventListener("keydown", (event) => {
+    if(event.key === "Enter" || event.key === " "){
+      event.preventDefault();
+      window.location.assign("denta_lab_rct_intro.html");
+    }
+  });
+}
+
 function closeModal(restoreFocus){
   loginModal.classList.remove("show");
   loginModal.setAttribute("aria-hidden", "true");

@@ -9,7 +9,7 @@
 html{scroll-behavior:smooth}
 body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f7fbfb;color:#123f48}
 nav{height:76px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 55px;border-bottom:1px solid #e5eeee;position:relative;z-index:5}
-.logo{font-size:27px;font-weight:800;color:#164c55;letter-spacing:-1px} .logo span{color:#40b7b6}
+.logo{font-size:27px;font-weight:800;color:#164c55;letter-spacing:-1px;text-decoration:none} .logo span{color:#40b7b6}
 .nav-links{display:flex;gap:30px;align-items:center} .nav-links a{text-decoration:none;color:#557279;font-size:14px;font-weight:600}
 .nav-links a:hover{color:#164c55}
 
@@ -121,6 +121,60 @@ footer{background:#fff;border-top:1px solid #e5eeee;padding:30px 7vw;display:fle
 .teacher-credentials dt{margin-bottom:4px;color:#667c82;font-size:12px;font-weight:700}
 .teacher-credentials dd{color:#164f58;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:15px;overflow-wrap:anywhere}
 .teacher-form .field{grid-column:1/-1}
+.teacher-progress-card{max-width:1180px;margin-top:24px}
+.teacher-progress-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.teacher-progress-message{margin:16px 0;color:#637b81;font-size:14px}
+.teacher-progress-list{display:grid;gap:16px;margin-top:20px}
+.teacher-progress-student{padding:20px;border:1px solid #dfeaec;border-radius:16px;background:#fbfdfd}
+.teacher-progress-student h3{color:#164c55;font-size:18px}
+.teacher-progress-attempt{margin-top:14px;padding:16px;border:1px solid #e5eeee;border-radius:12px;background:#fff}
+.teacher-progress-attempt h4{color:#164c55;font-size:15px}
+.teacher-progress-attempt p{margin-top:7px;color:#637b81;font-size:13px;line-height:1.55}
+.teacher-progress-attempt strong{color:#164f58}
+.teacher-attempt-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.teacher-attempt-title{display:grid;gap:7px}
+.teacher-attempt-title h4{font-size:17px}
+.teacher-attempt-status{display:inline-flex;align-items:center;width:max-content;padding:5px 10px;border-radius:999px;background:#e8f7f2;color:#176957;font-size:11px;font-weight:800}
+.teacher-attempt-status.in-progress{background:#fff5df;color:#86620c}
+.teacher-attempt-score{text-align:right}
+.teacher-attempt-score span{display:block;color:#70858a;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.06em}
+.teacher-attempt-score strong{display:block;color:#164f58;font-size:24px;line-height:1.2}
+.teacher-attempt-meta{display:flex;gap:8px 18px;flex-wrap:wrap;margin:15px 0;color:#637b81;font-size:12px}
+.teacher-analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.teacher-analytics-panel{min-width:0;padding:16px;border:1px solid #e5eeee;border-radius:14px;background:#fff}
+.teacher-analytics-panel h5{margin:0 0 14px;color:#164c55;font-size:14px}
+.teacher-donut-layout{display:flex;align-items:center;gap:18px;min-height:145px}
+.teacher-donut{position:relative;display:grid;flex:0 0 132px;width:132px;height:132px;place-items:center;border-radius:50%;background:conic-gradient(#e5eeee 0 100%)}
+.teacher-donut::before{position:absolute;inset:15px;border-radius:50%;background:#fff;content:""}
+.teacher-donut-center{position:relative;z-index:1;display:grid;gap:3px;text-align:center}
+.teacher-donut-value{color:#164c55;font-size:22px;font-weight:850;line-height:1}
+.teacher-donut-label{color:#70858a;font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.05em}
+.teacher-chart-legend{display:grid;gap:8px;min-width:0}
+.teacher-legend-row{display:flex;align-items:center;gap:8px;color:#536d73;font-size:12px}
+.teacher-legend-swatch{flex:0 0 9px;width:9px;height:9px;border-radius:3px;background:var(--legend-color)}
+.teacher-legend-value{margin-left:auto;color:#164c55;font-weight:800}
+.teacher-step-bars{display:grid;gap:13px}
+.teacher-step-bar{display:grid;gap:6px}
+.teacher-step-bar-head{display:flex;justify-content:space-between;gap:12px;color:#536d73;font-size:12px}
+.teacher-step-bar-head strong{color:#164c55;white-space:nowrap}
+.teacher-step-bar-track{height:8px;overflow:hidden;border-radius:999px;background:#e8f0f0}
+.teacher-step-bar-fill{height:100%;border-radius:inherit;background:var(--bar-color,#36aaa9)}
+.teacher-completion{display:grid;gap:8px;margin-top:15px}
+.teacher-completion-head{display:flex;justify-content:space-between;gap:12px;color:#536d73;font-size:12px}
+.teacher-completion-head strong{color:#164c55}
+.teacher-mistake-chips{display:flex;gap:7px;flex-wrap:wrap}
+.teacher-mistake-chip{padding:6px 9px;border:1px solid #f1d8a8;border-radius:999px;background:#fff8e9;color:#795819;font-size:11px;font-weight:750}
+.teacher-mistake-chip.critical{border-color:#f0b8b2;background:#fff0ee;color:#a52f28}
+.teacher-analytics-empty{margin:0;color:#83969a;font-size:12px}
+.teacher-detail-list{display:grid;gap:7px;margin:12px 0 0;padding-left:18px;color:#536d73;font-size:12px;line-height:1.5}
+.teacher-attempt-details{margin-top:16px;border-top:1px solid #e5eeee;padding-top:12px}
+.teacher-attempt-details summary{color:#277f83;font-size:12px;font-weight:800;cursor:pointer}
+.teacher-question-list{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.teacher-question-chip{padding:6px 8px;border-radius:8px;background:#e8f7f2;color:#176957;font-size:11px;font-weight:750}
+.teacher-question-chip.incorrect{background:#fff0ee;color:#a52f28}
+.teacher-question-chip.skipped{background:#fff8e9;color:#795819}
+@media(max-width:900px){.teacher-analytics-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.teacher-progress-student{padding:15px}.teacher-progress-attempt{padding:13px}.teacher-donut-layout{gap:12px}.teacher-donut{flex-basis:112px;width:112px;height:112px}.teacher-donut::before{inset:13px}.teacher-attempt-score strong{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.login-modal,.login-card{transition:none}}
 
 @media(max-width:900px){
@@ -139,7 +193,7 @@ footer{flex-direction:column;text-align:center} .footer-links{flex-wrap:wrap;jus
 <body>
 <div id="homePage">
 <nav>
-<div class="logo">Denta <span>Lab</span></div>
+<a class="logo" href="/" aria-label="Denta Lab home">Denta <span>Lab</span></a>
 <div class="nav-links"><a href="#about">About</a><a href="#student" data-login-role="student">Student Login</a><a href="#teacher" data-login-role="teacher">Teacher Login</a><a href="#admin" data-login-role="admin">Admin Login</a></div>
 </nav>
 
@@ -219,7 +273,7 @@ footer{flex-direction:column;text-align:center} .footer-links{flex-wrap:wrap;jus
 
 <main class="admin-dashboard" id="adminDashboard" hidden>
 <nav class="admin-nav" aria-label="Admin dashboard navigation">
-<div class="logo">Denta <span>Lab</span></div>
+<a class="logo" href="/" aria-label="Denta Lab home">Denta <span>Lab</span></a>
 <button class="admin-logout" id="adminLogout" type="button">Log Out</button>
 </nav>
 <div class="admin-main">
@@ -256,14 +310,14 @@ footer{flex-direction:column;text-align:center} .footer-links{flex-wrap:wrap;jus
 
 <main class="admin-dashboard teacher-dashboard" id="teacherDashboard" hidden>
 <nav class="admin-nav" aria-label="Teacher dashboard navigation">
-<div class="logo">Denta <span>Lab</span></div>
+<a class="logo" href="/" aria-label="Denta Lab home">Denta <span>Lab</span></a>
 <button class="admin-logout" id="teacherLogout" type="button">Log Out</button>
 </nav>
 <div class="admin-main">
 <header class="admin-welcome">
 <div class="section-label">Teacher Dashboard</div>
 <h1 id="teacherWelcome" tabindex="-1">Welcome, Teacher!</h1>
-<p>Create student accounts and securely share their generated login credentials.</p>
+<p>Create student accounts and review their simulation progress.</p>
 </header>
 <p class="admin-status" id="teacherStatus" role="status" aria-live="polite"></p>
 <section class="admin-card" aria-labelledby="createStudentHeading">
@@ -283,6 +337,14 @@ footer{flex-direction:column;text-align:center} .footer-links{flex-wrap:wrap;jus
 <div><dt>Temporary Password</dt><dd id="createdStudentPassword"></dd></div>
 </dl>
 </div>
+</section>
+<section class="admin-card teacher-progress-card" aria-labelledby="teacherProgressHeading">
+<header class="teacher-progress-heading">
+<h2 id="teacherProgressHeading">Student Simulation Progress</h2>
+<button class="admin-logout" id="refreshTeacherProgress" type="button">Refresh</button>
+</header>
+<p class="teacher-progress-message" id="teacherProgressMessage" role="status" aria-live="polite"></p>
+<div class="teacher-progress-list" id="teacherProgressList"></div>
 </section>
 </div>
 </main>
@@ -324,6 +386,9 @@ const adminWelcome = document.getElementById("adminWelcome");
 const teacherWelcome = document.getElementById("teacherWelcome");
 const adminStatus = document.getElementById("adminStatus");
 const teacherStatus = document.getElementById("teacherStatus");
+const teacherProgressMessage = document.getElementById("teacherProgressMessage");
+const teacherProgressList = document.getElementById("teacherProgressList");
+const refreshTeacherProgress = document.getElementById("refreshTeacherProgress");
 const createTeacherForm = document.getElementById("createTeacherForm");
 const teacherFormMessage = document.getElementById("teacherFormMessage");
 const teacherCredentials = document.getElementById("teacherCredentials");
@@ -373,7 +438,9 @@ function openLogin(role){
   loginIdentifier.focus();
 }
 
-function startSimulation(){openLogin("student")}
+function startSimulation(){
+  document.querySelector(".procedures").scrollIntoView({behavior: "smooth"});
+}
 
 const rootCanalCard = Array.from(document.querySelectorAll(".proc")).find((card) =>
   card.querySelector("h3")?.textContent.trim() === "Root Canal"
@@ -418,6 +485,462 @@ function showTeacherDashboard(name){
   teacherStatus.textContent = "";
   document.title = "Teacher Dashboard | Denta Lab";
   teacherWelcome.focus();
+  void loadTeacherProgress();
+}
+
+const ROOT_CANAL_TRACKED_STEP_COUNT = 17;
+const teacherChartColors = {
+  teal: "#36aaa9",
+  green: "#43a883",
+  red: "#d96d62",
+  amber: "#e5ad48",
+  slate: "#a9b9bb",
+  empty: "#e5eeee"
+};
+
+function formatAnalyticsScore(value){
+  return Number.isInteger(value) ? String(value) : value.toFixed(1);
+}
+
+function formatAnalyticsStep(stepId){
+  const match = /^step-(\d+)$/i.exec(stepId || "");
+  return match ? `Step ${match[1]}` : stepId || "Simulation";
+}
+
+function createDonutChart(slices, centerValue, centerLabel, ariaLabel){
+  const chart = document.createElement("div");
+  chart.className = "teacher-donut";
+  chart.setAttribute("role", "img");
+  chart.setAttribute("aria-label", ariaLabel);
+
+  const total = slices.reduce((sum, slice) => sum + Math.max(0, slice.value || 0), 0);
+  if(total){
+    let position = 0;
+    const stops = slices.map((slice) => {
+      const start = position;
+      position += Math.max(0, slice.value || 0) / total * 100;
+      return `${slice.color} ${start}% ${position}%`;
+    });
+    chart.style.background = `conic-gradient(from -90deg, ${stops.join(", ")})`;
+  }
+
+  const center = document.createElement("div");
+  center.className = "teacher-donut-center";
+  const value = document.createElement("span");
+  value.className = "teacher-donut-value";
+  value.textContent = centerValue;
+  const label = document.createElement("span");
+  label.className = "teacher-donut-label";
+  label.textContent = centerLabel;
+  center.append(value, label);
+  chart.append(center);
+  return chart;
+}
+
+function appendChartLegend(legend, slices){
+  slices.forEach((slice) => {
+    const row = document.createElement("div");
+    row.className = "teacher-legend-row";
+    const swatch = document.createElement("span");
+    swatch.className = "teacher-legend-swatch";
+    swatch.style.setProperty("--legend-color", slice.color);
+    const label = document.createElement("span");
+    label.textContent = slice.label;
+    const value = document.createElement("span");
+    value.className = "teacher-legend-value";
+    value.textContent = slice.displayValue;
+    row.append(swatch, label, value);
+    legend.append(row);
+  });
+}
+
+function appendAnalyticsBar(container, label, score, maxScore, color){
+  if(!Number.isFinite(score) || !Number.isFinite(maxScore) || maxScore <= 0) return;
+  const row = document.createElement("div");
+  row.className = "teacher-step-bar";
+  const header = document.createElement("div");
+  header.className = "teacher-step-bar-head";
+  const title = document.createElement("span");
+  title.textContent = label;
+  const value = document.createElement("strong");
+  value.textContent = `${formatAnalyticsScore(score)} / ${formatAnalyticsScore(maxScore)}`;
+  header.append(title, value);
+
+  const track = document.createElement("div");
+  track.className = "teacher-step-bar-track";
+  track.setAttribute("role", "meter");
+  track.setAttribute("aria-label", `${label} score`);
+  track.setAttribute("aria-valuemin", "0");
+  track.setAttribute("aria-valuemax", String(maxScore));
+  track.setAttribute("aria-valuenow", String(score));
+  const fill = document.createElement("div");
+  fill.className = "teacher-step-bar-fill";
+  fill.style.setProperty("--bar-color", color);
+  fill.style.width = `${Math.max(0, Math.min(100, score / maxScore * 100))}%`;
+  track.append(fill);
+  row.append(header, track);
+  container.append(row);
+}
+
+function makeAnalyticsPanel(title){
+  const panel = document.createElement("section");
+  panel.className = "teacher-analytics-panel";
+  const heading = document.createElement("h5");
+  heading.textContent = title;
+  panel.append(heading);
+  return panel;
+}
+
+function renderTeacherProgress(students){
+  teacherProgressList.replaceChildren();
+  if(!students.length){
+    teacherProgressMessage.textContent = "No student accounts have been created yet.";
+    return;
+  }
+
+  teacherProgressMessage.textContent = "";
+  students.forEach((student) => {
+    const studentCard = document.createElement("article");
+    studentCard.className = "teacher-progress-student";
+    const studentHeading = document.createElement("h3");
+    studentHeading.textContent = student.name + " · " + student.studentId;
+    studentCard.append(studentHeading);
+
+    const attempts = student.simulationAttempts || [];
+    if(!attempts.length){
+      const empty = document.createElement("p");
+      empty.className = "teacher-analytics-empty";
+      empty.textContent = "No simulation activity recorded yet.";
+      studentCard.append(empty);
+    }
+
+    attempts.forEach((attempt) => {
+      const attemptCard = document.createElement("section");
+      attemptCard.className = "teacher-progress-attempt";
+      const events = attempt.events || [];
+      const answers = events.filter((item) => item.eventType === "mcq_answered" && item.stepId !== "E1");
+      const mistakeEvents = events.filter((item) => item.eventType === "mistake");
+      const completedStepMap = new Map();
+      events.filter((item) => item.eventType === "step_completed" && item.stepId).forEach((item) => {
+        completedStepMap.set(item.stepId, item.data && item.data.label || item.stepId);
+      });
+      const completedSteps = [...completedStepMap.values()];
+      const completionEvent = [...events].reverse().find((item) => item.eventType === "completed");
+      const mcqSummary = completionEvent && completionEvent.data && completionEvent.data.mcqSummary;
+      const hasMcqSummary = mcqSummary && Number.isInteger(mcqSummary.total);
+      const correctCount = hasMcqSummary
+        ? mcqSummary.correct
+        : answers.filter((item) => item.data && item.data.correct === true).length;
+      const skippedCount = hasMcqSummary
+        ? mcqSummary.skipped
+        : answers.filter((item) => item.data && item.data.skipped === true).length;
+      const incorrectCount = hasMcqSummary
+        ? mcqSummary.incorrect
+        : answers.filter((item) => item.data && item.data.correct !== true && item.data.skipped !== true).length;
+      const unansweredCount = hasMcqSummary ? mcqSummary.unanswered : null;
+      const mcqTotal = hasMcqSummary
+        ? mcqSummary.total
+        : correctCount + incorrectCount + skippedCount;
+      const scoreAvailable = Number.isFinite(attempt.score) && Number.isFinite(attempt.maxScore) && attempt.maxScore > 0;
+      const scorePercent = scoreAvailable
+        ? Math.max(0, Math.min(100, attempt.score / attempt.maxScore * 100))
+        : null;
+      const title = document.createElement("h4");
+      title.textContent = attempt.simulationKey === "root-canal-treatment"
+        ? "Root Canal Treatment"
+        : attempt.simulationKey;
+      const status = document.createElement("span");
+      status.className = `teacher-attempt-status${attempt.status === "completed" ? "" : " in-progress"}`;
+      status.textContent = attempt.status === "completed" ? "Completed" : "In progress";
+      const titleBlock = document.createElement("div");
+      titleBlock.className = "teacher-attempt-title";
+      titleBlock.append(title, status);
+
+      const scoreBlock = document.createElement("div");
+      scoreBlock.className = "teacher-attempt-score";
+      const scoreLabel = document.createElement("span");
+      scoreLabel.textContent = "Final score";
+      const scoreValue = document.createElement("strong");
+      scoreValue.textContent = scoreAvailable
+        ? `${formatAnalyticsScore(attempt.score)} / ${formatAnalyticsScore(attempt.maxScore)}`
+        : "—";
+      scoreBlock.append(scoreLabel, scoreValue);
+
+      const attemptHeader = document.createElement("header");
+      attemptHeader.className = "teacher-attempt-header";
+      attemptHeader.append(titleBlock, scoreBlock);
+      attemptCard.append(attemptHeader);
+
+      const attemptMeta = document.createElement("div");
+      attemptMeta.className = "teacher-attempt-meta";
+      const started = document.createElement("span");
+      started.textContent = `Started ${new Date(attempt.startedAt).toLocaleString()}`;
+      attemptMeta.append(started);
+      if(attempt.completedAt){
+        const finished = document.createElement("span");
+        finished.textContent = `Completed ${new Date(attempt.completedAt).toLocaleString()}`;
+        attemptMeta.append(finished);
+      }
+      attemptCard.append(attemptMeta);
+
+      const analyticsGrid = document.createElement("div");
+      analyticsGrid.className = "teacher-analytics-grid";
+
+      const overallPanel = makeAnalyticsPanel("Overall performance");
+      const overallLayout = document.createElement("div");
+      overallLayout.className = "teacher-donut-layout";
+      const overallSlices = scoreAvailable
+        ? [
+          {value: scorePercent, color: teacherChartColors.teal},
+          {value: 100 - scorePercent, color: teacherChartColors.empty}
+        ]
+        : [];
+      const overallDonut = createDonutChart(
+        overallSlices,
+        scoreAvailable ? `${Math.round(scorePercent)}%` : "—",
+        scoreAvailable ? "score" : "no score",
+        scoreAvailable
+          ? `Final score ${formatAnalyticsScore(attempt.score)} of ${formatAnalyticsScore(attempt.maxScore)}`
+          : "Final score is not available"
+      );
+      const overallLegend = document.createElement("div");
+      overallLegend.className = "teacher-chart-legend";
+      appendChartLegend(overallLegend, [
+        {
+          label: "Earned",
+          displayValue: scoreAvailable
+            ? `${formatAnalyticsScore(attempt.score)} / ${formatAnalyticsScore(attempt.maxScore)}`
+            : "Not available",
+          color: teacherChartColors.teal
+        },
+        {
+          label: "Completed steps",
+          displayValue: `${completedSteps.length}${attempt.simulationKey === "root-canal-treatment" ? ` / ${ROOT_CANAL_TRACKED_STEP_COUNT}` : ""}`,
+          color: teacherChartColors.green
+        }
+      ]);
+      overallLayout.append(overallDonut, overallLegend);
+      overallPanel.append(overallLayout);
+      analyticsGrid.append(overallPanel);
+
+      const mcqPanel = makeAnalyticsPanel("MCQ performance");
+      const mcqHasData = answers.length > 0 || hasMcqSummary;
+      if(mcqHasData){
+        const skippedValue = skippedCount;
+        const unansweredValue = unansweredCount === null ? 0 : unansweredCount;
+        const mcqSlices = [
+          {label: "Correct", value: correctCount, displayValue: String(correctCount), color: teacherChartColors.green},
+          {label: "Incorrect", value: incorrectCount, displayValue: String(incorrectCount), color: teacherChartColors.red},
+          {label: "Skipped", value: skippedValue, displayValue: String(skippedValue), color: teacherChartColors.amber},
+          {
+            label: "Unanswered",
+            value: unansweredValue,
+            displayValue: unansweredCount === null ? "—" : String(unansweredCount),
+            color: teacherChartColors.slate
+          }
+        ];
+        const mcqLayout = document.createElement("div");
+        mcqLayout.className = "teacher-donut-layout";
+        const mcqDonut = createDonutChart(
+          mcqSlices,
+          `${correctCount}/${mcqTotal}`,
+          "correct",
+          `MCQ results: ${correctCount} correct, ${incorrectCount} incorrect, ${skippedCount} skipped`
+        );
+        const legend = document.createElement("div");
+        legend.className = "teacher-chart-legend";
+        appendChartLegend(legend, mcqSlices);
+        mcqLayout.append(mcqDonut, legend);
+        mcqPanel.append(mcqLayout);
+      }else{
+        const empty = document.createElement("p");
+        empty.className = "teacher-analytics-empty";
+        empty.textContent = "MCQ results will appear when the student answers questions.";
+        mcqPanel.append(empty);
+      }
+      analyticsGrid.append(mcqPanel);
+
+      const performancePanel = makeAnalyticsPanel("Step and mini-game performance");
+      const performanceBars = document.createElement("div");
+      performanceBars.className = "teacher-step-bars";
+      const miniGameScores = new Map();
+      events.filter((item) => item.eventType === "score_updated").forEach((item) => {
+        if(item.data && Number.isFinite(item.data.score) && Number.isFinite(item.data.maxScore)){
+          miniGameScores.set(item.stepId, item);
+        }
+      });
+      miniGameScores.forEach((item, stepId) => {
+        const label = stepId === "step-7"
+          ? "Step 7 · Access Opening"
+          : stepId === "step-10" ? "Step 10 · Cleaning and Shaping" : stepId;
+        appendAnalyticsBar(
+          performanceBars,
+          label,
+          item.data.score,
+          item.data.maxScore,
+          teacherChartColors.teal
+        );
+      });
+
+      const questionGroups = new Map();
+      answers.forEach((item) => {
+        const stepId = String(item.stepId || "").split(".")[0];
+        if(!stepId) return;
+        const group = questionGroups.get(stepId) || {correct: 0, total: 0};
+        group.total += 1;
+        if(item.data && item.data.correct === true) group.correct += 1;
+        questionGroups.set(stepId, group);
+      });
+      [...questionGroups.entries()]
+        .sort(([left], [right]) => Number(left) - Number(right))
+        .forEach(([stepId, group]) => {
+          appendAnalyticsBar(
+            performanceBars,
+            `Step ${stepId} · MCQs`,
+            group.correct,
+            group.total,
+            teacherChartColors.green
+          );
+        });
+      if(performanceBars.childElementCount){
+        performancePanel.append(performanceBars);
+      }else{
+        const empty = document.createElement("p");
+        empty.className = "teacher-analytics-empty";
+        empty.textContent = "Step and mini-game scores will appear as activities are completed.";
+        performancePanel.append(empty);
+      }
+      analyticsGrid.append(performancePanel);
+
+      const completionPanel = makeAnalyticsPanel("Completion progress");
+      const totalSteps = attempt.simulationKey === "root-canal-treatment"
+        ? ROOT_CANAL_TRACKED_STEP_COUNT
+        : Number.isInteger(completionEvent && completionEvent.data && completionEvent.data.totalSteps)
+          ? completionEvent.data.totalSteps
+          : null;
+      const completionBlock = document.createElement("div");
+      completionBlock.className = "teacher-completion";
+      const completionHead = document.createElement("div");
+      completionHead.className = "teacher-completion-head";
+      const completionLabel = document.createElement("span");
+      completionLabel.textContent = "Completed steps";
+      const completionValue = document.createElement("strong");
+      completionValue.textContent = totalSteps === null
+        ? String(completedSteps.length)
+        : `${completedSteps.length} / ${totalSteps}`;
+      completionHead.append(completionLabel, completionValue);
+      completionBlock.append(completionHead);
+      if(totalSteps !== null && totalSteps > 0){
+        const track = document.createElement("div");
+        track.className = "teacher-step-bar-track";
+        const fill = document.createElement("div");
+        fill.className = "teacher-step-bar-fill";
+        fill.style.setProperty("--bar-color", teacherChartColors.green);
+        fill.style.width = `${Math.max(0, Math.min(100, completedSteps.length / totalSteps * 100))}%`;
+        track.append(fill);
+        completionBlock.append(track);
+      }
+      completionPanel.append(completionBlock);
+      analyticsGrid.append(completionPanel);
+
+      const mistakePanel = makeAnalyticsPanel("Mistake analysis");
+      const criticalMistakes = mistakeEvents.filter((item) =>
+        String(item.data && item.data.category || "").includes("critical") ||
+        item.data && item.data.severity === "critical"
+      );
+      if(mistakeEvents.length){
+        const chips = document.createElement("div");
+        chips.className = "teacher-mistake-chips";
+        mistakeEvents.forEach((item) => {
+          const critical = String(item.data && item.data.category || "").includes("critical") ||
+            item.data && item.data.severity === "critical";
+          const chip = document.createElement("span");
+          chip.className = `teacher-mistake-chip${critical ? " critical" : ""}`;
+          chip.textContent = `${formatAnalyticsStep(item.stepId)} · ${critical ? "Critical" : "Review"}`;
+          chips.append(chip);
+        });
+        mistakePanel.append(chips);
+      }else{
+        const empty = document.createElement("p");
+        empty.className = "teacher-analytics-empty";
+        empty.textContent = "No mistakes have been recorded.";
+        mistakePanel.append(empty);
+      }
+      const mistakeSummary = document.createElement("p");
+      mistakeSummary.textContent = `${mistakeEvents.length} recorded · ${criticalMistakes.length} critical`;
+      mistakePanel.append(mistakeSummary);
+      analyticsGrid.append(mistakePanel);
+      attemptCard.append(analyticsGrid);
+
+      if(answers.length || mistakeEvents.length){
+        const details = document.createElement("details");
+        details.className = "teacher-attempt-details";
+        const detailsSummary = document.createElement("summary");
+        detailsSummary.textContent = "View question and mistake details";
+        details.append(detailsSummary);
+        if(answers.length){
+          const questions = document.createElement("div");
+          const questionHeading = document.createElement("p");
+          questionHeading.textContent = "Question responses";
+          questions.append(questionHeading);
+          const questionList = document.createElement("div");
+          questionList.className = "teacher-question-list";
+          answers.forEach((item) => {
+            const skipped = item.data && item.data.skipped === true;
+            const correct = item.data && item.data.correct === true;
+            const chip = document.createElement("span");
+            chip.className = `teacher-question-chip${skipped ? " skipped" : correct ? "" : " incorrect"}`;
+            const selected = item.data && item.data.optionChosen;
+            chip.textContent = `${item.stepId}: ${skipped ? "Skipped" : correct ? "Correct" : "Incorrect"}${selected ? ` · ${selected}` : ""}`;
+            questionList.append(chip);
+          });
+          questions.append(questionList);
+          details.append(questions);
+        }
+        if(mistakeEvents.length){
+          const mistakeList = document.createElement("ul");
+          mistakeList.className = "teacher-detail-list";
+          mistakeEvents.forEach((item) => {
+            const detail = document.createElement("li");
+            const critical = String(item.data && item.data.category || "").includes("critical") ||
+              item.data && item.data.severity === "critical";
+            detail.textContent = `${critical ? "Critical error" : "Mistake"} · ${formatAnalyticsStep(item.stepId)}: ${item.data && item.data.detail || item.data && item.data.category || "Recorded"}`;
+            mistakeList.append(detail);
+          });
+          details.append(mistakeList);
+        }
+        attemptCard.append(details);
+      }
+
+      studentCard.append(attemptCard);
+    });
+
+    teacherProgressList.append(studentCard);
+  });
+}
+
+async function loadTeacherProgress(){
+  refreshTeacherProgress.disabled = true;
+  teacherProgressMessage.textContent = "Loading student progress...";
+  teacherProgressList.replaceChildren();
+
+  try{
+    const response = await fetch("/api/teacher/students/progress", {
+      credentials: "same-origin"
+    });
+    const result = await response.json();
+    if(!response.ok){
+      teacherProgressMessage.textContent = result.error || "Unable to load student progress.";
+      return;
+    }
+
+    renderTeacherProgress(result.students || []);
+  }catch(error){
+    console.error("Student progress request failed:", error);
+    teacherProgressMessage.textContent = "Unable to load student progress. Please try again.";
+  }finally{
+    refreshTeacherProgress.disabled = false;
+  }
 }
 
 document.querySelectorAll("[data-login-role]").forEach(function(trigger){
@@ -426,6 +949,7 @@ document.querySelectorAll("[data-login-role]").forEach(function(trigger){
     openLogin(trigger.dataset.loginRole);
   });
 });
+refreshTeacherProgress.addEventListener("click", loadTeacherProgress);
 
 document.getElementById("closeLogin").addEventListener("click", closeModal);
 loginModal.addEventListener("click", function(event){
@@ -512,6 +1036,7 @@ createStudentForm.addEventListener("submit", async function(event){
     studentCredentials.hidden = false;
     studentFormMessage.textContent = result.message || "Student account created.";
     createStudentForm.reset();
+    void loadTeacherProgress();
   } catch(error){
     console.error("Student account request failed:", error);
     studentFormMessage.textContent = "Unable to contact the server. Please try again.";
@@ -596,7 +1121,7 @@ loginForm.addEventListener("submit", async function(event){
     formMessage.textContent = "Login successful. Your session is active; dashboards are not available yet.";
   } catch(error){
     console.error("Login request failed:", error);
-    formMessage.textContent = "Unable to contact the server. Please try again.";
+    formMessage.textContent = "Unable to reach the login service. Open Denta Lab through its app server and try again.";
   } finally{
     submitButton.disabled = false;
   }

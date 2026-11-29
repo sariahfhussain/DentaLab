@@ -9,6 +9,7 @@ const { createAdminRouter } = require("./routes/admin");
 function createApp({ prisma, jwtSecret, cookieSecure = false }) {
   const app = express();
   const dependencies = { prisma, jwtSecret, cookieSecure };
+  const projectRoot = path.join(__dirname, "..");
 
   app.disable("x-powered-by");
   app.use(express.json({ limit: "10kb" }));
@@ -19,9 +20,19 @@ function createApp({ prisma, jwtSecret, cookieSecure = false }) {
     next();
   });
 
-  app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "..", "index.html"));
-  });
+  const publicPages = new Map([
+    ["/", "index.html"],
+    ["/index.html", "index.html"],
+    ["/denta_lab_rct_intro.html", "denta_lab_rct_intro.html"],
+    ["/denta_lab_step1_video.html", "denta_lab_step1_video.html"],
+    ["/cleaning-shaping-v2.html", "cleaning-shaping-v2.html"]
+  ]);
+  for (const [route, file] of publicPages) {
+    app.get(route, (req, res) => {
+      res.sendFile(path.join(projectRoot, file));
+    });
+  }
+  app.use("/assets", express.static(path.join(projectRoot, "assets")));
 
   app.use("/api/auth", createAuthRouter(dependencies));
   app.use("/api/student", createStudentRouter(dependencies));

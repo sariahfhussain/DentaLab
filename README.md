@@ -1,6 +1,6 @@
 # Denta Lab
 
-Denta Lab is a small Express and PostgreSQL prototype. Express serves the existing `index.html`; Prisma manages accounts; bcrypt hashes passwords; signed JWTs are stored in HTTP-only cookies. No dashboard UI is included.
+Denta Lab is an Express and PostgreSQL learning app. Express serves the existing simulation pages; Prisma manages accounts and student-owned simulation progress; bcrypt hashes passwords; signed JWTs are stored in HTTP-only cookies. Teachers can review the progress of their own students in the teacher dashboard.
 
 ## Folder structure
 
@@ -10,6 +10,8 @@ Denta Lab is a small Express and PostgreSQL prototype. Express serves the existi
 ├── package.json                App scripts and dependencies
 ├── index.html                 Existing homepage and login modals
 ├── server.js                  Server startup and Prisma connection
+├── assets/
+│   └── simulation-tracking.js Shared authenticated simulation event client
 ├── src/
 │   ├── app.js                 Express app and API route mounting
 │   ├── config.js              Required environment configuration
@@ -18,15 +20,15 @@ Denta Lab is a small Express and PostgreSQL prototype. Express serves the existi
 │   │   └── auth.js            JWT cookie and role checks
 │   ├── routes/
 │   │   ├── auth.js            Student, teacher, admin login and logout
-│   │   ├── student.js         Student-only profile route
-│   │   ├── teacher.js         Teacher-only student management
+│   │   ├── student.js         Student profile and simulation progress routes
+│   │   ├── teacher.js         Teacher-only student management and progress
 │   │   └── admin.js           Admin-only teacher provisioning
 │   └── services/credentials.js
 ├── prisma/
-│   ├── migrations/             Initial PostgreSQL migration
+│   ├── migrations/             PostgreSQL schema migrations
 │   ├── schema.prisma          PostgreSQL models and relationships
 │   └── seed.js                Creates the first platform admin
-└── test/auth.test.js          Auth and role-access API tests
+└── test/auth.test.js          Auth, role-access, and progress API tests
 ```
 
 ## Local setup
@@ -64,7 +66,7 @@ Requirements: Node.js 20+, npm, and a running PostgreSQL server.
    npm run dev
    ```
 
-5. Open `http://localhost:3000`. To inspect the database, run `npm run db:studio`.
+5. Open `http://localhost:3000`. Do not open `index.html` directly or use a separate static server such as Live Server; login requests must reach the Express app on the same origin. To inspect the database, run `npm run db:studio`.
 
 The admin seed is idempotent: if that admin email already exists it makes no changes. Do not commit `.env`. In production, set `NODE_ENV=production` and serve the app over HTTPS; the auth cookie is marked `Secure` in production.
 
@@ -79,11 +81,14 @@ All login requests accept JSON `{ "identifier": "...", "password": "...", "remem
 | `POST /api/auth/admin/login` | Public | Platform admin email and password login |
 | `POST /api/auth/logout` | Public | Clears the session cookie |
 | `GET /api/student/me` | Student | Returns the signed-in student's profile |
+| `POST /api/student/simulations/:simulationKey/attempts` | Student | Starts a simulation attempt for the signed-in student |
+| `POST /api/student/simulations/attempts/:attemptId/events` | Student | Records completed steps, MCQ answers, mistakes, scores, and completion |
 | `GET /api/teacher/students` | Teacher | Lists only that teacher's students |
+| `GET /api/teacher/students/progress` | Teacher | Returns the latest simulation attempts and event details for only that teacher's students |
 | `POST /api/teacher/students` | Teacher | Creates a student from `{ "name": "..." }`; returns the generated Student ID and temporary password once |
 | `POST /api/admin/teachers` | Admin | Creates a teacher from `{ "name": "...", "email": "..." }`; returns generated teacher credentials once |
 
-There is no public student registration endpoint. Share generated temporary passwords securely. Authentication success is shown in the existing modal; dashboards and password-reset flows are not implemented.
+There is no public student registration endpoint. Share generated temporary passwords securely. The existing RCT simulation records data only when a student is signed in; unauthenticated runs remain playable but are not attached to an account. The teacher dashboard displays student progress, completed steps, MCQ performance, mistakes, mini-game scores, and final results. Password-reset flows are not implemented.
 
 ## Tests
 

@@ -19,16 +19,46 @@ model Teacher {
 }
 
 model Student {
-  id           String   @id @default(cuid())
-  studentId    String   @unique
-  name         String
-  passwordHash String
-  teacherId    String
-  teacher      Teacher  @relation(fields: [teacherId], references: [id], onDelete: Cascade)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id                 String              @id @default(cuid())
+  studentId          String              @unique
+  name               String
+  passwordHash       String
+  teacherId          String
+  teacher            Teacher             @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  simulationAttempts SimulationAttempt[]
 
   @@index([teacherId])
+}
+
+model SimulationAttempt {
+  id            String            @id @default(cuid())
+  studentId     String
+  simulationKey String
+  status        String            @default("in_progress")
+  score         Float?
+  maxScore      Float?
+  startedAt     DateTime          @default(now())
+  completedAt   DateTime?
+  updatedAt     DateTime          @updatedAt
+  student       Student           @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  events        SimulationEvent[]
+
+  @@index([studentId, startedAt])
+  @@index([simulationKey, status])
+}
+
+model SimulationEvent {
+  id        String            @id @default(cuid())
+  attemptId String
+  eventType String
+  stepId    String?
+  data      Json?
+  createdAt DateTime          @default(now())
+  attempt   SimulationAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+
+  @@index([attemptId, createdAt])
 }
 
 model Admin {

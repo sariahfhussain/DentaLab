@@ -31,12 +31,12 @@ button{font-family:inherit}
   background:linear-gradient(90deg,rgba(11,48,56,.16),rgba(255,255,255,.03) 55%,rgba(11,48,56,.12));
 }
 .nav{
-  position:absolute;z-index:10;top:0;left:0;right:0;height:74px;
+  position:absolute;z-index:25;top:0;left:0;right:0;height:74px;
   padding:0 44px;display:flex;align-items:center;justify-content:space-between;
   background:rgba(255,255,255,.91);backdrop-filter:blur(12px);
   border-bottom:1px solid rgba(255,255,255,.7);
 }
-.logo{font-weight:900;font-size:25px;letter-spacing:-1px;color:var(--teal)}
+.logo{font-weight:900;font-size:25px;letter-spacing:-1px;color:var(--teal);text-decoration:none}
 .logo span{color:var(--teal2)}
 .nav-right{display:flex;gap:24px;color:#60777c;font-size:12px;font-weight:800}
 .badge{
@@ -417,7 +417,7 @@ button{font-family:inherit}
   <div class="overlay"></div>
 
   <nav class="nav">
-    <div class="logo">Denta <span>Lab</span></div>
+    <a class="logo" href="/" aria-label="Denta Lab home">Denta <span>Lab</span></a>
     <div class="nav-right">
       <span class="badge">RCT Simulation</span>
       <span>Step 1 · Getting Ready → Step 2 · Patient History</span>
@@ -796,7 +796,7 @@ function finish(){S.done=true;stop();const sh=3,pc=Math.max(0,3-Math.floor(S.hea
 $(&quot;tot&quot;).textContent=tot+&quot; / 12&quot;;$(&quot;tbl&quot;).innerHTML=&quot;&lt;tr&gt;&lt;td&gt;Access opening&lt;/td&gt;&lt;td&gt;&quot;+S.access+&quot; / 6&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Wall shape (Endo-Z)&lt;/td&gt;&lt;td&gt;&quot;+sh+&quot; / 3&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Pressure and heat control&lt;/td&gt;&lt;td&gt;&quot;+pc+&quot; / 3&lt;/td&gt;&lt;/tr&gt;&quot;;
 $(&quot;crit&quot;).textContent=&quot;&quot;;$(&quot;tele&quot;).textContent=&quot;Holds: &quot;+S.holds+&quot;. Time under heavy pressure: &quot;+S.heavy.toFixed(1)+&quot; s. Peak heat: &quot;+Math.round(S.maxHeat*100)+&quot;%.&quot;;$(&quot;res&quot;).style.display=&quot;block&quot;;if(window.parent!==window)window.parent.postMessage({source:&quot;denta-access-opening&quot;,type:&quot;game-complete&quot;,result:{score:tot,maxScore:12,breakdown:[{label:&quot;Access opening&quot;,score:S.access,maxScore:6},{label:&quot;Wall shape (Endo-Z)&quot;,score:sh,maxScore:3},{label:&quot;Pressure and heat control&quot;,score:pc,maxScore:3}],telemetry:$(&quot;tele&quot;).textContent,critical:$(&quot;crit&quot;).textContent}},&quot;*&quot;);$(&quot;res&quot;).scrollIntoView({block:&quot;nearest&quot;,behavior:&quot;smooth&quot;})}
 function fail(){S.over=true;stop();sound(140,.4,&quot;sawtooth&quot;);$(&quot;tot&quot;).textContent=&quot;0 / 12&quot;;$(&quot;tbl&quot;).innerHTML=&quot;&lt;tr&gt;&lt;td&gt;Access opening&lt;/td&gt;&lt;td&gt;0 / 6&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Wall shape (Endo-Z)&lt;/td&gt;&lt;td&gt;0 / 3&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Pressure and heat control&lt;/td&gt;&lt;td&gt;0 / 3&lt;/td&gt;&lt;/tr&gt;&quot;;
-$(&quot;crit&quot;).textContent=&quot;Critical error: the chamber floor was perforated. Stop in the green zone and switch burs.&quot;;$(&quot;tele&quot;).textContent=&quot;Holds: &quot;+S.holds+&quot;. Time under heavy pressure: &quot;+S.heavy.toFixed(1)+&quot; s.&quot;;$(&quot;res&quot;).style.display=&quot;block&quot;}
+$(&quot;crit&quot;).textContent=&quot;Critical error: the chamber floor was perforated. Stop in the green zone and switch burs.&quot;;$(&quot;tele&quot;).textContent=&quot;Holds: &quot;+S.holds+&quot;. Time under heavy pressure: &quot;+S.heavy.toFixed(1)+&quot; s.&quot;;$(&quot;res&quot;).style.display=&quot;block&quot;;if(window.parent!==window)window.parent.postMessage({source:&quot;denta-access-opening&quot;,type:&quot;game-mistake&quot;,detail:$(&quot;crit&quot;).textContent},&quot;*&quot;)}
 let last=performance.now();
 function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;const b=band(),live=S.cut&amp;&amp;!S.done&amp;&amp;!(S.over&amp;&amp;S.phase===1);
 if(live){const m=MULT[b];if(S.phase===1){S.eff+=dt*m;const ns=S.eff&lt;1?0:S.eff&lt;3?1:S.eff&lt;4?2:S.eff&lt;=5?3:4;if(ns!==S.stage){S.stage=ns;if(ns===2)sound(1300,.04);if(ns===4)fail()}}
@@ -1128,12 +1128,39 @@ requestAnimationFrame(tick);
   </section>
 </div>
 
+<script src="assets/simulation-tracking.js"></script>
 <script>
 let selected = null;
 let questionShownAt = null;
 let changedAnswerCount = 0;
 const log = [];
 const gameResults = { step7:null, step10:null };
+
+function recordAnswer(entry){
+  log.push(entry);
+  window.DentaLabTracking?.record("mcq_answered", entry.question_id, {
+    optionChosen: entry.option_chosen,
+    correct: entry.correct,
+    timeTakenMs: entry.time_taken_ms,
+    changedAnswerCount: entry.changed_answer_count,
+    skipped: entry.skipped === true,
+    composureFlag: entry.composure_flag === true,
+    penalty: entry.penalty || 0
+  });
+  if(!entry.correct){
+    window.DentaLabTracking?.record("mistake", entry.question_id, {
+      category: entry.skipped ? "skipped_question" : "incorrect_answer",
+      detail: entry.skipped ? "Question skipped." : "Answer was incorrect."
+    });
+  }
+}
+
+function recordCompletedStep(stepId, label){
+  window.DentaLabTracking?.record("step_completed", stepId, {label});
+}
+
+void window.DentaLabTracking?.resumeOrBegin("root-canal-treatment");
+
 const finalQuestionSpecs = [
   {id:'1.1',label:'Preparation and PPE order',correct:'B'},
   {id:'2.1',label:'Patient medical history',correct:'B'},
@@ -1186,7 +1213,7 @@ function confirmAnswer(){
   const correct = selected === 'B';
   const timeTaken = Math.round(performance.now() - questionShownAt);
 
-  log.push({
+  recordAnswer({
     question_id: '1.1',
     option_chosen: selected,
     correct,
@@ -1211,6 +1238,7 @@ function confirmAnswer(){
 }
 
 function finishQuestion(){
+  recordCompletedStep("step-1", "Hand Hygiene");
   document.getElementById('mcq').classList.remove('show');
   document.getElementById('simulation').classList.remove('show');
   document.getElementById('patientScene').classList.add('show');
@@ -1232,7 +1260,7 @@ function resetQuestionCard(id){
 }
 
 function logQuestion(id, option, correct, startTime){
-  log.push({
+  recordAnswer({
     question_id:id,
     option_chosen:option,
     correct,
@@ -1259,7 +1287,7 @@ function show21(){
 function confirm21(){
   if(!selected21)return;
   const correct=selected21==='B';
-  log.push({question_id:'2.1',option_chosen:selected21,correct,time_taken_ms:Math.round(performance.now()-start21),changed_answer_count:changed21});
+  recordAnswer({question_id:'2.1',option_chosen:selected21,correct,time_taken_ms:Math.round(performance.now()-start21),changed_answer_count:changed21});
   if(!correct){
     localStorage.setItem('dentaLabAllergyNotChecked','true');
     localStorage.setItem('dentaLabStep2Penalty','3');
@@ -1281,7 +1309,7 @@ function confirm21(){
 function skip21(){
   localStorage.setItem('dentaLabAllergyNotChecked','true');
   localStorage.setItem('dentaLabStep2Penalty','3');
-  log.push({question_id:'2.1',option_chosen:null,correct:false,time_taken_ms:Math.round(performance.now()-start21),changed_answer_count:changed21,skipped:true});
+  recordAnswer({question_id:'2.1',option_chosen:null,correct:false,time_taken_ms:Math.round(performance.now()-start21),changed_answer_count:changed21,skipped:true});
   const f=document.getElementById('feedback21');
   f.className='feedback show bad';
   f.textContent='Skipped — the allergy and medical-history check was not completed.';
@@ -1322,7 +1350,7 @@ document.querySelectorAll('#mcq22 .option').forEach(btn=>{
 function confirm22(){
   if(!selected22)return;
   const correct=selected22==='A';
-  log.push({question_id:'2.2',option_chosen:selected22,correct,time_taken_ms:Math.round(performance.now()-start22),changed_answer_count:changed22});
+  recordAnswer({question_id:'2.2',option_chosen:selected22,correct,time_taken_ms:Math.round(performance.now()-start22),changed_answer_count:changed22});
   document.querySelectorAll('#mcq22 .option').forEach(o=>{
     o.disabled=true;
     if(o.dataset.value==='A')o.classList.add('correct');
@@ -1336,6 +1364,7 @@ function confirm22(){
 }
 
 function finishStep2(){
+  recordCompletedStep("step-2", "Medical History and Consent");
   document.getElementById('mcq22').classList.remove('show');
   document.getElementById('patientScene').classList.remove('show');
   document.getElementById('diagnosticScene').classList.add('show');
@@ -1411,7 +1440,7 @@ function finishStep3Question(id, selected, correctValue, feedbackId, continueId,
 function confirm31(){
   if(!s31.value)return;
   const correct=s31.value==='A';
-  log.push({question_id:'3.1',option_chosen:s31.value,correct,time_taken_ms:Math.round(performance.now()-start31),changed_answer_count:s31.changed});
+  recordAnswer({question_id:'3.1',option_chosen:s31.value,correct,time_taken_ms:Math.round(performance.now()-start31),changed_answer_count:s31.changed});
   finishStep3Question('mcq31',s31.value,'A','feedback31','continue31',
     'Correct — these tools examine the cavity, nerve response, surrounding bone, and root.',
     'Not quite — mirror, probe, cold test, percussion, and an X-ray are needed for this examination.');
@@ -1419,7 +1448,7 @@ function confirm31(){
 function confirm32(){
   if(!s32.value)return;
   const correct=s32.value==='C';
-  log.push({question_id:'3.2',option_chosen:s32.value,correct,time_taken_ms:Math.round(performance.now()-start32),changed_answer_count:s32.changed});
+  recordAnswer({question_id:'3.2',option_chosen:s32.value,correct,time_taken_ms:Math.round(performance.now()-start32),changed_answer_count:s32.changed});
   finishStep3Question('mcq32',s32.value,'C','feedback32','continue32',
     'Correct — lingering pain means the pulp is badly inflamed and cannot recover.',
     'Not quite — pain that lingers for 40 seconds suggests irreversible pulpal damage.');
@@ -1427,7 +1456,7 @@ function confirm32(){
 function confirm33(){
   if(!s33.value)return;
   const correct=s33.value==='B';
-  log.push({question_id:'3.3',option_chosen:s33.value,correct,time_taken_ms:Math.round(performance.now()-start33),changed_answer_count:s33.changed});
+  recordAnswer({question_id:'3.3',option_chosen:s33.value,correct,time_taken_ms:Math.round(performance.now()-start33),changed_answer_count:s33.changed});
   finishStep3Question('mcq33',s33.value,'B','feedback33','continue33',
     'Correct — night pain, lingering pain, percussion tenderness, and the root-tip finding support this diagnosis.',
     'Not quite — the clinical and radiographic findings support symptomatic irreversible pulpitis with apical periodontitis.');
@@ -1443,7 +1472,7 @@ function show41(){
 function confirm41(){
   if(!s41.value)return;
   const correct=s41.value==='B';
-  log.push({question_id:'4.1',option_chosen:s41.value,correct,time_taken_ms:Math.round(performance.now()-start41),changed_answer_count:s41.changed});
+  recordAnswer({question_id:'4.1',option_chosen:s41.value,correct,time_taken_ms:Math.round(performance.now()-start41),changed_answer_count:s41.changed});
   finishStep3Question('mcq41',s41.value,'B','feedback41','continue41',
     'Correct — root canal treatment is the appropriate treatment for this diagnosis.',
     'Not quite — the best treatment here is root canal treatment.');
@@ -1453,11 +1482,11 @@ function show52(){document.getElementById('mcq51').classList.remove('show');s52.
 function show53(){document.getElementById('mcq52').classList.remove('show');s53.value=null;s53.changed=0;resetStep3Card('mcq53');document.getElementById('mcq53').classList.add('show');start53=performance.now();}
 function show54(){document.getElementById('mcq53').classList.remove('show');s54.value=null;s54.changed=0;resetStep3Card('mcq54');document.getElementById('mcq54').classList.add('show');start54=performance.now();}
 function show61(){document.getElementById('mcq54').classList.remove('show');s61.value=null;s61.changed=0;resetStep3Card('mcq61');document.getElementById('mcq61').classList.add('show');start61=performance.now();}
-function confirm51(){if(!s51.value)return;const correct=s51.value==='A';log.push({question_id:'5.1',option_chosen:s51.value,correct,time_taken_ms:Math.round(performance.now()-start51),changed_answer_count:s51.changed});finishStep3Question('mcq51',s51.value,'A','feedback51','continue51','Correct — upper front teeth have thin bone, so infiltration works.','Not quite — use 2% lignocaine with 1:80,000 adrenaline by infiltration near the tooth root.');}
-function confirm52(){if(!s52.value)return;const correct=s52.value==='A';log.push({question_id:'5.2',option_chosen:s52.value,correct,time_taken_ms:Math.round(performance.now()-start52),changed_answer_count:s52.changed});finishStep3Question('mcq52',s52.value,'A','feedback52','continue52','Correct — aspiration checks that the needle is not in a blood vessel.','Not quite — aspirate before pushing the injection.');}
-function confirm53(){if(!s53.value)return;const correct=s53.value==='A';log.push({question_id:'5.3',option_chosen:s53.value,correct,time_taken_ms:Math.round(performance.now()-start53),changed_answer_count:s53.changed});finishStep3Question('mcq53',s53.value,'A','feedback53','continue53','Correct — a small, slow dose works for infiltration.','Not quite — use about 1 to 1.5 ml near the root, injected slowly over about a minute.');}
-function confirm54(){if(!s54.value)return;const correct=s54.value==='B';log.push({question_id:'5.4',option_chosen:s54.value,correct,time_taken_ms:Math.round(performance.now()-start54),changed_answer_count:s54.changed});window.incompleteNumbness=(s51.value!=='A'||s54.value!=='B');finishStep3Question('mcq54',s54.value,'B','feedback54','continue54','Correct — wait 3 to 5 minutes, then check numbness and gently probe the gum.','Not quite — wait 3 to 5 minutes and check numbness before starting.');}
-function confirm61(){if(!s61.value)return;const correct=s61.value==='A';log.push({question_id:'6.1',option_chosen:s61.value,correct,time_taken_ms:Math.round(performance.now()-start61),changed_answer_count:s61.changed});finishStep3Question('mcq61',s61.value,'A','feedback61','continue61','Correct — the rubber dam keeps saliva and bacteria out and protects the patient from instruments and irrigant.','Not quite — the rubber dam provides isolation and protects the patient during the root canal.');}
+function confirm51(){if(!s51.value)return;const correct=s51.value==='A';recordAnswer({question_id:'5.1',option_chosen:s51.value,correct,time_taken_ms:Math.round(performance.now()-start51),changed_answer_count:s51.changed});finishStep3Question('mcq51',s51.value,'A','feedback51','continue51','Correct — upper front teeth have thin bone, so infiltration works.','Not quite — use 2% lignocaine with 1:80,000 adrenaline by infiltration near the tooth root.');}
+function confirm52(){if(!s52.value)return;const correct=s52.value==='A';recordAnswer({question_id:'5.2',option_chosen:s52.value,correct,time_taken_ms:Math.round(performance.now()-start52),changed_answer_count:s52.changed});finishStep3Question('mcq52',s52.value,'A','feedback52','continue52','Correct — aspiration checks that the needle is not in a blood vessel.','Not quite — aspirate before pushing the injection.');}
+function confirm53(){if(!s53.value)return;const correct=s53.value==='A';recordAnswer({question_id:'5.3',option_chosen:s53.value,correct,time_taken_ms:Math.round(performance.now()-start53),changed_answer_count:s53.changed});finishStep3Question('mcq53',s53.value,'A','feedback53','continue53','Correct — a small, slow dose works for infiltration.','Not quite — use about 1 to 1.5 ml near the root, injected slowly over about a minute.');}
+function confirm54(){if(!s54.value)return;const correct=s54.value==='B';recordAnswer({question_id:'5.4',option_chosen:s54.value,correct,time_taken_ms:Math.round(performance.now()-start54),changed_answer_count:s54.changed});window.incompleteNumbness=(s51.value!=='A'||s54.value!=='B');finishStep3Question('mcq54',s54.value,'B','feedback54','continue54','Correct — wait 3 to 5 minutes, then check numbness and gently probe the gum.','Not quite — wait 3 to 5 minutes and check numbness before starting.');}
+function confirm61(){if(!s61.value)return;const correct=s61.value==='A';recordAnswer({question_id:'6.1',option_chosen:s61.value,correct,time_taken_ms:Math.round(performance.now()-start61),changed_answer_count:s61.changed});recordCompletedStep("step-6","Rubber Dam");finishStep3Question('mcq61',s61.value,'A','feedback61','continue61','Correct — the rubber dam keeps saliva and bacteria out and protects the patient from instruments and irrigant.','Not quite — the rubber dam provides isolation and protects the patient during the root canal.');}
 
 function showStep7(){
   document.querySelectorAll('.step3-card').forEach(c=>c.classList.remove('show'));
@@ -1510,7 +1539,7 @@ function confirmPost10(id,questionId,correctValue,feedbackId,continueId,good,bad
   const state=post10Answers[id];
   if(!state.value)return;
   const correct=state.value===correctValue;
-  log.push({question_id:questionId,option_chosen:state.value,correct,time_taken_ms:Math.round(performance.now()-state.startedAt),changed_answer_count:state.changed});
+  recordAnswer({question_id:questionId,option_chosen:state.value,correct,time_taken_ms:Math.round(performance.now()-state.startedAt),changed_answer_count:state.changed});
   finishStep7Question(id,state.value,correctValue,feedbackId,continueId,good,bad);
 }
 function renderMiniGameResult(prefix,result){
@@ -1539,6 +1568,23 @@ function renderMiniGameResult(prefix,result){
   telemetry.textContent=result.telemetry||'No additional performance details recorded.';
   critical.textContent=result.critical||'No critical error recorded.';
   return true;
+}
+function recordMiniGameResult(stepId,label,result){
+  if(!result||!Number.isFinite(result.score)||!Number.isFinite(result.maxScore))return;
+  window.DentaLabTracking?.record("score_updated",stepId,{
+    score:result.score,
+    maxScore:result.maxScore,
+    breakdown:result.breakdown,
+    telemetry:result.telemetry||"",
+    critical:result.critical||""
+  });
+  recordCompletedStep(stepId,label);
+  if(result.critical){
+    window.DentaLabTracking?.record("mistake",stepId,{
+      category:"critical_error",
+      detail:result.critical
+    });
+  }
 }
 function renderFinalScore(){
   const records=new Map(log.filter(entry=>finalQuestionSpecs.some(question=>question.id===entry.question_id)).map(entry=>[entry.question_id,entry]));
@@ -1599,7 +1645,36 @@ function finishSteps13(){
   document.getElementById('postProcedureQuestions').classList.remove('show');
   document.getElementById('step3Questions').classList.remove('show');
   document.getElementById('done').classList.remove('show');
+  ["step-11", "step-12", "step-13"].forEach((stepId) => recordCompletedStep(stepId, `Step ${stepId.slice(5)}`));
   renderFinalScore();
+  const finalAnswers = new Map(log
+    .filter((entry) => finalQuestionSpecs.some((question) => question.id === entry.question_id))
+    .map((entry) => [entry.question_id, entry]));
+  const answerRecords = [...finalAnswers.values()];
+  const correctAnswers = answerRecords.filter((entry) => entry.correct === true && entry.skipped !== true).length;
+  const skippedAnswers = answerRecords.filter((entry) => entry.skipped === true).length;
+  const incorrectAnswers = answerRecords.filter((entry) => entry.correct !== true && entry.skipped !== true).length;
+  const unansweredAnswers = finalQuestionSpecs.length - answerRecords.length;
+  const scoreAvailable = gameResults.step7 && gameResults.step10;
+  const totalScore = scoreAvailable
+    ? Math.round((correctAnswers + gameResults.step7.score + gameResults.step10.score) * 10) / 10
+    : null;
+  window.DentaLabTracking?.complete({
+    score: totalScore,
+    maxScore: 48,
+    breakdown: [
+      {label: "MCQ answers", score: correctAnswers, maxScore: finalQuestionSpecs.length},
+      ...(gameResults.step7 ? [{label: "Access Opening", score: gameResults.step7.score, maxScore: gameResults.step7.maxScore}] : []),
+      ...(gameResults.step10 ? [{label: "Cleaning and Shaping", score: gameResults.step10.score, maxScore: gameResults.step10.maxScore}] : [])
+    ],
+    mcqSummary: {
+      correct: correctAnswers,
+      incorrect: incorrectAnswers,
+      skipped: skippedAnswers,
+      unanswered: unansweredAnswers,
+      total: finalQuestionSpecs.length
+    }
+  });
   const report=document.getElementById('finalScorePage');
   report.classList.add('show');
   report.scrollTop=0;
@@ -1617,12 +1692,12 @@ function showStep7Mcqs(){
   document.getElementById('mcq91').classList.remove('show');
   start71=performance.now();
 }
-function confirm71(){if(!selected71)return;const correct=selected71==='A';log.push({question_id:'7.1',option_chosen:selected71,correct,time_taken_ms:Math.round(performance.now()-start71),changed_answer_count:0});finishStep7Question('mcq71',selected71,'A','feedback71','continue71','Correct — a small round bur with water spray gives controlled entry and water limits heat.','Not quite — use a small round bur with water spray in a high-speed handpiece.');}
-function confirm72(){if(!selected72)return;const correct=selected72==='A';log.push({question_id:'7.2',option_chosen:selected72,correct,time_taken_ms:Math.round(performance.now()-start72),changed_answer_count:0});finishStep7Question('mcq72',selected72,'A','feedback72','continue72','Correct — the Endo-Z is safe-ended, so its non-cutting tip helps protect the chamber floor.','Not quite — use a safe-ended bur such as the Endo-Z to refine the opening.');}
+function confirm71(){if(!selected71)return;const correct=selected71==='A';recordAnswer({question_id:'7.1',option_chosen:selected71,correct,time_taken_ms:Math.round(performance.now()-start71),changed_answer_count:0});finishStep7Question('mcq71',selected71,'A','feedback71','continue71','Correct — a small round bur with water spray gives controlled entry and water limits heat.','Not quite — use a small round bur with water spray in a high-speed handpiece.');}
+function confirm72(){if(!selected72)return;const correct=selected72==='A';recordAnswer({question_id:'7.2',option_chosen:selected72,correct,time_taken_ms:Math.round(performance.now()-start72),changed_answer_count:0});finishStep7Question('mcq72',selected72,'A','feedback72','continue72','Correct — the Endo-Z is safe-ended, so its non-cutting tip helps protect the chamber floor.','Not quite — use a safe-ended bur such as the Endo-Z to refine the opening.');}
 function select81(v){selected81=v;document.querySelectorAll('#mcq81 .option').forEach(o=>o.classList.toggle('selected',o.dataset.value===v));}
 function select91(v){selected91=v;document.querySelectorAll('#mcq91 .option').forEach(o=>o.classList.toggle('selected',o.dataset.value===v));}
-function confirm81(){if(!selected81)return;const correct=selected81==='B';log.push({question_id:'8.1',option_chosen:selected81,correct,time_taken_ms:Math.round(performance.now()-start81),changed_answer_count:0});finishStep7Question('mcq81',selected81,'B','feedback81','continue81','Correct — insert gently without binding, twist, and withdraw the pulp. A binding broach can fracture in the canal.','Not quite — insert the barbed broach gently so it does not bind, then twist and withdraw the pulp.');}
-function confirm91(){if(!selected91)return;const correct=selected91==='B';log.push({question_id:'9.1',option_chosen:selected91,correct,time_taken_ms:Math.round(performance.now()-start91),changed_answer_count:0});finishStep7Question('mcq91',selected91,'B','feedback91','continue91','Correct — the file should be about 0.5 to 1 mm short of the root tip on the X-ray.','Not quite — keep the working length about 0.5 to 1 mm short of the root tip on the X-ray.');}
+function confirm81(){if(!selected81)return;const correct=selected81==='B';recordAnswer({question_id:'8.1',option_chosen:selected81,correct,time_taken_ms:Math.round(performance.now()-start81),changed_answer_count:0});recordCompletedStep("step-8","Pulp Removal");finishStep7Question('mcq81',selected81,'B','feedback81','continue81','Correct — insert gently without binding, twist, and withdraw the pulp. A binding broach can fracture in the canal.','Not quite — insert the barbed broach gently so it does not bind, then twist and withdraw the pulp.');}
+function confirm91(){if(!selected91)return;const correct=selected91==='B';recordAnswer({question_id:'9.1',option_chosen:selected91,correct,time_taken_ms:Math.round(performance.now()-start91),changed_answer_count:0});recordCompletedStep("step-9","Working Length");finishStep7Question('mcq91',selected91,'B','feedback91','continue91','Correct — the file should be about 0.5 to 1 mm short of the root tip on the X-ray.','Not quite — keep the working length about 0.5 to 1 mm short of the root tip on the X-ray.');}
 document.querySelectorAll('#mcq71 .option').forEach(btn=>btn.addEventListener('click',()=>select71(btn.dataset.value)));
 document.querySelectorAll('#mcq72 .option').forEach(btn=>btn.addEventListener('click',()=>select72(btn.dataset.value)));
 document.querySelectorAll('#mcq81 .option').forEach(btn=>btn.addEventListener('click',()=>select81(btn.dataset.value)));
@@ -1642,18 +1717,24 @@ function show72(){document.getElementById('mcq71').classList.remove('show');docu
 function finishStep7(){document.getElementById('mcq72').classList.remove('show');document.getElementById('step7Questions').classList.remove('show');document.getElementById('done').classList.add('show');console.log('Denta Lab MCQ log:',log);}
 function showE1(){if(e1Triggered)return;e1Triggered=true;const ov=document.getElementById('e1Overlay');ov.classList.add('show');selectedE1=null;document.getElementById('e1Confirm').disabled=true;document.getElementById('feedbackE1').className='feedback';document.querySelectorAll('#e1Card .option').forEach(o=>{o.disabled=false;o.classList.remove('selected','correct','wrong')});e1Start=performance.now();let remaining=3;document.getElementById('e1Timer').textContent='3.0s';clearInterval(e1TimerId);e1TimerId=setInterval(()=>{remaining-=.1;document.getElementById('e1Timer').textContent=Math.max(0,remaining).toFixed(1)+'s';if(remaining<=0)clearInterval(e1TimerId)},100);}
 function selectE1(v){selectedE1=v;document.querySelectorAll('#e1Card .option').forEach(o=>o.classList.toggle('selected',o.dataset.value===v));document.getElementById('e1Confirm').disabled=false;}
-function confirmE1(){if(!selectedE1)return;const elapsed=performance.now()-e1Start;const correct=selectedE1==='B',within=elapsed<=3000,full=correct&&within;log.push({question_id:'E1',option_chosen:selectedE1,correct,time_taken_ms:Math.round(elapsed),changed_answer_count:0,composure_flag:!full,penalty:full?0:1});document.querySelectorAll('#e1Card .option').forEach(o=>{o.disabled=true;if(o.dataset.value==='B')o.classList.add('correct');if(o.dataset.value===selectedE1&&!correct)o.classList.add('wrong')});const f=document.getElementById('feedbackE1');f.className='feedback show '+(full?'good':'bad');f.textContent=full?'Correct — stop, lift the handpiece, reassure the patient, and re-inject. Full marks.':(correct?'Correct response, but it was too slow. Penalty applied and a composure flag was recorded.':'Not quite — stop, lift the handpiece, reassure the patient, and re-inject. Penalty applied and a composure flag was recorded.');document.getElementById('e1Confirm').disabled=true;setTimeout(()=>{document.getElementById('e1Overlay').classList.remove('show');e1Triggered=false},1200);}
+function confirmE1(){if(!selectedE1)return;const elapsed=performance.now()-e1Start;const correct=selectedE1==='B',within=elapsed<=3000,full=correct&&within;recordAnswer({question_id:'E1',option_chosen:selectedE1,correct,time_taken_ms:Math.round(elapsed),changed_answer_count:0,composure_flag:!full,penalty:full?0:1});document.querySelectorAll('#e1Card .option').forEach(o=>{o.disabled=true;if(o.dataset.value==='B')o.classList.add('correct');if(o.dataset.value===selectedE1&&!correct)o.classList.add('wrong')});const f=document.getElementById('feedbackE1');f.className='feedback show '+(full?'good':'bad');f.textContent=full?'Correct — stop, lift the handpiece, reassure the patient, and re-inject. Full marks.':(correct?'Correct response, but it was too slow. Penalty applied and a composure flag was recorded.':'Not quite — stop, lift the handpiece, reassure the patient, and re-inject. Penalty applied and a composure flag was recorded.');document.getElementById('e1Confirm').disabled=true;setTimeout(()=>{document.getElementById('e1Overlay').classList.remove('show');e1Triggered=false},1200);}
 window.addEventListener('message',e=>{
   if(!e.data)return;
   if(e.data.source==='denta-access-opening'){
     if(e.source!==document.getElementById('accessOpeningGame').contentWindow)return;
-    if(e.data.type==='game-complete'){gameResults.step7=e.data.result||null;document.getElementById('step7GameStatus').textContent=gameResults.step7?'Access opening complete.':'Access opening complete; score details unavailable.';document.getElementById('step7GameContinue').style.display='block';}
+    if(e.data.type==='game-complete'){gameResults.step7=e.data.result||null;document.getElementById('step7GameStatus').textContent=gameResults.step7?'Access opening complete.':'Access opening complete; score details unavailable.';recordMiniGameResult("step-7","Access Opening",gameResults.step7);document.getElementById('step7GameContinue').style.display='block';}
+    if(e.data.type==='game-mistake'){window.DentaLabTracking?.record("mistake","step-7",{category:"critical_error",detail:e.data.detail||"Access opening failure."});}
     if(e.data.type==='cut-start'&&window.incompleteNumbness&&!e1Triggered){clearTimeout(window.e1PendingTimer);window.e1PendingTimer=setTimeout(()=>{if(window.incompleteNumbness&&!e1Triggered)showE1();},3000);}
+    return;
+  }
+  if(e.data.source==='denta-cleaning-shaping'&&e.source===document.getElementById('cleaningShapingGame').contentWindow&&e.data.type==='game-mistake'){
+    window.DentaLabTracking?.record("mistake","step-10",{category:"critical_error",detail:e.data.detail||"Cleaning and shaping failure."});
     return;
   }
   if(e.data.source==='denta-cleaning-shaping'&&e.source===document.getElementById('cleaningShapingGame').contentWindow&&e.data.type==='game-complete'){
     gameResults.step10=e.data.result||null;
     document.getElementById('step10GameStatus').textContent=gameResults.step10?'Cleaning and shaping complete.':'Cleaning and shaping complete; score details unavailable.';
+    recordMiniGameResult("step-10","Cleaning and Shaping",gameResults.step10);
     document.getElementById('step10GameContinue').style.display='block';
   }
 });
@@ -1661,17 +1742,20 @@ window.addEventListener('message',e=>{
 function finishStep6(){document.querySelectorAll('.step3-card').forEach(c=>c.classList.remove('show'));document.getElementById('step3Questions').classList.remove('show');document.getElementById('done').classList.add('show');console.log('Denta Lab MCQ log:',log);}
 
 function finishDiagnostic(){
+  recordCompletedStep("step-3", "Examination and Diagnosis");
   document.getElementById('diagnosticScene').classList.remove('show');
   document.getElementById('step3Questions').classList.add('show');
   show31();
 }
 
 function finishStep4(){
+  recordCompletedStep("step-4", "Treatment Choice");
   document.querySelectorAll('.step3-card').forEach(c=>c.classList.remove('show'));
   document.getElementById('step3Questions').classList.remove('show');
   document.getElementById('step5Scene').classList.add('show');
 }
 function finishStep5(){
+  recordCompletedStep("step-5", "Local Anaesthesia");
   document.getElementById('step5Scene').classList.remove('show');
   document.getElementById('step3Questions').classList.add('show');
   document.querySelectorAll('.step3-card').forEach(c=>c.classList.remove('show'));

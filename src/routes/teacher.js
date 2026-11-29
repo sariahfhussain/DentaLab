@@ -24,6 +24,38 @@ function createTeacherRouter({ prisma, jwtSecret }) {
     return res.json({ students });
   }));
 
+  router.get("/students/progress", asyncHandler(async (req, res) => {
+    const students = await prisma.student.findMany({
+      where: { teacherId: req.auth.id },
+      select: {
+        id: true,
+        name: true,
+        studentId: true,
+        simulationAttempts: {
+          orderBy: { startedAt: "desc" },
+          take: 10,
+          select: {
+            id: true,
+            simulationKey: true,
+            status: true,
+            score: true,
+            maxScore: true,
+            startedAt: true,
+            completedAt: true,
+            events: {
+              orderBy: { createdAt: "asc" },
+              take: 200,
+              select: { eventType: true, stepId: true, data: true, createdAt: true }
+            }
+          }
+        }
+      },
+      orderBy: { createdAt: "desc" }
+    });
+
+    return res.json({ students });
+  }));
+
   router.post("/students", asyncHandler(async (req, res) => {
     const body = req.body && typeof req.body === "object" ? req.body : {};
     const name = typeof body.name === "string" ? body.name.trim() : "";

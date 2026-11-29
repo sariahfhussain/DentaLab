@@ -46,7 +46,7 @@ body{
 }
 .nav{
   position:absolute;
-  z-index:5;
+  z-index:25;
   top:0;left:0;right:0;
   height:76px;
   padding:0 46px;
@@ -62,6 +62,7 @@ body{
   font-size:26px;
   font-weight:850;
   letter-spacing:-1px;
+  text-decoration:none;
 }
 .logo span{color:var(--teal2)}
 .nav-right{
@@ -274,7 +275,7 @@ body{
   <img class="bg" src="assets/reception-bg.png" alt="Dental clinic reception">
 
   <nav class="nav">
-    <div class="logo">Denta <span>Lab</span></div>
+    <a class="logo" href="/" aria-label="Denta Lab home">Denta <span>Lab</span></a>
     <div class="nav-right">
       <span>RCT Simulation</span>
       <span>Student Mode</span>
@@ -317,6 +318,7 @@ body{
 
 </div>
 
+<script src="assets/simulation-tracking.js"></script>
 <script>
 const steps = [
   {
@@ -356,6 +358,9 @@ function renderStep(){
 }
 
 function nextStep(){
+  window.DentaLabTracking?.record("step_completed", `briefing-${current + 1}`, {
+    label: `Briefing ${current + 1}`
+  });
   if(current < steps.length - 1){
     current++;
     renderStep();
@@ -371,6 +376,8 @@ function nextStep(){
 function startSimulation(){
   window.location.assign("denta_lab_step1_video.html");
 }
+
+window.DentaLabTracking?.begin("root-canal-treatment");
 </script>
 </body>
 </html>

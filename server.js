@@ -4,17 +4,16 @@ const { PrismaClient } = require("@prisma/client");
 const { createApp } = require("./src/app");
 const { readConfig } = require("./src/config");
 
+const config = readConfig(process.env);
+const prisma = new PrismaClient();
+const app = createApp({
+  prisma,
+  jwtSecret: config.jwtSecret,
+  cookieSecure: config.nodeEnv === "production"
+});
+
 async function startServer() {
-  const config = readConfig(process.env);
-  const prisma = new PrismaClient();
-
   await prisma.$connect();
-
-  const app = createApp({
-    prisma,
-    jwtSecret: config.jwtSecret,
-    cookieSecure: config.nodeEnv === "production"
-  });
 
   const server = app.listen(config.port, () => {
     console.log(`Denta Lab is listening on port ${config.port}`);
@@ -38,4 +37,5 @@ if (require.main === module) {
   });
 }
 
-module.exports = { startServer };
+module.exports = app;
+module.exports.startServer = startServer;

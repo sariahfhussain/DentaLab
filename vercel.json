@@ -3,7 +3,16 @@
   "builds": [
     {
       "src": "server.js",
-      "use": "@vercel/node"
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "index.html",
+          "denta_lab_rct_intro.html",
+          "denta_lab_step1_video.html",
+          "cleaning-shaping-v2.html",
+          "assets/**"
+        ]
+      }
     }
   ],
   "routes": [
